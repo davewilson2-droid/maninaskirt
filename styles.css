@@ -1,15 +1,13 @@
 :root {
-  color-scheme: dark;
+  color-scheme: only light;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  background: #000;
-  color: #fff;
   font-synthesis: none;
-  --black: #000;
-  --near-black: #090909;
-  --panel: #101010;
-  --line: #2a2a2a;
-  --muted: #aaa;
-  --soft: #d6d6d6;
+  --background: #fff;
+  --section: #faf9f7;
+  --panel: #fff;
+  --line: #ddd9d5;
+  --muted: #59565a;
+  --soft: #343238;
 }
 
 * {
@@ -19,7 +17,7 @@
 html {
   min-height: 100%;
   margin: 0;
-  background: var(--black);
+  background: var(--background);
   scroll-behavior: smooth;
 }
 
@@ -27,8 +25,8 @@ body {
   min-height: 100svh;
   margin: 0;
   overflow-x: hidden;
-  background: var(--black);
-  color: #fff;
+  background: var(--background);
+  color: #17151a;
 }
 
 img {
@@ -97,7 +95,7 @@ textarea:focus-visible {
   border: 1px solid #6f6f6f;
   border-radius: 999px;
   padding: 0.8rem 1.8rem;
-  color: #fff;
+  color: #17151a;
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 400;
@@ -109,9 +107,9 @@ textarea:focus-visible {
 }
 
 .enter-button:hover {
-  border-color: #fff;
+  border-color: #17151a;
   background: #fff;
-  color: #000;
+  color: #17151a;
 }
 
 .page-shell {
@@ -134,14 +132,13 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
-  color: #fff;
+  color: #17151a;
   text-decoration: none;
 }
 
 .brand img {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
+  display: block;
+  width: clamp(13rem, 26vw, 19rem);
 }
 
 .brand span {
@@ -167,7 +164,7 @@ textarea:focus-visible {
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: #fff;
+  color: #17151a;
 }
 
 .site-nav a[aria-current="page"]::after {
@@ -194,7 +191,7 @@ textarea:focus-visible {
 .story-label,
 .app-kicker {
   margin: 0 0 1.4rem;
-  color: #9a9a9a;
+  color: var(--muted);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -213,7 +210,7 @@ textarea:focus-visible {
 
 .hero h1 span,
 .contact-intro h1 span {
-  color: #777;
+  color: var(--muted);
 }
 
 .hero-copy {
@@ -309,7 +306,7 @@ textarea:focus-visible {
 }
 
 .capability-card span {
-  color: #777;
+  color: var(--muted);
   font-size: 0.65rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -335,9 +332,9 @@ textarea:focus-visible {
 
 .story-section,
 .development-section {
-  background: var(--near-black);
-  border-top: 1px solid #191919;
-  border-bottom: 1px solid #191919;
+  background: var(--section);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .story-list {
@@ -369,7 +366,7 @@ textarea:focus-visible {
   margin-top: 2.5rem;
   border-bottom: 1px solid #555;
   padding: 0.4rem 0 0.65rem;
-  color: #fff;
+  color: #17151a;
   text-decoration: none;
   font-size: 0.8rem;
   letter-spacing: 0.16em;
@@ -391,13 +388,13 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 2rem;
   border-top: 1px solid var(--line);
-  color: #777;
+  color: var(--muted);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
 }
 
 .site-footer a {
-  color: #aaa;
+  color: var(--muted);
   text-decoration: none;
 }
 
@@ -412,7 +409,7 @@ textarea:focus-visible {
   border: 1px solid #444;
   border-radius: 999px;
   padding: 0.45rem 0.7rem;
-  color: #aaa;
+  color: var(--muted);
   font-size: 0.58rem;
   font-style: normal;
   font-weight: 600;
@@ -422,7 +419,7 @@ textarea:focus-visible {
 
 .status-live {
   border-color: #356b45;
-  color: #73db91;
+  color: #246038;
 }
 
 .status-live::before {
@@ -437,7 +434,7 @@ textarea:focus-visible {
 
 .status-going-live {
   border-color: #28767a;
-  color: #63e5e8;
+  color: #21636b;
 }
 
 .status-going-live::before {
@@ -472,7 +469,7 @@ textarea:focus-visible {
 }
 
 .app-kicker {
-  color: #fff;
+  color: #17151a;
 }
 
 .featured-copy h3 {
@@ -516,22 +513,22 @@ textarea:focus-visible {
 }
 
 .primary-button {
-  border: 1px solid #fff;
-  background: #fff;
-  color: #000;
+  border: 1px solid #17151a;
+  background: #17151a;
+  color: #fff;
 }
 
 .primary-button:hover {
-  background: #dcdcdc;
+  background: #343238;
 }
 
 .secondary-button {
   border: 1px solid #555;
-  color: #fff;
+  color: #17151a;
 }
 
 .secondary-button:hover {
-  border-color: #fff;
+  border-color: #17151a;
 }
 
 figure {
@@ -540,9 +537,9 @@ figure {
 
 .product-shot {
   overflow: hidden;
-  border: 1px solid #272727;
+  border: 1px solid var(--line);
   border-radius: 1.8rem;
-  background: #0d1510;
+  background: var(--section);
 }
 
 .product-shot img {
@@ -553,7 +550,7 @@ figure {
 .product-shot figcaption,
 .mini-shot figcaption {
   padding: 1rem 1.2rem;
-  color: #777;
+  color: var(--muted);
   font-size: 0.64rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -572,7 +569,7 @@ figure {
   border: 1px solid var(--line);
   border-radius: 1.2rem;
   padding: clamp(1.3rem, 2.5vw, 2rem);
-  background: #0d0d0d;
+  background: var(--panel);
 }
 
 .app-card-heading {
@@ -607,9 +604,9 @@ figure {
   min-height: 220px;
   margin-top: auto;
   overflow: hidden;
-  border: 1px solid #282828;
+  border: 1px solid var(--line);
   border-radius: 0.8rem;
-  background: #080808;
+  background: var(--section);
 }
 
 .portrait-shot {
@@ -632,7 +629,7 @@ figure {
 
 .concept-panel > span {
   margin-bottom: 1.2rem;
-  color: #777;
+  color: var(--muted);
   font-size: 0.62rem;
   letter-spacing: 0.15em;
 }
@@ -665,6 +662,11 @@ figure {
 .destination-concept {
   background: #020202;
   color: #f5f5f5;
+}
+
+.destination-concept > span,
+.cockpit-concept > span {
+  color: #aaa;
 }
 
 .destination-concept em {
@@ -716,7 +718,7 @@ figure {
   border: 1px solid var(--line);
   border-radius: 1.4rem;
   padding: clamp(1.4rem, 4vw, 3rem);
-  background: var(--near-black);
+  background: var(--section);
 }
 
 .field-pair {
@@ -731,7 +733,7 @@ figure {
 }
 
 .contact-form label span {
-  color: #888;
+  color: var(--muted);
   font-size: 0.64rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -745,13 +747,13 @@ figure {
   border-radius: 0;
   padding: 0.7rem 0.2rem 0.9rem;
   background: transparent;
-  color: #fff;
+  color: #17151a;
   resize: vertical;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: #fff;
+  border-color: #17151a;
   outline: 0;
 }
 
@@ -770,7 +772,7 @@ figure {
 .direct-email {
   padding: clamp(4rem, 9vw, 8rem) 0;
   background: #fff;
-  color: #000;
+  color: #17151a;
   text-align: center;
 }
 
@@ -857,11 +859,6 @@ figure {
     justify-content: center;
   }
 
-  .brand img {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
   .hero {
     padding-top: 4.5rem;
   }
@@ -937,41 +934,6 @@ figure {
 }
 
 
-/* maninaskirt about portrait and released Destination Board */
-.about-portrait {
-  position: relative;
-  width: min(100%, 390px);
-  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: #061329;
-  isolation: isolate;
-}
-
-.about-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.about-portrait h1 {
-  position: absolute;
-  z-index: 1;
-  top: clamp(1.5rem, 4vw, 2.25rem);
-  left: clamp(1.25rem, 4vw, 1.75rem);
-  right: 0.75rem;
-  margin: 0;
-  font-size: clamp(2.35rem, 6vw, 3.15rem);
-  font-weight: 250;
-  line-height: 1.02;
-  letter-spacing: -0.055em;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, .3);
-}
-
-.about-portrait h1 span {
-  color: #e6e8ed;
-}
-
 .about-story-copy {
   margin-top: clamp(2.4rem, 5vw, 3.5rem);
 }
@@ -987,33 +949,28 @@ figure {
   margin-top: 0;
 }
 
-@media (max-width: 620px) {
-  .about-portrait {
-    width: min(100%, 350px);
-  }
-
-  .about-portrait h1 {
-    font-size: clamp(2.15rem, 10vw, 2.8rem);
-  }
-}
-
 /* Welsh-first origin credit */
 .footer-identity { display: flex; align-items: center; gap: 0.8rem; }
 .footer-mark img { display: block; width: 32px; height: 32px; }
-.origin-credit { display: block; margin-top: 0.35rem; color: #aaa; font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.015em; }
+.origin-credit { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.015em; }
 .landing-origin { margin-top: 2rem; text-align: center; }
 @media (max-width: 620px) { .site-footer { padding-top: 1.5rem; padding-bottom: 1.5rem; } }
 
-/* Niwrosbeis: interim typographic branding, pending final artwork */
-.landing-title { margin-top: 0; }
-.landing-strapline { margin: 1.5rem 0 0; color: var(--soft); font-size: clamp(0.95rem, 2.2vw, 1.25rem); font-weight: 300; letter-spacing: 0.025em; }
-.brand span { font-size: 1.2rem; }
-.dictionary-entry { max-width: 820px; }
-.dictionary-roots { margin: 1.5rem 0 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.35rem); letter-spacing: 0.03em; }
-.dictionary-type { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.95rem; font-style: italic; }
-.dictionary-definition { max-width: 680px; margin: 2rem 0 0; color: var(--soft); font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 300; line-height: 1.55; }
-.dictionary-strapline { margin: 1.5rem 0 0; font-size: 1rem; font-weight: 500; }
-.about-story-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-top: clamp(3rem, 7vw, 6rem); padding-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); }
-.about-story-grid .about-portrait, .about-story-grid .about-story-copy { margin: 0; }
-.about-story-grid .about-portrait { width: min(100%, 280px); }
-@media (max-width: 620px) { .about-story-grid { grid-template-columns: 1fr; } .about-story-grid .about-portrait { width: min(100%, 240px); } }
+/* niwrosbeis branding */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.niwro-landing .holding-page { width: min(90vw, 52rem); }
+.niwro-lockup { display: block; width: 100%; height: auto; }
+.niwro-landing .enter-button { color: #171717; border-color: #999; margin-top: clamp(2.5rem, 6vh, 4rem); }
+.niwro-landing .enter-button:hover { background: #111; color: #fff; border-color: #111; }
+.niwro-landing .origin-credit { color: #555; }
+.site-header .brand { gap: .5rem; min-width: 0; }
+.footer-mark img { border-radius: 18%; }
+.dictionary-entry { max-width: 850px; margin-inline: auto; text-align: left; }
+.dictionary-entry h1 { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(2.7rem, 8vw, 6rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.05; overflow-wrap: anywhere; }
+.dictionary-etymology { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(.9rem, 2vw, 1.15rem); line-height: 1.5; color: var(--muted); margin: 1.2rem 0 .55rem; }
+.dictionary-kind { font-size: .85rem; font-style: italic; color: var(--muted); margin: 0 0 1.4rem; }
+.dictionary-definition { color: var(--soft); font-size: clamp(1.15rem, 2.3vw, 1.65rem); line-height: 1.6; max-width: 42rem; margin: 0; }
+.dictionary-tagline { font-size: .85rem; letter-spacing: .035em; color: var(--muted); margin-top: 1.5rem; }
