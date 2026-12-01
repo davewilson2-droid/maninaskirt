@@ -1003,3 +1003,28 @@ figure {
 .origin-credit { display: block; margin-top: 0.35rem; color: #aaa; font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.015em; }
 .landing-origin { margin-top: 2rem; text-align: center; }
 @media (max-width: 620px) { .site-footer { padding-top: 1.5rem; padding-bottom: 1.5rem; } }
+
+/* niwrosbeis rebrand: retain the existing dark content pages and give the approved artwork a light landing page. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.niwro-landing { color-scheme: light; background: #fff; color: #111; }
+.niwro-landing .holding-page { width: min(90vw, 52rem); }
+.niwro-lockup { display: block; width: 100%; height: auto; }
+.niwro-landing .enter-button { color: #171717; border-color: #999; margin-top: clamp(2.5rem, 6vh, 4rem); }
+.niwro-landing .enter-button:hover { background: #111; color: #fff; border-color: #111; }
+.niwro-landing .origin-credit { color: #555; }
+.site-header .brand { gap: .5rem; min-width: 0; }
+.site-header .brand .brand-wordmark { width: clamp(9.75rem, 19vw, 13.5rem); height: auto; border-radius: 0; }
+.site-header .brand .brand-emblem { width: 3rem; height: 3rem; border-radius: 19%; flex: 0 0 auto; }
+.footer-mark img { border-radius: 18%; }
+.dictionary-entry { max-width: 850px; margin-inline: auto; text-align: left; }
+.dictionary-entry h1 { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(2.7rem, 8vw, 6rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.05; overflow-wrap: anywhere; }
+.dictionary-etymology { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: clamp(.9rem, 2vw, 1.15rem); line-height: 1.5; color: #c8c8c8; margin: 1.2rem 0 .55rem; }
+.dictionary-kind { font-size: .85rem; font-style: italic; color: #aaa; margin: 0 0 1.4rem; }
+.dictionary-definition { color: #eee; font-size: clamp(1.15rem, 2.3vw, 1.65rem); line-height: 1.6; max-width: 42rem; margin: 0; }
+.dictionary-tagline { font-size: .85rem; letter-spacing: .035em; color: #c9c9c9; margin-top: 1.5rem; }
+.about-story-page .about-portrait { width: min(100%, 300px); }
+.aisle-product-shot { background: #102b30; }
+@media(max-width:620px) { .site-header .brand .brand-emblem { width: 2.5rem; height: 2.5rem; } }
