@@ -1081,9 +1081,151 @@ body.platformFiltered .calling {
   footer { font-size: 11px; }
 }
 .demoNav{height:110px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#171c19;color:#fff;font:15px system-ui}.demoNav a{color:#ffe29a}.demoNav button{padding:8px 12px;background:#262f29;color:#fff;border:1px solid #778379;border-radius:5px;cursor:pointer}.demoNav button[aria-pressed=true]{background:#ffd26b;color:#111}.demoNav small{flex-basis:100%;text-align:center;color:#c6cfc8}body.browserDisplay{height:100dvh;display:flex;flex-direction:column}.demoNav{flex-shrink:0}body.browserDisplay main{height:calc(100dvh - 110px);min-height:0;flex:1}@media(max-width:600px){.demoNav{height:152px;font-size:13px;justify-content:center;padding:8px}.demoNav>div{order:2;width:100%;text-align:center}.demoNav small{order:3;font-size:11px}body.browserDisplay main{height:calc(100dvh - 152px)}}
+body.japanBoard { --jp-line: #ff535f; background: #080b10; color: #f3f5f5; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+body.japanBoard main { display: flex; flex-direction: column; height: 100dvh; min-height: 0; gap: 0; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+body.japanBoard main > header { display: block; border: 0; padding: 0; }
+body.japanBoard main > header .titleStack, body.japanBoard main > header #clock,
+body.japanBoard main > .head, body.japanBoard main > #services, body.japanBoard main > .rotator, body.japanBoard main > footer { display: none; }
+.japanDisplay[hidden] { display: none !important; }
+.japanDisplay { --jp-columns: 82px 170px minmax(0, 1fr) 160px; display: flex; flex: 1; flex-direction: column; min-height: 0; border: 1px solid #38424b; border-radius: 5px; background: #0c131c; overflow: hidden; }
+.jp-header { display: grid; grid-template-columns: 78px minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 24px 28px 22px; border-top: 8px solid var(--jp-line); background: #eff2f2; color: #17222a; }
+.jp-station-code { width: 72px; height: 72px; border: 7px solid var(--jp-line); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 21px; font-weight: 800; line-height: 1; }
+.jp-station-code span { font-size: 22px; }
+.jp-station { min-width: 0; }
+#japanStationJa { font-size: clamp(30px, 4.4vw, 62px); font-weight: 800; line-height: 1.1; letter-spacing: .08em; }
+#japanStationEn { font-size: clamp(15px, 1.8vw, 26px); margin-top: 7px; font-weight: 600; }
+.jp-line { display: flex; flex-direction: column; gap: 7px; min-width: 0; border-left: 5px solid var(--jp-line); padding-left: 16px; }
+.jp-line strong { font-size: clamp(15px, 2vw, 27px); }
+.jp-line span { font-size: clamp(12px, 1.2vw, 16px); }
+.jp-clock-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.jp-current-label { font-size: 12px; letter-spacing: .08em; }
+.jp-current-label small { margin-left: 8px; }
+#japanClock { font: 700 clamp(30px, 3.8vw, 52px)/1.1 Consolas, "SFMono-Regular", monospace; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+#japanDate { font-size: 12px; }
+.jp-titlebar { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #172632; padding: 12px 28px; border-bottom: 1px solid #34434e; }
+.jp-titlebar > div { display: flex; align-items: baseline; gap: 18px; }
+.jp-titlebar strong { font-size: 26px; letter-spacing: .12em; }
+.jp-titlebar div > span { color: #becbd4; font-size: 16px; }
+.jp-schedule-badge { color: #ffd077; border: 1px solid #6d5932; background: #29271e; border-radius: 3px; padding: 6px 11px; font-size: 12px; white-space: nowrap; }
+.jp-columns, .jp-row { display: grid; grid-template-columns: var(--jp-columns); align-items: center; gap: 16px; padding-left: 28px; padding-right: 28px; }
+.jp-columns { min-height: 54px; color: #c1cbd3; background: #111b24; border-bottom: 2px solid #435461; font-size: 15px; }
+.jp-columns small { display: block; font-size: 10px; margin-top: 3px; color: #8293a0; letter-spacing: .03em; }
+.jp-rows { display: grid; grid-template-rows: repeat(var(--jp-row-count, 5), minmax(0, 1fr)); flex: 1; min-height: 0; }
+.jp-row { min-height: 0; border-bottom: 1px solid #293642; background: #0c131c; }
+.jp-row:nth-child(even) { background: #101b26; }
+.jp-order { font-size: 14px; color: #a1b0bb; }
+.jp-order small { display: block; font-size: 10px; margin-top: 5px; }
+.jp-row:first-child .jp-order { color: #91e5ad; }
+.jp-time { color: #ffcc69; font: 700 clamp(28px, 3.6vw, 50px)/1 Consolas, "SFMono-Regular", monospace; font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
+.jp-destination { min-width: 0; overflow: hidden; }
+.jp-destination strong { display: block; color: #eaf4e8; font-size: clamp(24px, 3.2vw, 44px); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jp-destination span { display: block; color: #9dcbb1; font-size: clamp(13px, 1.6vw, 22px); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jp-info { color: #c4cdd2; font-size: 14px; line-height: 1.6; }
+.jp-info small { display: block; color: #8296a4; font-size: 11px; }
+.jp-notice { display: flex; align-items: center; gap: 18px; background: #1a252f; padding: 13px 28px; border-top: 1px solid #42505b; min-height: 66px; }
+.jp-notice-label { color: #ffc773; white-space: nowrap; font-size: 15px; }
+.jp-notice-label small { display: block; color: #a4b3be; font-size: 10px; margin-top: 4px; }
+#japanNotice { min-width: 0; font-size: clamp(13px, 1.35vw, 18px); line-height: 1.5; color: #dce4e9; max-height: 3em; overflow: auto; }
+.jp-bottom { display: flex; justify-content: space-between; align-items: center; padding: 8px 28px; background: #111b24; color: #9dafba; font-size: 11px; min-height: 34px; }
+.jp-bottom button { color: #c9d6df; background: none; border: 0; font: inherit; padding: 5px 0 5px 12px; cursor: pointer; }
+.jp-bottom button span { margin-left: 8px; }
+.jp-bottom button:disabled { visibility: hidden; }
+.jp-credit { padding: 7px 28px; color: #8d9ca8; font-size: 9px; line-height: 1.5; background: #0a1017; }
+.jp-credit a { color: inherit; }
+.jp-connection { background: #713d15; padding: 8px 28px; color: #fff1d8; font-size: 14px; }
+.jp-empty { grid-row: 1 / -1; padding: 30px; align-self: center; text-align: center; color: #c4d0da; font-size: 20px; line-height: 1.7; }
+@media (max-width: 760px) {
+ .japanDisplay { --jp-columns: 55px 110px minmax(0, 1fr); }
+ .jp-header { grid-template-columns: 56px minmax(0, 1fr) auto; padding: 18px; gap: 14px; }
+ .jp-station-code { width: 52px; height: 52px; border-width: 5px; font-size: 15px; }
+ .jp-station-code span { font-size: 17px; }
+ .jp-clock-wrap { grid-column: 3; grid-row: 1; min-width: 0; }
+ .jp-line { grid-column: 1 / 4; grid-row: 2; flex-direction: row; align-items: baseline; gap: 10px; padding-left: 10px; }
+ .jp-line strong { font-size: 15px; }
+ .jp-columns, .jp-row { padding-left: 18px; padding-right: 18px; gap: 12px; }
+ .jp-columns > span:last-child, .jp-info { display: none; }
+ .jp-titlebar, .jp-notice, .jp-bottom { padding-left: 18px; padding-right: 18px; }
+ .jp-credit { padding-left: 18px; padding-right: 18px; }
+ .jp-titlebar strong { font-size: 21px; }
+}
+@media (max-width: 480px) {
+ body.japanBoard main { padding: 6px; }
+ .japanDisplay { --jp-columns: 38px 75px minmax(0, 1fr); }
+ .jp-header { padding: 14px 12px; gap: 10px; grid-template-columns: 46px minmax(0, 1fr) auto; border-top-width: 6px; }
+ .jp-station-code { width: 43px; height: 43px; border-width: 4px; font-size: 13px; }
+ .jp-station-code span { font-size: 14px; }
+ #japanStationJa { font-size: 34px; }
+ #japanStationEn { font-size: 15px; margin-top: 4px; }
+ #japanClock { font-size: 30px; }
+ #japanDate { font-size: 9px; }
+ .jp-current-label { font-size: 9px; }
+ .jp-line { gap: 6px; }
+ .jp-line strong { font-size: 13px; }
+ .jp-line span { font-size: 10px; }
+ .jp-titlebar { padding: 10px 12px; gap: 6px; }
+ .jp-titlebar > div { gap: 8px; }
+ .jp-titlebar strong { font-size: 18px; }
+ .jp-titlebar div > span { font-size: 12px; }
+ .jp-schedule-badge { font-size: 9px; padding: 5px 7px; }
+ .jp-columns, .jp-row { padding-left: 12px; padding-right: 12px; gap: 10px; }
+ .jp-columns { min-height: 48px; font-size: 12px; }
+ .jp-columns small { font-size: 8px; }
+ .jp-time { font-size: 27px; }
+ .jp-order { font-size: 11px; }
+ .jp-order small { font-size: 8px; }
+ .jp-destination strong { font-size: 24px; }
+ .jp-destination span { font-size: 12px; }
+ .jp-notice { padding: 10px 12px; gap: 10px; min-height: 74px; }
+ .jp-notice-label { font-size: 12px; }
+ .jp-notice-label small { font-size: 8px; }
+ #japanNotice { font-size: 12px; }
+ .jp-bottom, .jp-credit { padding-left: 12px; padding-right: 12px; }
+ .jp-credit { font-size: 8px; }
+}
+@media (max-height: 560px) and (min-width: 700px) {
+ .jp-header { padding: 10px 20px; gap: 15px; }
+ .jp-station-code { width: 48px; height: 48px; border-width: 5px; font-size: 14px; }
+ .jp-station-code span { font-size: 15px; }
+ #japanStationJa { font-size: 30px; }
+ #japanStationEn { font-size: 14px; margin-top: 3px; }
+ .jp-titlebar { padding: 6px 20px; }
+ .jp-titlebar strong { font-size: 18px; }
+ .jp-columns { min-height: 34px; font-size: 12px; }
+ .jp-columns small { font-size: 8px; margin-top: 0; }
+ .jp-notice { min-height: 44px; padding: 6px 20px; }
+ .jp-credit { padding-block: 4px; }
+ .jp-destination strong { font-size: 24px; }
+ .jp-destination span { font-size: 12px; margin-top: 2px; }
+ .jp-time { font-size: 30px; }
+}
+
+body.japanBoard main { height:100dvh; max-width:none; width:100%; margin:0; }
+body.japanBoard main > header { flex-shrink:0; min-height:0; height:auto; margin:0; }
+.japanDisplay { flex-shrink:0; padding:0; box-shadow:none; }
+.jp-header,.jp-titlebar,.jp-columns,.jp-notice,.jp-bottom,.jp-credit { flex-shrink:0; }
+.jp-rows,.jp-row { overflow:hidden; }
+.jp-destination strong,.jp-destination span { line-height:1.2; }
+.jp-destination { padding-block:3px; }
+.jp-credit { font-size:11px; }
+body.japanBoard #browserBoardControls { z-index:100; }
+body.japanBoard.browserDisplay .jp-credit { padding-right: calc(64px + env(safe-area-inset-right, 0px)); overflow-wrap: anywhere; }
+@media(max-height:620px){.jp-header{padding:8px 16px;gap:12px;border-top-width:5px;grid-template-columns:48px minmax(0,1.3fr) minmax(0,1fr) auto}.jp-station-code{width:43px;height:43px;border-width:4px;font-size:13px}.jp-station-code span{font-size:14px}#japanStationJa{font-size:28px}#japanStationEn{font-size:13px;margin-top:2px}.jp-line strong{font-size:14px}.jp-line span{font-size:11px}.jp-current-label,#japanDate{display:none}#japanClock{font-size:28px}.jp-titlebar{padding:6px 16px}.jp-titlebar strong{font-size:18px}.jp-columns{min-height:36px}.jp-notice{padding:6px 16px;min-height:48px}.jp-bottom{padding:4px 16px;min-height:32px}.jp-credit{padding:4px 16px;font-size:10px}.jp-destination strong{font-size:24px}.jp-destination span{font-size:12px;margin-top:3px}.jp-time{font-size:28px}}
+@media(max-width:760px) and (max-height:620px){.jp-header{grid-template-columns:46px minmax(0,1fr) auto}.jp-line{padding-left:8px}}
+
+
+
+/* Keep the demo toolbar outside the app display's measured flex area. */
+body.browserDisplay { overflow: auto; }
+.demoNav { height: auto; min-height: 110px; flex-shrink: 0; }
+body.browserDisplay main, body.japanBoard main { height: auto; min-height: 420px; flex: 1; }
+#demoJapanPicker { display: flex; align-items: center; justify-content: center; gap: 10px; flex-basis: 100%; }
+#demoJapanPicker[hidden] { display: none; }
+#demoJapanStation { max-width: 100%; font: inherit; color: #fff; background: #262f29; border: 1px solid #778379; border-radius: 5px; padding: 8px; }
+.demoNav small { line-height: 1.5; }
+@media(max-width:600px) { .demoNav { min-height: 132px; } #demoJapanPicker { order: 3; flex-wrap: wrap; } .demoNav small { order: 4; } .demoNav>div { display:flex;justify-content:center;gap:5px; } .demoNav button { padding:8px 9px; } }
 </style>
 </head>
-<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><small>Interactive demo · Sample services, not live · No sign-in needed</small></nav>
+<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Japan</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>
   <header>
     <div class="titleStack">
@@ -1104,6 +1246,21 @@ body.platformFiltered .calling {
   <section class="rotator" id="rotator" hidden>
     <div class="rotatorLabel" id="rotatorLabel">More</div>
     <div id="rotatorService"></div>
+  </section>
+  <section id="japanDisplay" class="japanDisplay" aria-label="Japanese railway departures" hidden>
+    <div class="jp-header">
+      <div class="jp-station-code" id="japanStationCode">A<span>10</span></div>
+      <div class="jp-station"><div id="japanStationJa" lang="ja">新橋</div><div id="japanStationEn">Shimbashi</div></div>
+      <div class="jp-line"><strong id="japanLineJa" lang="ja">都営浅草線</strong><span id="japanLineEn">Toei Asakusa Line</span></div>
+      <div class="jp-clock-wrap"><span class="jp-current-label">現在時刻 <small>JST</small></span><time id="japanClock">--:--</time><span id="japanDate"></span></div>
+    </div>
+    <div class="jp-titlebar"><div><strong lang="ja">発車案内</strong><span>Departures</span></div><span class="jp-schedule-badge" id="japanDataStatus">時刻表 · Timetable</span></div>
+    <div id="japanConnection" class="jp-connection" role="status" hidden></div>
+    <div class="jp-columns" aria-hidden="true"><span>順序<small>Order</small></span><span>発車時刻<small>Departure</small></span><span>行先<small>Destination</small></span><span>ご案内<small>Information</small></span></div>
+    <div id="japanRows" class="jp-rows"></div>
+    <div class="jp-notice"><span class="jp-notice-label" lang="ja">お知らせ<small>Information</small></span><div id="japanNotice"></div></div>
+    <div class="jp-bottom"><span id="japanPage">TOEI · TOKYO</span><button id="japanNextPage" type="button">次の列車 <span>Later trains →</span></button></div>
+    <div class="jp-credit"><span lang="ja">東京都交通局・公共交通オープンデータ協議会</span> · Toei / ODPT · Reformatted · <a href="https://ckan.odpt.org/dataset/train-toei" target="_blank" rel="noreferrer">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
   </section>
   <section class="tubeDisplay" id="tubeDisplay" aria-label="London Underground arrivals" hidden>
     <div class="tubeDisplayHeader">
@@ -1866,7 +2023,65 @@ function renderStandardDisplayState(state, data, isFlightBoard = false) {
   if (displayReconnecting) showDisplayReconnecting();
 }
 
+let japanPageIndex = 0;
+let japanBoardKey = "";
+function renderJapanBoard(state, data) {
+  if (typeof clearSystemFooterRotation === "function") clearSystemFooterRotation();
+  const station = data.station || {};
+  const japaneseDisplay = document.getElementById("japanDisplay");
+  const colour = /^[0-9a-f]{6}$/i.test(station.lineColour || "") ? `#${station.lineColour}` : "#5fb88b";
+  japaneseDisplay.style.setProperty("--jp-line", colour);
+  document.getElementById("japanStationJa").textContent = station.nameJa || "東京";
+  document.getElementById("japanStationEn").textContent = station.nameEn || "Tokyo · Toei";
+  const code = String(station.code || "").split("-");
+  document.getElementById("japanStationCode").innerHTML = `${escapeText(code[0] || "都")}<span>${escapeText(code.slice(1).join("-") || "営")}</span>`;
+  document.getElementById("japanLineJa").textContent = station.lineJa || "都営交通";
+  document.getElementById("japanLineEn").textContent = station.lineEn ? `Toei ${station.lineEn}` : "Toei · Tokyo";
+  const unavailable = data.status === "unavailable";
+  document.getElementById("japanDataStatus").textContent = unavailable ? "情報取得不可 · Unavailable" : "見本 · Sample";
+  const connection = document.getElementById("japanConnection");
+  connection.hidden = !displayReconnecting;
+  connection.textContent = "更新できません · Out of date — reconnecting";
+  const width = window.innerWidth || 1280, height = window.innerHeight || 800;
+  const displayRows = document.getElementById("japanRows");
+  japaneseDisplay.style.minHeight = "0px";
+  const compact = height < 620;
+  const jaSize = compact ? 24 : width <= 480 ? 24 : Math.min(44, Math.max(24, width * .032));
+  const enSize = compact || width <= 480 ? 12 : Math.min(22, Math.max(13, width * .016));
+  const rowMinimum = Math.ceil(jaSize * 1.2 + enSize * 1.2 + 11);
+  const available = displayRows.getBoundingClientRect().height;
+  if (available < rowMinimum) {
+    japaneseDisplay.style.minHeight = `${japaneseDisplay.getBoundingClientRect().height + rowMinimum - available}px`;
+  }
+  const count = Math.max(1, Math.min(5, Math.floor(displayRows.getBoundingClientRect().height / rowMinimum)));
+  const services = state.services || [];
+  const key = `${state.boardId}:${services[0]?.id || ""}`;
+  if (japanBoardKey !== key) { japanPageIndex = 0; japanBoardKey = key; }
+  const pages = Math.max(1, Math.ceil(services.length / count));
+  japanPageIndex %= pages;
+  const start = japanPageIndex * count;
+  const visible = services.slice(start, start + count);
+  const rows = document.getElementById("japanRows");
+  rows.style.setProperty("--jp-row-count", count);
+  rows.innerHTML = visible.length ? Array.from({length:count}, (_, index) => {
+    const service = visible[index];
+    if (!service) return '<div class="jp-row" aria-hidden="true"></div>';
+    const order = start + index;
+    const orderJa = order === 0 ? "先発" : order === 1 ? "次発" : "後発";
+    const orderEn = order === 0 ? "First" : order === 1 ? "Next" : "Later";
+    const japanese = service.destinationJa || service.destination || "行先を確認";
+    const english = service.destinationEn || "";
+    const scheduled = service.source === "japan-rail";
+    return `<article class="jp-row"><div class="jp-order" lang="ja">${orderJa}<small>${orderEn}</small></div><time class="jp-time">${escapeText(service.time)}</time><div class="jp-destination"><strong lang="ja">${escapeText(japanese)}</strong><span>${escapeText(english)}</span></div><div class="jp-info">${scheduled ? "時刻表" : escapeText(service.status || "")}<small>${scheduled ? "Scheduled" : "Custom service"}</small></div></article>`;
+  }).join("") : `<div class="jp-empty"><div lang="ja">${unavailable ? "時刻表を取得できません" : "発車予定はありません"}</div><div>${escapeText(data.emptyMessage || "No scheduled departures")}</div></div>`;
+  const notice = [...(data.notices || []), ...(state.messages || []).map(message => message.text).filter(Boolean)].join(" · ");
+  document.getElementById("japanNotice").textContent = notice || (unavailable ? data.note : "時刻表の発車時刻を表示しています。運行状況は駅でご確認ください。 / Published departure times; check service information at the station.");
+  document.getElementById("japanPage").textContent = unavailable ? "TOKYO SAMPLE · TOEI" : services.length ? `TOKYO SAMPLE · ${start + 1}–${start + visible.length} / ${services.length} · サンプル / Sample services` : "TOKYO SAMPLE · サンプル / Sample services";
+  document.getElementById("japanNextPage").disabled = pages <= 1;
+  tick();
+}
 const displayRenderers = {
+  "japan-rail": renderJapanBoard,
   rail: (state, data) => renderStandardDisplayState(state, data, false),
   flight: (state, data) => renderStandardDisplayState(state, data, true),
   tube: state => renderTubeDisplayState(state),
@@ -1882,6 +2097,9 @@ function render(state, refreshSchedule = true) {
     ((state.services || []).some(service => service.serviceType === "bus") ? "bus" :
     ((state.services || []).some(service => service.serviceType === "flight") ? "flight" : "rail"))
   );
+  const isJapanBoard = !state.error && boardType === "japan-rail";
+  document.body.classList.toggle("japanBoard", isJapanBoard);
+  document.getElementById("japanDisplay").hidden = !isJapanBoard;
   const isTubeBoard = !state.error && boardType === "tube";
   const isBusBoard = !state.error && boardType === "bus";
   document.body.classList.toggle("tubeBoard", isTubeBoard);
@@ -1947,7 +2165,12 @@ function scheduleRefresh(delayMs = 120000) {
   refreshTimer = setTimeout(load, delayMs);
 }
 
-let demoMode = "rail";
+const japanDemoStations = [{"code": "JP-TOEI-110", "name": "Shimbashi / 新橋 · Asakusa Line", "label": "Shimbashi / 新橋", "line": "Asakusa Line · A-10", "metadata": {"nameJa": "新橋", "nameEn": "Shimbashi", "code": "A-10", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-301", "name": "Shinjuku / 新宿 · Shinjuku Line", "label": "Shinjuku / 新宿", "line": "Shinjuku Line · S-01", "metadata": {"nameJa": "新宿", "nameEn": "Shinjuku", "code": "S-01", "lineJa": "新宿線", "lineEn": "Shinjuku Line", "lineColour": "9FB01C"}}, {"code": "JP-TOEI-118", "name": "Asakusa / 浅草 · Asakusa Line", "label": "Asakusa / 浅草", "line": "Asakusa Line · A-18", "metadata": {"nameJa": "浅草", "nameEn": "Asakusa", "code": "A-18", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-424", "name": "Roppongi / 六本木 · Oedo Line", "label": "Roppongi / 六本木", "line": "Oedo Line · E-23", "metadata": {"nameJa": "六本木", "nameEn": "Roppongi", "code": "E-23", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-410", "name": "Ueno-okachimachi / 上野御徒町 · Oedo Line", "label": "Ueno-okachimachi / 上野御徒町", "line": "Oedo Line · E-09", "metadata": {"nameJa": "上野御徒町", "nameEn": "Ueno-okachimachi", "code": "E-09", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-109", "name": "Daimon / 大門 · Asakusa Line", "label": "Daimon / 大門", "line": "Asakusa Line · A-09", "metadata": {"nameJa": "大門", "nameEn": "Daimon", "code": "A-09", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}];
+let demoMode = new URLSearchParams(location.search).get("board") === "japan" ? "japan" : "rail";
+let demoJapanCode = japanDemoStations[0].code;
+const demoJapanSelect = document.getElementById("demoJapanStation");
+demoJapanSelect.innerHTML = japanDemoStations.map(station => `<option value="${escapeText(station.code)}">${escapeText(station.name)}</option>`).join("");
+demoJapanSelect.addEventListener("change", () => { demoJapanCode = demoJapanSelect.value; japanPageIndex = 0; load(); });
 function load() {
  const base = {title:"Cardiff Central",boardType:demoMode,mode:"departures",timezone:"Europe/London",displayLabel:"SAMPLE DEPARTURES",data:{label:"Demo",status:"demo"},messages:["Sample services — not live travel information"],displaySettings:{},services:[]};
  if(demoMode === "rail") base.services = [
@@ -1957,6 +2180,17 @@ function load() {
  {time:"14:30",destination:"The Model Railway",status:"On time",platform:"9",operator:"Your custom service",callingPoints:["The Kitchen","Your Happy Place"]}];
  if(demoMode === "tube") {base.title="King’s Cross St Pancras";base.platformFilter=["Sample Piccadilly line arrivals"];base.services=[{destination:"Cockfosters",due:"2 min",line:"Piccadilly",serviceType:"tube"},{destination:"Heathrow T5",due:"5 min",line:"Piccadilly",serviceType:"tube"},{destination:"Uxbridge",due:"8 min",line:"Piccadilly",serviceType:"tube"}];}
  if(demoMode === "bus") {base.title="Your London bus stop · Sample arrivals";base.services=[{route:"73",destination:"Stoke Newington",due:"2 min",serviceType:"bus"},{route:"38",destination:"Clapton Pond",due:"5 min",serviceType:"bus"},{route:"19",destination:"Finsbury Park",due:"8 min",serviceType:"bus"},{route:"73",destination:"Stoke Newington",due:"12 min",serviceType:"bus"}];}
+ if(demoMode === "japan") {
+  const station = japanDemoStations.find(item => item.code === demoJapanCode) || japanDemoStations[0];
+  base.boardId = station.code; base.title = station.label; base.boardType = "japan-rail"; base.timezone = "Asia/Tokyo";
+  base.serviceModule = {boardType:"japan-rail",dataSourceId:"data.japan-rail"};
+  base.data = {status:"demo",label:"Sample services",station:station.metadata,notices:["表示例です。実際の列車ではありません。 / Illustrative services only. This demo is not live travel information."]};
+  const destinations = station.line.includes("Oedo") ? [["都庁前","Tochomae"],["光が丘","Hikarigaoka"]] : station.line.includes("Shinjuku") ? [["本八幡","Motoyawata"],["橋本","Hashimoto"]] : [["押上","Oshiage"],["西馬込","Nishi-magome"],["羽田空港","Haneda Airport"]];
+  base.services = Array.from({length:8},(_,i)=>{const dest=destinations[i%destinations.length];const time=new Date(Date.now()+(i*5+3)*60000).toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});return {id:`sample-${station.code}-${i}`,time,destination:dest[1],destinationJa:dest[0],destinationEn:dest[1],source:"japan-rail",status:"Scheduled"};});
+ }
+ document.getElementById("demoJapanPicker").hidden = demoMode !== "japan";
+ document.getElementById("demoHint").textContent = demoMode === "japan" ? "Japanese display example · Sample services, not live · Japan time (JST) · Toei lines only" : "Interactive demo · Sample services, not live · No sign-in needed";
+ document.querySelectorAll("[data-demo]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.demo===demoMode)));
  render(base,false);
 }
 document.querySelectorAll("[data-demo]").forEach(button=>button.addEventListener("click",()=>{demoMode=button.dataset.demo;document.querySelectorAll("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));load();}));
@@ -1966,6 +2200,8 @@ function tick() {
   try {
     const now = new Date();
     const timeText = now.toLocaleTimeString([], options);
+    document.getElementById("japanClock").textContent = now.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    document.getElementById("japanDate").textContent = now.toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"long",day:"numeric",weekday:"short"});
     clockEl.textContent = timeText;
     tubeDisplayClockEl.textContent = timeText;
     tubeDisplayDateEl.textContent = now.toLocaleDateString("en-GB", {
@@ -1982,6 +2218,8 @@ function tick() {
     tubeDisplayDateEl.textContent = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", weekday: "short" }).toUpperCase();
   }
 }
+
+document.getElementById("japanNextPage").addEventListener("click",()=>{ if(lastRenderedState){ japanPageIndex++;renderJapanBoard(lastRenderedState,lastRenderedState.data||{}); } });
 
 tick();
 applyDisplayOptions();
