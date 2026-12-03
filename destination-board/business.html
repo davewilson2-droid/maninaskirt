@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Destination Board app icon">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/destination-board/styles.css">
-<link rel="stylesheet" href="/destination-board/business.css">
+<link rel="stylesheet" href="/destination-board/business.css?v=touchscreen-1">
 </head>
 <body class="business-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,12 +53,41 @@
           <div class="combined-row"><span class="service-kind bus-kind">155<small>BUS</small></span><div>Elephant &amp; Castle<small>Balham Station · Stop B · 1 min walk</small></div><span class="due-time">2 min</span><strong class="leave-time">Now</strong></div>
           <div class="combined-row"><span class="service-kind bus-kind">155<small>BUS</small></span><div>St George’s Hospital<small>Stop C · 2 min walk</small></div><span class="due-time">9 min</span><strong class="leave-time">6 min</strong></div>
         </div>
+        <div class="travel-example" id="travel-example">
+          <div class="travel-controls" role="group" aria-label="Journey to the stop">
+            <button type="button" data-travel="walk" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/destination-board/business-icons.svg#walk"/></svg><span data-travel-label="walk">Walking</span></button>
+            <button type="button" data-travel="cycle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="/destination-board/business-icons.svg#cycle"/></svg><span data-travel-label="cycle">Cycling</span></button>
+          </div>
+          <p id="travel-calculation">“Leave in” allows for the example journey time + a 1-minute buffer.</p>
+        </div>
         <div class="venue-message" id="venue-message">A good coffee. A well-timed goodbye.</div>
         <div class="venue-credit">Powered by Destination Board</div>
       </div>
       <div class="venue-controls" role="group" aria-label="Try an example business and board"><button type="button" data-venue="cafe" aria-pressed="true">Café</button><button type="button" data-venue="hotel" aria-pressed="false">Hotel</button><button type="button" data-venue="workplace" aria-pressed="false">Workplace</button></div>
-      <div class="travel-example" id="travel-example"><div class="travel-controls" role="group" aria-label="Example journey to the stop"><button type="button" data-travel="walk" aria-pressed="true">Walking</button><button type="button" data-travel="cycle" aria-pressed="false">Cycling</button></div><p>“Leave in” allows for the example journey time + a 1-minute buffer.</p></div>
       <p class="preview-note" id="example-note">Combined Balham board concept. Fictional venue, sample departures and estimated walking times — not live information.</p>
+      <details class="touchscreen-options" id="touchscreen-options">
+        <summary>Customise this example</summary>
+        <form id="touchscreen-form">
+          <p class="settings-intro">Try the touchscreen options. These settings only change this sample board.</p>
+          <div class="settings-fields">
+            <label>Buttons shown<select name="buttons"><option value="both">Walking &amp; cycling</option><option value="walk">Walking only</option><option value="cycle">Cycling only</option><option value="none">No buttons — fixed display</option></select></label>
+            <label>Default view<select name="defaultTravel"><option value="walk">Walking</option><option value="cycle">Cycling</option></select></label>
+            <label>Walking button label<input name="walkLabel" value="Walking" maxlength="24" required></label>
+            <label>Cycling button label<input name="cycleLabel" value="Cycling" maxlength="24" required></label>
+          </div>
+          <fieldset class="journey-settings"><legend>Sample journey times in minutes</legend>
+            <div class="journey-settings-head" aria-hidden="true"><span>From your venue to</span><span>Walk</span><span>Cycle</span></div>
+            <div class="journey-setting"><span>Rail station</span><input type="number" name="railWalk" value="4" min="0" max="60" step="1" required aria-label="Walk to rail station in minutes"><input type="number" name="railCycle" value="2" min="0" max="60" step="1" required aria-label="Cycle to rail station in minutes"></div>
+            <div class="journey-setting"><span>Tube station</span><input type="number" name="tubeWalk" value="3" min="0" max="60" step="1" required aria-label="Walk to Tube station in minutes"><input type="number" name="tubeCycle" value="2" min="0" max="60" step="1" required aria-label="Cycle to Tube station in minutes"></div>
+            <div class="journey-setting"><span>Bus stop B</span><input type="number" name="busBWalk" value="1" min="0" max="60" step="1" required aria-label="Walk to bus stop B in minutes"><input type="number" name="busBCycle" value="1" min="0" max="60" step="1" required aria-label="Cycle to bus stop B in minutes"></div>
+            <div class="journey-setting"><span>Bus stop C</span><input type="number" name="busCWalk" value="2" min="0" max="60" step="1" required aria-label="Walk to bus stop C in minutes"><input type="number" name="busCCycle" value="1" min="0" max="60" step="1" required aria-label="Cycle to bus stop C in minutes"></div>
+          </fieldset>
+          <label class="buffer-setting">Extra time before departure (minutes)<input type="number" name="buffer" value="1" min="0" max="30" step="1" required></label>
+          <p class="settings-help">A single travel option uses that view. With no buttons, the board uses your default view. Journey times are estimates you set, not route calculations.</p>
+          <div class="settings-actions"><button type="submit">Apply to example</button><button type="reset">Reset example</button></div>
+          <p class="settings-status" id="settings-status" role="status"></p>
+        </form>
+      </details>
     </div>
   </section>
   <div class="business-band"><div class="wrap"><span>CAFÉS &amp; COFFEE SHOPS</span><span>HOTELS &amp; GUESTHOUSES</span><span>WORKPLACES &amp; VENUES</span></div></div>
@@ -78,7 +107,7 @@
       <div class="discussion-options">
         <p class="discussion-label">TAILORED OPTIONS TO DISCUSS</p>
         <article><h3>More than one way to travel.</h3><p>A combined view of nearby rail, Tube and bus services, with the stops and directions that matter to your visitors.</p></article>
-        <article><h3>A little time to get there.</h3><p>Walking or cycling time guidance from your venue to each station or stop, with an agreed buffer — so “due in 5 minutes” can also explain when to leave.</p></article>
+        <article><h3>A little time to get there.</h3><p>Walking or cycling time guidance from your venue to each station or stop, with an agreed buffer — so “due in 5 minutes” can also explain when to leave. Discuss touchscreen walking and cycling buttons, your own labels and journey times, or a fixed display without buttons.</p></article>
         <article><h3>Another location or transport type?</h3><p>Tell us the place, country or service you’re interested in. We’ll check suitable data, coverage and feasibility before agreeing a setup and price.</p></article>
         <p class="tailored-note">These are bespoke possibilities to discuss, rather than features included automatically with a standard board. Any walking or cycling guidance is an estimate; transport information can change.</p>
       </div>
@@ -97,6 +126,6 @@
   <div class="business-smallprint wrap"><p>Internet access and a compatible screen and browser are required. Live predictions and published timetables are different types of information; availability depends on the transport provider. We’ll confirm what is suitable for your location and intended use.</p><a href="/destination-board/demo.html">Explore the standard board demo</a></div>
 </main>
 <footer class="wrap"><a class="footer-brand" href="https://maninaskirt.com"><img src="/assets/niwrosbeis-icon-192.png" width="36" height="36" alt=""><span>A niwrosbeis creation</span></a><nav aria-label="Support and legal"><a href="/">For home</a><a href="#contact">Business enquiries</a><a href="https://destination-board.onrender.com/privacy">Privacy</a><a href="https://destination-board.onrender.com/terms">Terms</a></nav><p>© Destination Board / niwrosbeis. Independent software; not an official transport operator. Business names and departure examples on this page are illustrative.</p></footer>
-<script src="/destination-board/business.js" defer></script>
+<script src="/destination-board/business.js?v=touchscreen-1" defer></script>
 </body>
 </html>

@@ -8,3 +8,37 @@
 @media(max-width:1050px){.combined-head,.combined-row{grid-template-columns:42px minmax(0,1fr) 43px 55px;gap:7px;padding-inline:12px}.combined-row{font-size:.83rem}.combined-row>div>small{font-size:.62rem}.due-time,.leave-time{font-size:.76rem}.combined-head{font-size:.58rem}.service-kind{font-size:.62rem}}
 @media(max-width:760px){.combined-head,.combined-row{grid-template-columns:43px minmax(0,1fr) 44px 57px;gap:8px;padding-inline:12px}.combined-row{min-height:84px;font-size:.85rem}.combined-row>div>small{font-size:.65rem}.due-time,.leave-time{font-size:.78rem}.combined-head{font-size:.6rem}.service-kind{font-size:.65rem}}
 @media(max-width:350px){.combined-head,.combined-row{grid-template-columns:35px minmax(0,1fr) 37px 47px;gap:5px;padding-inline:9px}.combined-head{font-size:.5rem}.combined-row{font-size:.77rem}.combined-row>div>small{font-size:.58rem}.service-kind{font-size:.55rem}.due-time,.leave-time{font-size:.67rem}}
+.combined-head,.combined-row{grid-template-columns:30px minmax(0,1fr) 49px 64px;gap:9px}
+.combined-head{font-size:.7rem}.destination-heading{grid-column:1 / 3}.combined-head>span{white-space:nowrap}
+.combined-row{min-height:94px}.combined-row>div>small{font-size:.75rem;line-height:1.55}
+.service-kind{display:grid;place-items:center;color:#e5c575}.transport-icon{display:block;width:26px;height:26px}
+.venue-screen .travel-example{margin:0;padding:17px 14px 15px;background:#1d2b21;border-top:1px solid #394531}
+.venue-screen .travel-controls{flex-wrap:wrap;gap:10px}
+.venue-screen .travel-controls button{display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:100%;min-height:48px;min-width:120px;padding:11px 15px;font:600 1rem/1.4 system-ui,sans-serif;border:1px solid #78906c;border-radius:6px;background:transparent;color:#e0ead8;touch-action:manipulation}
+.venue-screen .travel-controls button[aria-pressed=true]{background:#e0e9d9;color:#203b29;border-color:#e0e9d9}
+.venue-screen .travel-controls button svg{width:22px;height:22px;flex:0 0 22px}
+.venue-screen .travel-controls button span{overflow-wrap:anywhere;min-width:0}
+.venue-screen .travel-example p{color:#c4d2bc;font-size:.75rem;line-height:1.6}
+.venue-screen .travel-controls button:focus-visible{outline:3px solid #ffcf63;outline-offset:3px}
+.touchscreen-options{margin:20px auto 0;max-width:520px;border-top:1px solid var(--line);padding-top:15px;font-size:1rem;line-height:1.6}
+.touchscreen-options summary{min-height:44px;cursor:pointer;font-weight:600;color:var(--ink)}
+.touchscreen-options form{padding:0 0 14px}.settings-intro,.settings-help{font-size:.875rem;color:var(--muted);line-height:1.7}
+.settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.touchscreen-options label{display:block;font-size:.875rem;font-weight:600}
+.touchscreen-options input,.touchscreen-options select{display:block;box-sizing:border-box;width:100%;min-height:48px;margin-top:7px;padding:10px 12px;border:1px solid #8c9e8b;border-radius:5px;background:#fff;color:var(--ink);font:400 1rem/1.4 system-ui,sans-serif}
+.touchscreen-options select{appearance:none;padding-right:35px;background-image:linear-gradient(45deg,transparent 50%,#315b45 50%),linear-gradient(135deg,#315b45 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.touchscreen-options input:focus-visible,.touchscreen-options select:focus-visible,.touchscreen-options summary:focus-visible,.settings-actions button:focus-visible{outline:3px solid #54754c;outline-offset:3px}
+.journey-settings{margin:22px 0 18px;padding:0;border:0;min-width:0}
+.journey-settings legend{padding:0 0 10px;font-size:.875rem;font-weight:600}
+.journey-setting,.journey-settings-head{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;gap:12px;align-items:center}
+.journey-settings-head{font-size:.75rem;color:var(--muted)}.journey-settings-head>span:nth-last-child(-n+2){text-align:center}
+.journey-setting{font-size:.875rem;padding-bottom:5px}.journey-setting input{text-align:center}
+.buffer-setting input{max-width:110px}
+.settings-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.settings-actions button{min-height:48px;max-width:100%;padding:10px 15px;border:1px solid #54754c;border-radius:5px;font:600 .9rem/1.5 system-ui,sans-serif;background:var(--ink);color:#fff;cursor:pointer;touch-action:manipulation}
+.settings-actions button[type=reset]{background:transparent;color:var(--ink)}
+.settings-status{font-size:.875rem;color:#315b45;margin:12px 0 0}
+.travel-example[hidden],.touchscreen-options[hidden],.travel-controls button[hidden]{display:none!important}
+@media(max-width:1050px){.combined-head,.combined-row{grid-template-columns:26px minmax(0,1fr) 43px 57px;gap:7px}.combined-row{font-size:.875rem}.combined-row>div>small{font-size:.7rem}.combined-head{font-size:.65rem}.due-time,.leave-time{font-size:.8rem}}
+@media(max-width:760px){.combined-row{min-height:96px}.combined-row>div>small{font-size:.75rem}.combined-head{font-size:.7rem}.combined-row{font-size:.95rem}.due-time,.leave-time{font-size:.85rem}}
+@media(max-width:420px){.combined-head,.combined-row{grid-template-columns:23px minmax(0,1fr) 39px 51px;gap:6px;padding-inline:9px}.combined-head{font-size:.65rem}.combined-row{font-size:.85rem}.combined-row>div>small{font-size:.7rem}.due-time,.leave-time{font-size:.75rem}.transport-icon{width:23px;height:23px}.settings-fields{grid-template-columns:1fr}.journey-setting,.journey-settings-head{grid-template-columns:minmax(0,1fr) 64px 64px;gap:8px}.venue-screen .travel-controls button{min-width:112px;padding-inline:10px}}
