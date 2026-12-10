@@ -1224,6 +1224,7 @@ body.browserDisplay main, body.japanBoard main { height: auto; min-height: 420px
 .demoNav small { line-height: 1.5; }
 @media(max-width:600px) { .demoNav { min-height: 132px; } #demoJapanPicker { order: 3; flex-wrap: wrap; } .demoNav small { order: 4; } .demoNav>div { display:flex;justify-content:center;gap:5px; } .demoNav button { padding:8px 9px; } }
 </style>
+<script defer src="/destination-board/campaign-tracking.js"></script>
 </head>
 <body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Japan</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>

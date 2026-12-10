@@ -22,6 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Destination Board", "url": "https://destinationboard.co.uk/", "image": "https://destinationboard.co.uk/assets/apps/destination-board.png", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web browser, iOS, iPadOS, Android, Windows, macOS, Linux", "description": "Personal departure boards for UK trains, London buses and the London Underground. Web Full Access costs GBP 2.99 per month or GBP 24.99 per year, recurring. Hardware is not included.", "publisher": {"@type": "Organization", "name": "niwrosbeis", "url": "https://maninaskirt.com/"}, "offers": [{"@type": "Offer", "price": "2.99", "priceCurrency": "GBP", "url": "https://destinationboard.co.uk/signup", "description": "Full Access web subscription, GBP 2.99 billed monthly. Renews each month until cancelled. No setup fee or free trial.", "name": "Full Access — Monthly"}, {"@type": "Offer", "price": "24.99", "priceCurrency": "GBP", "url": "https://destinationboard.co.uk/signup", "description": "Full Access web subscription, GBP 24.99 billed annually. Renews each year until cancelled. No setup fee or free trial.", "name": "Full Access — Annual"}]}</script>
 <link rel="stylesheet" href="/destination-board/styles.css">
 <link rel="stylesheet" href="/destination-board/business-banner.css">
+<script defer src="/destination-board/campaign-tracking.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,4 +66,5 @@ const examples={rail:{place:'LONDON KING’S CROSS',one:'TIME',three:'PLAT.',row
 document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{const mode=button.dataset.mode,data=examples[mode];document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('board-place').textContent=data.place;document.getElementById('col-one').textContent=data.one;document.getElementById('col-three').textContent=data.three;document.getElementById('example-rows').innerHTML=data.rows.map((r,i)=>`<div class="board-row ${mode==='rail'&&i===3?'custom':''}"><b>${r[0]}</b><span>${r[1]}<small>${r[2]}</small></span><b>${r[3]}</b></div>`).join('');}));
 </script>
 </body></html>
+
 
