@@ -1,6 +1,9 @@
 /* Destination Board campaign measurement. No Google request before consent. */
 (() => {
   'use strict';
+  // Embedded sample boards are presentation only; the parent page handles consent.
+  // Do not render consent controls or load advertising tags in an iframe.
+  if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') return;
   const key = 'destinationBoardCampaignConsent:v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const blocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
