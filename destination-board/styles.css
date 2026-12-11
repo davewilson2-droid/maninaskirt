@@ -22,3 +22,32 @@ h1 em{color:#f0d77c}.button{background:#dce5d9;color:#172823;border-color:#dce5d
 .route-strip{color:#172823}.screen-story,.price-card{background:#29332d}.how-section{background:#29332d}.steps li>span,.mode-detail{color:#b4c6b4}
 .geek-section{background:#121b16;color:#e5e8df}.rail-symbol,.bus-symbol{color:#ec8e83}.bus-symbol,.tube-symbol{border-color:#ec8e83}.tube-symbol{color:#bbd2ec}
 }
+
+/* Compact international directory and shared country landing pages */
+.compact-home .hero{padding-block:50px 48px}
+.compact-home .section{padding-block:42px}
+.compact-home .hero .intro{max-width:440px}
+.country-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.country-card{border-top:2px solid var(--ink);padding-top:14px;min-width:0}
+.country-card h3{font-size:20px;letter-spacing:-.5px;margin:0 0 16px}
+.country-card h3 a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-underline-offset:4px}
+.country-card h3 a span{font-size:15px}
+.country-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.country-card li{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.4}
+.country-card svg{flex:none;color:#76600b}
+.coverage-note{font-size:13px;color:var(--muted);margin:24px 0 0}
+.compact-geek{padding:36px 0}.compact-geek h2{margin-bottom:12px}.compact-geek .eyebrow{margin-bottom:12px}
+.compact-geek p{max-width:720px;line-height:1.6}.compact-geek .platform-tags{margin:16px 0}.compact-geek .fine{color:#c3cdc2}
+.compact-home .faq{padding-bottom:36px;gap:30px}.compact-home .faq details{padding:13px 0}
+.country-page .hero{padding-block:48px;align-items:start}.country-page .hero h1{font-size:clamp(42px,5vw,72px)}
+.country-page .country-preview{width:100%;height:440px;border:0;display:block;background:#141b18;color-scheme:dark}
+.country-page .board-switch{margin-top:24px}.country-page .section{padding-block:44px}
+.country-page .country-nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin-top:24px}
+.country-page .country-nav a{text-underline-offset:4px}.country-page .country-description{max-width:780px}
+.country-page .country-description p{line-height:1.8;color:var(--muted)}
+.country-page .mode-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.country-page .mode-grid article{padding:16px 0}.country-page .mode-grid article h3{margin-top:0}
+.country-page .country-preview-note{font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:900px){.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.compact-home .hero{padding-block:30px}.compact-home .section{padding-block:30px}.country-grid{gap:20px 16px}.country-card h3{font-size:17px}.country-card li{font-size:12px;gap:6px}.country-card svg{width:22px;height:22px}.compact-geek h2{font-size:34px}.country-page .hero{padding-block:30px}.country-page .mode-grid{grid-template-columns:1fr}.country-page .country-preview{height:440px}}
+@media(prefers-color-scheme:dark){.country-card svg{color:#e8ca72}.compact-geek .platform-tags span{border-color:#617168}.compact-geek .fine{color:#c3cdc2}}
