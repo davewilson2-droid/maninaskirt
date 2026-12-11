@@ -1223,10 +1223,55 @@ body.browserDisplay main, body.japanBoard main { height: auto; min-height: 420px
 #demoJapanStation { max-width: 100%; font: inherit; color: #fff; background: #262f29; border: 1px solid #778379; border-radius: 5px; padding: 8px; }
 .demoNav small { line-height: 1.5; }
 @media(max-width:600px) { .demoNav { min-height: 132px; } #demoJapanPicker { order: 3; flex-wrap: wrap; } .demoNav small { order: 4; } .demoNav>div { display:flex;justify-content:center;gap:5px; } .demoNav button { padding:8px 9px; } }
+
+body.nycBoard{background:#080a09;color:#f4f4ee;font-family:Arial,Helvetica,sans-serif}
+body.nycBoard main{height:100dvh;min-height:440px;max-width:none;width:100%;margin:0;padding:6px;display:flex;flex-direction:column;gap:0;box-sizing:border-box}
+body.nycBoard main>header{display:block;flex-shrink:0;height:auto;min-height:0;margin:0;padding:0;border:0}
+body.nycBoard main>header .titleStack,body.nycBoard main>header #clock,body.nycBoard main>.head,body.nycBoard #services,body.nycBoard main>.rotator,body.nycBoard main>footer{display:none}
+.nycDisplay[hidden]{display:none!important}.nycDisplay{display:flex;flex:1;flex-direction:column;min-height:0;border:5px solid #303532;background:#101112;color:#f4f4ee;overflow:hidden}
+.nycStationSign{padding:16px 22px;border-bottom:5px solid #f3f3ee;background:#070809;flex-shrink:0}
+.nycSignTop{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid #f3f3ee;padding-top:9px;font:12px/1.4 Arial,sans-serif;letter-spacing:.8px}
+#nycClock{font:500 20px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#nycStationName{margin:12px 0 7px;font:700 clamp(27px,4vw,50px)/1.08 Arial,sans-serif;letter-spacing:-1.5px;overflow-wrap:anywhere}
+#nycStationLine{font:14px/1.5 Arial,sans-serif;color:#c3c9c4}
+.nycDirections{display:flex;gap:9px;padding:12px 20px;background:#171b19;border-bottom:1px solid #3b403d;flex-shrink:0}
+.nycDirections button{flex:1;min-width:0;min-height:46px;white-space:normal;border:1px solid #7e8b81;border-radius:3px;padding:10px;color:#f0f3ed;background:#171b19;font:600 15px/1.4 Arial,sans-serif;touch-action:manipulation}
+.nycDirections button[aria-pressed=true]{background:#eef1e8;color:#17251c;border-color:#eef1e8}.nycDirections button:focus-visible,#nycNextPage:focus-visible{outline:3px solid #ffcf63;outline-offset:2px}
+.nycColumns,.nycArrival{display:grid;grid-template-columns:50px minmax(0,1fr) 95px;gap:16px;padding:12px 22px;align-items:center}
+.nycColumns{color:#aeb8af;border-bottom:1px solid #373e38;font:11px/1.5 ui-monospace,monospace;flex-shrink:0}.nycColumns>span:last-child{text-align:right}
+.nycRows{flex:1;min-height:80px;overflow:hidden;display:flex;flex-direction:column}.nycArrival{flex:1;min-height:72px;border-bottom:1px solid #353d35;box-sizing:border-box}
+.nycRoute{display:flex;align-items:center;gap:8px;justify-content:center;font:700 26px/1.2 Arial,sans-serif;color:#f7f5ee}.nycLineDot{display:block;flex:0 0 9px;width:9px;height:9px;border-radius:50%}
+.nycDestination{color:#ffd17b;font:500 clamp(17px,2.8vw,27px)/1.35 Arial,sans-serif;min-width:0;overflow-wrap:anywhere}.nycDestination small{display:block;font:12px/1.5 Arial,sans-serif;color:#bbc6b7;margin-top:5px}
+.nycCountdown{color:#ffd17b;text-align:right;white-space:nowrap;font:500 clamp(24px,3.2vw,34px)/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums}.nycCountdown small{font:13px/1.3 Arial,sans-serif}
+.nycFooter{background:#171d19;flex-shrink:0;padding:12px 20px;color:#bcc7bc;font:12px/1.6 Arial,sans-serif}.nycFooterTop{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.nycFooter a{color:inherit}
+#nycNextPage{min-height:44px;padding:8px 13px;background:transparent;color:#eef1e8;border:1px solid #788675;border-radius:3px;font:13px Arial,sans-serif}#nycNextPage[hidden]{display:none}
+#nycDataNote{margin-top:5px}#nycDataNote[data-warning=true]{color:#ffcf63}.nycAttribution{font-size:11px;margin-top:5px;padding-right:54px}.nycEmpty{padding:22px;color:#d5ddcf;font:18px/1.6 Arial,sans-serif}
+@media(max-width:480px){.nycStationSign{padding:14px}.nycSignTop{font-size:11px}#nycStationName{font-size:32px}#nycStationLine{font-size:12px}.nycDirections{padding:10px 12px}.nycDirections button{font-size:13px}.nycColumns,.nycArrival{grid-template-columns:35px minmax(0,1fr) 63px;gap:9px;padding:12px}.nycRoute{font-size:23px;gap:6px}.nycDestination{font-size:18px}.nycDestination small{font-size:11px}.nycCountdown{font-size:25px}.nycCountdown small{font-size:11px}.nycFooter{padding:10px 12px}.nycAttribution{font-size:11px}}
+@media(max-height:550px){.nycStationSign{padding:8px 15px}.nycSignTop{padding-top:4px}#nycStationName{font-size:28px;margin:5px 0}#nycStationLine{display:none}.nycDirections{padding:6px 12px}.nycColumns{padding-block:7px}.nycFooter{padding:6px 12px}.nycAttribution{font-size:10px}}
+
+body.nordicBoard{background:#090e14;color:#f5f7fa;font-family:Arial,Helvetica,sans-serif}
+body.nordicBoard main{display:flex;flex-direction:column;gap:0;width:100%;max-width:none;height:100dvh;min-height:430px;margin:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}
+body.nordicBoard main>header{display:block;flex-shrink:0;min-height:0;height:auto;margin:0;padding:0;border:0}
+body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,body.nordicBoard main>.head,body.nordicBoard #services,body.nordicBoard main>.rotator,body.nordicBoard main>footer{display:none}
+.nordicDisplay[hidden]{display:none!important}.nordicDisplay{--mode-colour:#1d8794;display:flex;flex:1;flex-direction:column;min-height:0;background:#111a25;border:1px solid #38495a;overflow:hidden}
+.nordicHeader{display:block;padding:18px 22px 16px;border-top:6px solid var(--mode-colour);background:#eaf0f5;color:#102334;flex-shrink:0}
+.nordicTop{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#405466;font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px}.nordicClock{font:600 23px/1.3 ui-monospace,monospace;letter-spacing:0;white-space:nowrap}
+.nordicStation{display:flex;gap:16px;align-items:center;margin-top:14px;min-width:0}.nordicSymbol{width:46px;height:46px;flex:0 0 46px;color:var(--mode-colour)}.nordicSymbol svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nordicTitle{min-width:0}.nordicTitle h2{margin:0;color:#102334;font:700 clamp(27px,4vw,46px)/1.12 Arial,sans-serif;overflow-wrap:anywhere;letter-spacing:-1px}.nordicTitle p{margin:7px 0 0;font:14px/1.4 Arial,sans-serif;color:#405466}
+.nordicBand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid #3f5367;flex-shrink:0;background:#1c2b3c}.nordicBand strong{font:700 20px/1.3 Arial,sans-serif}.nordicBand small{font:12px/1.4 Arial,sans-serif;color:#b8c8d5}.nordicBadge{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.3px;border:1px solid #69859a;border-radius:4px;padding:6px 8px;text-align:right;color:#d7e9ed;max-width:45%}
+.nordicColumns,.nordicRow{display:grid;grid-template-columns:64px minmax(0,1fr) 106px 56px;gap:18px;padding:12px 22px;align-items:center}.nordicColumns{font:11px/1.5 Arial,sans-serif;letter-spacing:1px;color:#afc0cf;border-bottom:2px solid #52677b;flex-shrink:0}.nordicColumns>span:nth-last-child(-n+2){text-align:right}
+.nordicRows{display:flex;flex-direction:column;flex:1;min-height:84px;overflow:hidden}.nordicRow{flex:1;max-height:140px;min-height:84px;box-sizing:border-box;border-bottom:1px solid #35495b}.nordicRow:nth-child(even){background:#172230}.nordicRoute{display:inline-flex;justify-content:center;align-items:center;min-width:42px;max-width:70px;min-height:42px;padding:3px 7px;background:var(--route-colour,#245777);border:1px solid #ffffff50;border-radius:5px;font:700 23px/1.25 Arial,sans-serif;overflow-wrap:anywhere;box-sizing:border-box;color:white}
+.nordicDestination{min-width:0;align-self:center}.nordicDestination strong{display:block;font:600 clamp(19px,2.9vw,30px)/1.25 Arial,sans-serif;color:#f2f5f8;overflow-wrap:anywhere}.nordicDestination small{display:block;color:#b4c7d7;font:12px/1.5 Arial,sans-serif;margin-top:7px;overflow-wrap:anywhere}.nordicWhen{text-align:right;font:600 clamp(22px,3.2vw,34px)/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}.nordicWhen small{display:block;font:12px/1.5 Arial,sans-serif;color:#b4c7d7;white-space:normal}.nordicPlace{text-align:right;font:600 22px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}.nordicCancelled strong,.nordicCancelled .nordicWhen{color:#ffb0b0}.nordicCancelled .nordicWhen{font:700 14px/1.4 Arial,sans-serif;white-space:normal}
+.nordicFooter{display:block;flex-shrink:0;background:#172333;padding:12px 22px;color:#c0ccd7;font:12px/1.5 Arial,sans-serif}.nordicFooterTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nordicNext{min-height:44px;padding:8px 13px;border:1px solid #7891a6;border-radius:4px;color:#f5f7fa;background:#23364a;font:600 13px Arial,sans-serif;touch-action:manipulation}.nordicNext[hidden]{display:none}.nordicNext:focus-visible{outline:3px solid #ffdb65;outline-offset:2px}.nordicNote{margin-top:5px}.nordicNote[data-warning=true]{color:#ffd07d}.nordicCredit{margin-top:7px;padding-right:56px;font:11px/1.5 Arial,sans-serif}.nordicCredit a{color:inherit;text-decoration:underline}.nordicEmpty{padding:24px;font:18px/1.6 Arial,sans-serif;color:#d1dce5}
+.nordicAirport{--mode-colour:#f2c94c;background:#080e16}.nordicAirport .nordicHeader{background:#102237;color:#fff}.nordicAirport .nordicTop,.nordicAirport .nordicTitle p{color:#b6c8d9}.nordicAirport .nordicTitle h2{color:#fff}.nordicAirport .nordicSymbol{color:#f2c94c}.nordicAirport .nordicBand{background:#f2c94c;color:#112237}.nordicAirport .nordicBand small{color:#283c4a}.nordicAirport .nordicBadge{color:#162c3f;border-color:#78651b}.nordicAirport .nordicColumns,.nordicAirport .nordicRow{grid-template-columns:86px minmax(0,1fr) 110px 155px 64px}.nordicAirport .nordicColumns>span:nth-last-child(3){text-align:left}.nordicAirport .nordicWhen{text-align:left;color:#f4d876;font-size:27px}.nordicAirport .nordicFlight{font:600 21px/1.4 ui-monospace,monospace;color:#f4d876;overflow-wrap:anywhere}.nordicFlight small{display:block;color:#b4c7d7;font:12px/1.4 Arial,sans-serif;margin-top:5px}.nordicFlightStatus{font:600 17px/1.4 Arial,sans-serif;text-align:right;overflow-wrap:anywhere}.nordicFlightStatus[data-tone=bad]{color:#ffb0b0}.nordicFlightStatus[data-tone=warn]{color:#f4d876}.nordicFlightStatus[data-tone=muted]{color:#bbc8d3}
+@media(max-width:600px){.nordicHeader{display:block;padding:12px}.nordicTop{font-size:10px;letter-spacing:.4px}.nordicClock{font-size:20px}.nordicStation{gap:10px;margin-top:10px}.nordicSymbol{width:34px;height:34px;flex-basis:34px}.nordicTitle h2{font-size:29px}.nordicTitle p{font-size:12px;margin-top:5px}.nordicBand{padding:10px 12px}.nordicBand strong{font-size:17px}.nordicBadge{font-size:10px;padding:5px}.nordicColumns,.nordicRow{grid-template-columns:48px minmax(0,1fr) 73px 37px;gap:9px;padding:12px}.nordicColumns{font-size:10px;letter-spacing:0}.nordicRoute{font-size:19px;min-width:38px;min-height:38px;padding:3px 5px}.nordicDestination strong{font-size:19px}.nordicDestination small{font-size:11px;margin-top:6px}.nordicWhen{font-size:24px}.nordicWhen small{font-size:11px}.nordicPlace{font-size:20px}.nordicFooter{padding:10px 12px;font-size:11px}.nordicAirport .nordicColumns{grid-template-columns:58px minmax(0,1fr) 74px 44px}.nordicAirport .nordicColumns .nordicStatusHead{display:none}.nordicAirport .nordicRow{grid-template-columns:58px minmax(0,1fr) 74px 44px;row-gap:6px;min-height:100px}.nordicAirport .nordicWhen{font-size:19px}.nordicAirport .nordicFlight{font-size:17px}.nordicAirport .nordicDestination strong{font-size:19px}.nordicAirport .nordicFlightStatus{grid-column:2/5;text-align:left;font-size:13px}.nordicAirport .nordicPlace{grid-column:4;grid-row:1;font-size:19px}.nordicAirport .nordicRow .nordicDestination{grid-column:2;grid-row:1}.nordicAirport .nordicFlight{grid-column:3;grid-row:1}.nordicAirport .nordicRow .nordicWhen{grid-column:1;grid-row:1}}
+@media(max-width:360px){.nordicColumns,.nordicRow{grid-template-columns:42px minmax(0,1fr) 62px 30px;gap:7px;padding:10px}.nordicDestination strong{font-size:17px}.nordicWhen{font-size:21px}.nordicPlace{font-size:18px}.nordicAirport .nordicColumns,.nordicAirport .nordicRow{grid-template-columns:51px minmax(0,1fr) 66px 37px;gap:7px}.nordicAirport .nordicDestination strong{font-size:17px}.nordicAirport .nordicFlight{font-size:15px}.nordicTitle h2{font-size:26px}}
+@media(max-height:550px){.nordicHeader{display:block;padding:8px 12px}.nordicStation{margin-top:4px}.nordicTitle h2{font-size:25px}.nordicTitle p{display:none}.nordicSymbol{width:30px;height:30px;flex-basis:30px}.nordicBand{padding:7px 12px}.nordicColumns{padding-block:7px}.nordicFooter{padding:7px 12px}.nordicCredit{font-size:10px;margin-top:4px}.nordicNote{font-size:11px}}
+
+.demoNav>div{flex-wrap:wrap}body.embeddedDemo .demoNav{display:none}body.embeddedDemo main{height:100dvh;min-height:0;flex:1}body.embeddedDemo .nycDisplay,body.embeddedDemo .nordicDisplay{min-height:0}body.embeddedDemo .nycArrival,body.embeddedDemo .nordicRow{min-height:50px;padding-block:5px}body.embeddedDemo .nycAttribution,body.embeddedDemo .nordicCredit{padding-right:0}body.embeddedDemo .nycFooter,body.embeddedDemo .nordicFooter{padding-block:6px}body.embeddedDemo .nycDirections button{min-height:32px;padding:4px}body.embeddedDemo .nycStationSign,body.embeddedDemo .nordicHeader{padding:8px 12px}body.embeddedDemo .nordicBand{padding:6px 12px}body.embeddedDemo .nycColumns,body.embeddedDemo .nordicColumns{padding-block:5px}
 </style>
 <script defer src="/destination-board/campaign-tracking.js"></script>
 </head>
-<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Japan</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
+<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Tokyo</button><button data-demo="nyc" aria-pressed="false">NYC Subway</button><button data-demo="ferry" aria-pressed="false">Norwegian ferries</button><button data-demo="norway" aria-pressed="false">Norway public transport</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>
   <header>
     <div class="titleStack">
@@ -1248,7 +1293,22 @@ body.browserDisplay main, body.japanBoard main { height: auto; min-height: 420px
     <div class="rotatorLabel" id="rotatorLabel">More</div>
     <div id="rotatorService"></div>
   </section>
-  <section id="japanDisplay" class="japanDisplay" aria-label="Japanese railway departures" hidden>
+  
+<section id="nycDisplay" class="nycDisplay" aria-label="New York Subway beta arrivals" hidden>
+ <div class="nycStationSign"><div class="nycSignTop"><span>NEW YORK SUBWAY · BETA</span><time id="nycClock">--:--</time></div><h2 id="nycStationName">New York Subway</h2><div id="nycStationLine"></div></div>
+ <div class="nycDirections" role="group" aria-label="Subway direction"><button type="button" data-nyc-direction="N" aria-pressed="true">Uptown</button><button type="button" data-nyc-direction="S" aria-pressed="false">Downtown</button></div>
+ <div class="nycColumns" aria-hidden="true"><span>LINE</span><span>DESTINATION</span><span>ARRIVAL</span></div>
+ <div id="nycRows" class="nycRows"></div>
+ <div class="nycFooter"><div class="nycFooterTop"><span id="nycPageLabel">Destination Board · Beta</span><button type="button" id="nycNextPage" hidden>Later trains</button></div><div id="nycDataNote" role="status"></div><div class="nycAttribution">MTA data downloaded and served by Destination Board. Independent service; not affiliated with MTA. <a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">Source</a></div></div>
+</section>
+
+<section id="nordicDisplay" class="nordicDisplay" aria-label="Norwegian transport information" hidden>
+ <header class="nordicHeader"><div class="nordicTop"><span id="nordicIdentity">NORWAY · BETA</span><time id="nordicClock" class="nordicClock">--:--</time></div><div class="nordicStation"><span id="nordicSymbol" class="nordicSymbol" aria-hidden="true"></span><div class="nordicTitle"><h2 id="nordicStationName">Norway</h2><p id="nordicStationDetail"></p></div></div></header>
+ <div class="nordicBand"><div><strong id="nordicHeading">Avganger</strong><small id="nordicHeadingEn"> · Departures</small></div><span id="nordicDataBadge" class="nordicBadge"></span></div>
+ <div id="nordicColumns" class="nordicColumns" aria-hidden="true"></div><div id="nordicRows" class="nordicRows"></div>
+ <footer class="nordicFooter"><div class="nordicFooterTop"><span id="nordicPageLabel">Destination Board · Beta</span><button type="button" id="nordicNext" class="nordicNext" hidden>Later services →</button></div><div id="nordicNote" class="nordicNote" role="status"></div><div id="nordicCredit" class="nordicCredit"></div></footer>
+</section>
+<section id="japanDisplay" class="japanDisplay" aria-label="Japanese railway departures" hidden>
     <div class="jp-header">
       <div class="jp-station-code" id="japanStationCode">A<span>10</span></div>
       <div class="jp-station"><div id="japanStationJa" lang="ja">新橋</div><div id="japanStationEn">Shimbashi</div></div>
@@ -2081,7 +2141,100 @@ function renderJapanBoard(state, data) {
   document.getElementById("japanNextPage").disabled = pages <= 1;
   tick();
 }
+
+let nycDirection = 'N', nycPage = 0, nycKey = '';
+function renderNycBoard(state, data) {
+  const key = state.boardId || state.title;
+  if (key !== nycKey) { nycKey = key; nycPage = 0; nycDirection = 'N'; }
+  document.getElementById('nycClock').textContent = new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('nycStationName').textContent = data.station?.name || state.title || 'New York Subway';
+  document.getElementById('nycStationLine').textContent = data.station?.line || (data.station?.routes || []).join(' / ');
+  document.querySelectorAll('[data-nyc-direction]').forEach(button => {
+    button.textContent = data.station?.directions?.[button.dataset.nycDirection] || (button.dataset.nycDirection === 'N' ? 'Direction N' : 'Direction S');
+    button.setAttribute('aria-pressed', String(button.dataset.nycDirection === nycDirection));
+  });
+  const now = Date.now()/1000;
+  const all = (state.services || []).filter(service => service.source === 'nyc-subway' && service.direction === nycDirection);
+  const services = data.status === 'unavailable' ? [] : all.filter(service => Number(service.arrivalAt) >= now && now-Number(service.feedTimestamp) <= 180);
+  const delayed = all.some(service => now-Number(service.feedTimestamp)>60);
+  const note = document.getElementById('nycDataNote');
+  note.dataset.warning = String(displayReconnecting || delayed || !['live','demo'].includes(data.status));
+  note.textContent = displayReconnecting ? 'Out of date · Connection interrupted. Retrying automatically.' : delayed ? 'Out of date · Predictions may not be real time. Retrying automatically.' : data.note || 'NYC Subway beta · Predicted arrivals may change.';
+  const rows = document.getElementById('nycRows');
+  const count = Math.max(1,Math.min(8,Math.floor(rows.clientHeight/(innerWidth < 480 ? 94 : 76))));
+  const pages = Math.max(1,Math.ceil(services.length/count));
+  nycPage %= pages;
+  const start = nycPage*count;
+  const visible = services.slice(start,start+count);
+  rows.innerHTML = visible.map(service => {
+    const colour = /^#[0-9a-f]{6}$/i.test(service.routeColour || '') ? service.routeColour : '#bfc6bd';
+    const seconds = Math.max(0,Number(service.arrivalAt)-now);
+    const due = seconds <= 30 ? 'Due' : `${Math.ceil(seconds/60)}<small> min</small>`;
+    return `<article class="nycArrival"><span class="nycRoute"><span class="nycLineDot" style="background:${colour}" aria-hidden="true"></span>${escapeText(service.route)}</span><div class="nycDestination">${escapeText(service.destination)}<small>${escapeText(data.station?.directions?.[nycDirection] || nycDirection)}</small></div><span class="nycCountdown">${due}</span></article>`;
+  }).join('') || `<div class="nycEmpty">${escapeText(data.status==='unavailable' ? data.emptyMessage || 'Live NYC Subway predictions are unavailable. Retrying automatically.' : all.length && delayed ? 'Predictions are out of date. Waiting for an update.' : 'No predicted arrivals for this direction in the current feed.')}</div>`;
+  document.getElementById('nycPageLabel').textContent = `Sample services${services.length ? ' · '+(start+1)+'–'+(start+visible.length)+' / '+services.length : ''}`;
+  document.getElementById('nycNextPage').hidden = pages <= 1;
+}
+document.querySelectorAll('[data-nyc-direction]').forEach(button => button.addEventListener('click',()=>{
+  nycDirection=button.dataset.nycDirection;nycPage=0;
+  if(lastRenderedState)renderNycBoard(lastRenderedState,lastRenderedState.data || {});
+}));
+document.getElementById('nycNextPage').addEventListener('click',()=>{
+  nycPage++;
+  if(lastRenderedState)renderNycBoard(lastRenderedState,lastRenderedState.data || {});
+});
+
+let nordicPage = 0, nordicKey = '';
+const nordicModeInfo = {
+ all:['Kollektivtransport','Public transport','#245777'],rail:['Tog','Trains','#ae3d48'],bus:['Buss','Buses','#287e47'],
+ metro:['T-bane','Metro','#bd6515'],tram:['Trikk','Trams','#176aa8'],water:['Båt','Ferries','#137d88']
+};
+function nordicIcon(mode) {
+ const paths = mode==='airport' ? '<path d="M3 21l12 1 6 14 3-1-2-13 12-2c4-1 4-5 0-5l-12 1-8-12-3 1 5 12-12 2z"/>' : mode==='water' ? '<path d="M7 22l13-5 13 5-4 10H11zM13 19V9h14v10M17 9V5h6v4M5 36q4-5 8 0t8 0t8 0t8 0"/>' : '<rect x="9" y="9" width="22" height="24" rx="5"/><path d="M9 24h22M14 33l-4 5m16-5 4 5M16 14h8M13 29h2m10 0h2"/>'+ (mode==='tram' ? '<path d="M16 9l4-5 5 5"/>' : '');
+ return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg>';
+}
+function renderNorwayBoard(state,data) {
+ const airport=state.serviceModule?.dataSourceId==='data.norway-airports';
+ const arrivals=airport&&state.mode==='arrivals';
+ const mode=airport?'airport':state.transportMode||data.transportMode||'all';
+ const info=nordicModeInfo[mode]||nordicModeInfo.all;
+ const key=[state.boardId,state.mode,mode].join(':');if(key!==nordicKey){nordicKey=key;nordicPage=0;}
+ const display=document.getElementById('nordicDisplay');display.classList.toggle('nordicAirport',airport);display.style.setProperty('--mode-colour',airport?'#f2c94c':info[2]);
+ document.getElementById('nordicIdentity').textContent=(airport?'FLYPLASS · AIRPORT':'NORGE · NORWAY')+' · BETA';
+ document.getElementById('nordicClock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ document.getElementById('nordicSymbol').innerHTML=nordicIcon(airport?'airport':mode);
+ document.getElementById('nordicStationName').textContent=data.station?.name||state.title||'Norway';
+ document.getElementById('nordicStationDetail').textContent=airport?'Airport information · Norway local time':info[0]+' · '+info[1]+' · Norway local time';
+ document.getElementById('nordicHeading').textContent=arrivals?'Ankomster':'Avganger';
+ document.getElementById('nordicHeadingEn').textContent=arrivals?' · Arrivals':' · Departures';
+ const now=Date.now()/1000,age=now-Date.parse(data.lastSuccessAt||state.updatedAt||'')/1000;
+ const stale=displayReconnecting||age>(airport?360:90);
+ document.getElementById('nordicDataBadge').textContent=data.status==='demo'?'Sample / Eksempel':data.status==='unavailable'?'Unavailable':stale?'Out of date':airport?'Flight updates':data.status==='schedule'?'Timetable':data.status==='mixed'?'Live + timetable':'Live predictions';
+ document.getElementById('nordicColumns').innerHTML=airport?'<span>TIME</span><span>'+(arrivals?'FROM':'DESTINATION')+'</span><span>FLIGHT</span><span class="nordicStatusHead">STATUS</span><span>'+(arrivals?'BELT':'GATE')+'</span>':'<span>LINE</span><span>DESTINATION</span><span>'+(mode==='water'?'DEPARTURE':'NEXT')+'</span><span>'+(mode==='water'?'QUAY':'STOP')+'</span>';
+ const services=data.status==='unavailable'?[]:(state.services||[]).filter(s=>{const event=Number(s.eventAt);return Number.isFinite(event)&&event>=now-(airport&&arrivals?1800:airport?120:15);});
+ const rows=document.getElementById('nordicRows');
+ const rowHeight=airport?(innerWidth<=600?112:100):(innerWidth<=600?108:94);
+ const count=Math.max(1,Math.min(10,Math.floor(rows.clientHeight/rowHeight)));
+ const pages=Math.max(1,Math.ceil(services.length/count));nordicPage%=pages;const start=nordicPage*count,visible=services.slice(start,start+count);
+ rows.innerHTML=visible.map(s=>{
+  const cancelled=/cancelled/i.test(s.status||'');const tone=cancelled?'bad':/^exp|delayed/i.test(s.status||'')?'warn':'muted';
+  if(airport)return `<article class="nordicRow ${cancelled?'nordicCancelled':''}"><time class="nordicWhen">${escapeText(s.time)}</time><div class="nordicDestination"><strong>${escapeText(s.destination)}</strong></div><div class="nordicFlight">${escapeText(s.flightNumber||'—')}<small>${escapeText(s.operator||'')}</small></div><div class="nordicFlightStatus" data-tone="${tone}">${escapeText(String(s.status||'Scheduled').replace(/^Exp /,'Expected '))}</div><div class="nordicPlace">${escapeText((arrivals?s.baggageBelt:s.gate)||'—')}</div></article>`;
+  const rowInfo=nordicModeInfo[s.transportMode]||nordicModeInfo.all;
+  const live=s.realtime&&!stale;const seconds=Number(s.eventAt)-now;
+  const due=cancelled?'Cancelled':live&&s.transportMode!=='water'?(seconds<=30?'Now':Math.ceil(seconds/60)+' min'):(s.expected||s.time||'—');
+  const status=cancelled?'Cancelled':!s.realtime?'Scheduled':stale?'Out of date':s.status||'Predicted';
+  return `<article class="nordicRow ${cancelled?'nordicCancelled':''}"><span class="nordicRoute" style="--route-colour:${rowInfo[2]}">${escapeText(s.route||'—')}</span><div class="nordicDestination"><strong>${escapeText(s.destination)}</strong><small>${escapeText([rowInfo[1],s.operatorName,status].filter(Boolean).join(' · '))}</small></div><div class="nordicWhen">${escapeText(due)}${live&&s.transportMode!=='water'&&!cancelled?'<small>'+escapeText(s.expected||s.time)+'</small>':''}</div><div class="nordicPlace">${escapeText(s.platform||'—')}</div></article>`;
+ }).join('')||'<div class="nordicEmpty">'+escapeText(data.status==='unavailable'?(data.emptyMessage||'Information unavailable. Retrying automatically.'):data.emptyMessage||'No services reported for this period.')+'</div>';
+ document.getElementById('nordicPageLabel').textContent='Sample / Eksempel'+(services.length?' · '+(start+1)+'–'+(start+visible.length)+' / '+services.length:'');
+ document.getElementById('nordicNext').hidden=pages<=1;
+ const note=document.getElementById('nordicNote');note.dataset.warning=String(stale||data.status==='unavailable');
+ note.textContent=stale?'Out of date · Connection interrupted or update overdue. Retrying automatically.':data.note||'Service information may change.';
+ document.getElementById('nordicCredit').innerHTML=airport?'<a href="https://www.avinor.no/" target="_blank" rel="noreferrer">Flight data from Avinor</a>':'Data from Entur AS · Adapted for Destination Board · <a href="https://data.norge.no/nlod/en/2.0" target="_blank" rel="noreferrer">NLOD licence</a>';
+}
+document.getElementById('nordicNext').addEventListener('click',()=>{nordicPage++;if(lastRenderedState)renderNorwayBoard(lastRenderedState,lastRenderedState.data||{});});
+
 const displayRenderers = {
+  nyc:renderNycBoard, norway:renderNorwayBoard,
   "japan-rail": renderJapanBoard,
   rail: (state, data) => renderStandardDisplayState(state, data, false),
   flight: (state, data) => renderStandardDisplayState(state, data, true),
@@ -2098,6 +2251,9 @@ function render(state, refreshSchedule = true) {
     ((state.services || []).some(service => service.serviceType === "bus") ? "bus" :
     ((state.services || []).some(service => service.serviceType === "flight") ? "flight" : "rail"))
   );
+  const isNyc = !state.error && boardType === "nyc", isNordic = !state.error && boardType === "norway";
+  document.body.classList.toggle("nycBoard",isNyc);document.body.classList.toggle("nordicBoard",isNordic);
+  document.getElementById("nycDisplay").hidden=!isNyc;document.getElementById("nordicDisplay").hidden=!isNordic;
   const isJapanBoard = !state.error && boardType === "japan-rail";
   document.body.classList.toggle("japanBoard", isJapanBoard);
   document.getElementById("japanDisplay").hidden = !isJapanBoard;
@@ -2167,7 +2323,10 @@ function scheduleRefresh(delayMs = 120000) {
 }
 
 const japanDemoStations = [{"code": "JP-TOEI-110", "name": "Shimbashi / 新橋 · Asakusa Line", "label": "Shimbashi / 新橋", "line": "Asakusa Line · A-10", "metadata": {"nameJa": "新橋", "nameEn": "Shimbashi", "code": "A-10", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-301", "name": "Shinjuku / 新宿 · Shinjuku Line", "label": "Shinjuku / 新宿", "line": "Shinjuku Line · S-01", "metadata": {"nameJa": "新宿", "nameEn": "Shinjuku", "code": "S-01", "lineJa": "新宿線", "lineEn": "Shinjuku Line", "lineColour": "9FB01C"}}, {"code": "JP-TOEI-118", "name": "Asakusa / 浅草 · Asakusa Line", "label": "Asakusa / 浅草", "line": "Asakusa Line · A-18", "metadata": {"nameJa": "浅草", "nameEn": "Asakusa", "code": "A-18", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-424", "name": "Roppongi / 六本木 · Oedo Line", "label": "Roppongi / 六本木", "line": "Oedo Line · E-23", "metadata": {"nameJa": "六本木", "nameEn": "Roppongi", "code": "E-23", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-410", "name": "Ueno-okachimachi / 上野御徒町 · Oedo Line", "label": "Ueno-okachimachi / 上野御徒町", "line": "Oedo Line · E-09", "metadata": {"nameJa": "上野御徒町", "nameEn": "Ueno-okachimachi", "code": "E-09", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-109", "name": "Daimon / 大門 · Asakusa Line", "label": "Daimon / 大門", "line": "Asakusa Line · A-09", "metadata": {"nameJa": "大門", "nameEn": "Daimon", "code": "A-09", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}];
-let demoMode = new URLSearchParams(location.search).get("board") === "japan" ? "japan" : "rail";
+const demoParams=new URLSearchParams(location.search);
+const allowedModes=["rail","bus","tube","japan","nyc","norway","ferry"];
+let demoMode=allowedModes.includes(demoParams.get("board"))?demoParams.get("board"):"rail";
+if(demoParams.get("embed")==="1")document.body.classList.add("embeddedDemo");
 let demoJapanCode = japanDemoStations[0].code;
 const demoJapanSelect = document.getElementById("demoJapanStation");
 demoJapanSelect.innerHTML = japanDemoStations.map(station => `<option value="${escapeText(station.code)}">${escapeText(station.name)}</option>`).join("");
@@ -2181,6 +2340,16 @@ function load() {
  {time:"14:30",destination:"The Model Railway",status:"On time",platform:"9",operator:"Your custom service",callingPoints:["The Kitchen","Your Happy Place"]}];
  if(demoMode === "tube") {base.title="King’s Cross St Pancras";base.platformFilter=["Sample Piccadilly line arrivals"];base.services=[{destination:"Cockfosters",due:"2 min",line:"Piccadilly",serviceType:"tube"},{destination:"Heathrow T5",due:"5 min",line:"Piccadilly",serviceType:"tube"},{destination:"Uxbridge",due:"8 min",line:"Piccadilly",serviceType:"tube"}];}
  if(demoMode === "bus") {base.title="Your London bus stop · Sample arrivals";base.services=[{route:"73",destination:"Stoke Newington",due:"2 min",serviceType:"bus"},{route:"38",destination:"Clapton Pond",due:"5 min",serviceType:"bus"},{route:"19",destination:"Finsbury Park",due:"8 min",serviceType:"bus"},{route:"73",destination:"Stoke Newington",due:"12 min",serviceType:"bus"}];}
+ if(demoMode === "nyc"){
+  const now=Date.now()/1000; base.title="Times Sq – 42 St";base.timezone="America/New_York";
+  base.data={status:"demo",label:"Sample",note:"Illustrative services, not live travel information.",station:{name:base.title,line:"1 / 2 / 3",directions:{N:"Uptown",S:"Downtown"}}};
+  base.services=[["1","Van Cortlandt Park – 242 St","N"],["2","Wakefield – 241 St","N"],["3","Harlem – 148 St","N"],["1","South Ferry","S"],["2","Flatbush Av","S"],["3","New Lots Av","S"]].map((r,i)=>({source:"nyc-subway",route:r[0],destination:r[1],direction:r[2],routeColour:"#EE352E",arrivalAt:now+(i%3+1)*180,feedTimestamp:now}));
+ }
+ if(demoMode === "norway" || demoMode === "ferry"){
+  const now=Date.now()/1000; base.title="Oslo S / Jernbanetorget";base.timezone="Europe/Oslo";base.transportMode="all";base.boardType="norway";
+  base.data={status:"demo",label:"Sample",lastSuccessAt:new Date().toISOString(),note:"Eksempelavganger · Sample services, not live.",station:{name:base.title}};
+  base.services=[["L1","Lillestrøm","rail"],["4","Vestli","metro"],["12","Majorstuen","tram"],["31","Fornebu","bus"]].map((r,i)=>({route:r[0],destination:r[1],transportMode:r[2],eventAt:now+(i+1)*180,time:new Date((now+(i+1)*180)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
+ }
  if(demoMode === "japan") {
   const station = japanDemoStations.find(item => item.code === demoJapanCode) || japanDemoStations[0];
   base.boardId = station.code; base.title = station.label; base.boardType = "japan-rail"; base.timezone = "Asia/Tokyo";
@@ -2188,6 +2357,10 @@ function load() {
   base.data = {status:"demo",label:"Sample services",station:station.metadata,notices:["表示例です。実際の列車ではありません。 / Illustrative services only. This demo is not live travel information."]};
   const destinations = station.line.includes("Oedo") ? [["都庁前","Tochomae"],["光が丘","Hikarigaoka"]] : station.line.includes("Shinjuku") ? [["本八幡","Motoyawata"],["橋本","Hashimoto"]] : [["押上","Oshiage"],["西馬込","Nishi-magome"],["羽田空港","Haneda Airport"]];
   base.services = Array.from({length:8},(_,i)=>{const dest=destinations[i%destinations.length];const time=new Date(Date.now()+(i*5+3)*60000).toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});return {id:`sample-${station.code}-${i}`,time,destination:dest[1],destinationJa:dest[0],destinationEn:dest[1],source:"japan-rail",status:"Scheduled"};});
+ }
+ if(demoMode==="ferry"){
+  const now=Date.now()/1000; base.title="Aker brygge";base.transportMode="water";base.data.station={name:base.title};
+  base.services=[["B1","Hovedøya"],["B2","Gressholmen"],["B10","Nesoddtangen"]].map((r,i)=>({route:r[0],destination:r[1],transportMode:"water",eventAt:now+(i+1)*600,time:new Date((now+(i+1)*600)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
  }
  document.getElementById("demoJapanPicker").hidden = demoMode !== "japan";
  document.getElementById("demoHint").textContent = demoMode === "japan" ? "Japanese display example · Sample services, not live · Japan time (JST) · Toei lines only" : "Interactive demo · Sample services, not live · No sign-in needed";

@@ -4,3 +4,21 @@
 .more-to-come{margin-top:42px;padding:28px 0 0;border-top:1px dashed #a3ae9d;display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}.more-to-come h3{font-size:26px;letter-spacing:-.7px;margin:0}.more-to-come p{color:var(--muted);font-size:15px;margin:0}.more-to-come a{font-size:12px;font-weight:650;margin-left:auto;text-underline-offset:4px}@media(max-width:760px){.more-to-come{gap:12px}.more-to-come p,.more-to-come a{flex-basis:100%;margin-left:0}}
 
 .brand small{display:block;font-size:10px;letter-spacing:.3px;font-weight:600;margin-top:5px;color:var(--muted)}.brand img{border-radius:9px;background:transparent}.footer-brand{display:flex;align-items:center;gap:12px;font-size:14px}.footer-brand img{border-radius:50%;background:#000;width:36px;height:36px}
+
+/* International demo: keep the original frame and shelf. */
+#hero-demo{display:block;border:0;width:100%;height:440px;background:#141b18;border-radius:2px;color-scheme:dark}
+#hero-demo[hidden],.board-switch button[hidden]{display:none!important}
+.country-switch,.board-switch{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.country-switch{margin-top:24px}.board-switch{margin-top:6px}
+.country-switch button{border:1px solid transparent;border-radius:3px;min-height:42px;padding:8px 12px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+.country-switch button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:#ffffff60}
+.route-strip>.wrap{flex-wrap:wrap}
+.mode-grid article:nth-child(n+4) h3{margin-top:28px}
+@media(max-width:760px){#hero-demo{height:440px}.mode-grid article:nth-child(n+4){padding-right:0}}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--paper:#202824;--ink:#e5e8df;--muted:#b5c0b7;--line:#48564e;--amber:#efb72f}
+h1 em{color:#f0d77c}.button{background:#dce5d9;color:#172823;border-color:#dce5d9}.button:hover{background:#bcd0be}
+.country-switch button[aria-pressed=true],.board-switch button[aria-pressed=true]{background:#ffffff12}
+.route-strip{color:#172823}.screen-story,.price-card{background:#29332d}.how-section{background:#29332d}.steps li>span,.mode-detail{color:#b4c6b4}
+.geek-section{background:#121b16;color:#e5e8df}.rail-symbol,.bus-symbol{color:#ec8e83}.bus-symbol,.tube-symbol{border-color:#ec8e83}.tube-symbol{color:#bbd2ec}
+}
