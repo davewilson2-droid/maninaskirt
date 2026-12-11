@@ -1271,7 +1271,7 @@ body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,bod
 </style>
 <script defer src="/destination-board/campaign-tracking.js"></script>
 </head>
-<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Tokyo</button><button data-demo="nyc" aria-pressed="false">NYC Subway</button><button data-demo="norway" aria-pressed="false">Norway</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
+<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Tokyo</button><button data-demo="nyc" aria-pressed="false">NYC Subway</button><button data-demo="ferry" aria-pressed="false">Norwegian ferries</button><button data-demo="norway" aria-pressed="false">Norway public transport</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>
   <header>
     <div class="titleStack">
@@ -2324,7 +2324,7 @@ function scheduleRefresh(delayMs = 120000) {
 
 const japanDemoStations = [{"code": "JP-TOEI-110", "name": "Shimbashi / 新橋 · Asakusa Line", "label": "Shimbashi / 新橋", "line": "Asakusa Line · A-10", "metadata": {"nameJa": "新橋", "nameEn": "Shimbashi", "code": "A-10", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-301", "name": "Shinjuku / 新宿 · Shinjuku Line", "label": "Shinjuku / 新宿", "line": "Shinjuku Line · S-01", "metadata": {"nameJa": "新宿", "nameEn": "Shinjuku", "code": "S-01", "lineJa": "新宿線", "lineEn": "Shinjuku Line", "lineColour": "9FB01C"}}, {"code": "JP-TOEI-118", "name": "Asakusa / 浅草 · Asakusa Line", "label": "Asakusa / 浅草", "line": "Asakusa Line · A-18", "metadata": {"nameJa": "浅草", "nameEn": "Asakusa", "code": "A-18", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-424", "name": "Roppongi / 六本木 · Oedo Line", "label": "Roppongi / 六本木", "line": "Oedo Line · E-23", "metadata": {"nameJa": "六本木", "nameEn": "Roppongi", "code": "E-23", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-410", "name": "Ueno-okachimachi / 上野御徒町 · Oedo Line", "label": "Ueno-okachimachi / 上野御徒町", "line": "Oedo Line · E-09", "metadata": {"nameJa": "上野御徒町", "nameEn": "Ueno-okachimachi", "code": "E-09", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-109", "name": "Daimon / 大門 · Asakusa Line", "label": "Daimon / 大門", "line": "Asakusa Line · A-09", "metadata": {"nameJa": "大門", "nameEn": "Daimon", "code": "A-09", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}];
 const demoParams=new URLSearchParams(location.search);
-const allowedModes=["rail","bus","tube","japan","nyc","norway"];
+const allowedModes=["rail","bus","tube","japan","nyc","norway","ferry"];
 let demoMode=allowedModes.includes(demoParams.get("board"))?demoParams.get("board"):"rail";
 if(demoParams.get("embed")==="1")document.body.classList.add("embeddedDemo");
 let demoJapanCode = japanDemoStations[0].code;
@@ -2345,8 +2345,8 @@ function load() {
   base.data={status:"demo",label:"Sample",note:"Illustrative services, not live travel information.",station:{name:base.title,line:"1 / 2 / 3",directions:{N:"Uptown",S:"Downtown"}}};
   base.services=[["1","Van Cortlandt Park – 242 St","N"],["2","Wakefield – 241 St","N"],["3","Harlem – 148 St","N"],["1","South Ferry","S"],["2","Flatbush Av","S"],["3","New Lots Av","S"]].map((r,i)=>({source:"nyc-subway",route:r[0],destination:r[1],direction:r[2],routeColour:"#EE352E",arrivalAt:now+(i%3+1)*180,feedTimestamp:now}));
  }
- if(demoMode === "norway"){
-  const now=Date.now()/1000; base.title="Oslo S / Jernbanetorget";base.timezone="Europe/Oslo";base.transportMode="all";
+ if(demoMode === "norway" || demoMode === "ferry"){
+  const now=Date.now()/1000; base.title="Oslo S / Jernbanetorget";base.timezone="Europe/Oslo";base.transportMode="all";base.boardType="norway";
   base.data={status:"demo",label:"Sample",lastSuccessAt:new Date().toISOString(),note:"Eksempelavganger · Sample services, not live.",station:{name:base.title}};
   base.services=[["L1","Lillestrøm","rail"],["4","Vestli","metro"],["12","Majorstuen","tram"],["31","Fornebu","bus"]].map((r,i)=>({route:r[0],destination:r[1],transportMode:r[2],eventAt:now+(i+1)*180,time:new Date((now+(i+1)*180)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
  }
@@ -2357,6 +2357,10 @@ function load() {
   base.data = {status:"demo",label:"Sample services",station:station.metadata,notices:["表示例です。実際の列車ではありません。 / Illustrative services only. This demo is not live travel information."]};
   const destinations = station.line.includes("Oedo") ? [["都庁前","Tochomae"],["光が丘","Hikarigaoka"]] : station.line.includes("Shinjuku") ? [["本八幡","Motoyawata"],["橋本","Hashimoto"]] : [["押上","Oshiage"],["西馬込","Nishi-magome"],["羽田空港","Haneda Airport"]];
   base.services = Array.from({length:8},(_,i)=>{const dest=destinations[i%destinations.length];const time=new Date(Date.now()+(i*5+3)*60000).toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});return {id:`sample-${station.code}-${i}`,time,destination:dest[1],destinationJa:dest[0],destinationEn:dest[1],source:"japan-rail",status:"Scheduled"};});
+ }
+ if(demoMode==="ferry"){
+  const now=Date.now()/1000; base.title="Aker brygge";base.transportMode="water";base.data.station={name:base.title};
+  base.services=[["B1","Hovedøya"],["B2","Gressholmen"],["B10","Nesoddtangen"]].map((r,i)=>({route:r[0],destination:r[1],transportMode:"water",eventAt:now+(i+1)*600,time:new Date((now+(i+1)*600)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
  }
  document.getElementById("demoJapanPicker").hidden = demoMode !== "japan";
  document.getElementById("demoHint").textContent = demoMode === "japan" ? "Japanese display example · Sample services, not live · Japan time (JST) · Toei lines only" : "Interactive demo · Sample services, not live · No sign-in needed";
