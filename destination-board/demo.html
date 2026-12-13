@@ -1269,7 +1269,7 @@ body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,bod
 
 .demoNav>div{flex-wrap:wrap}body.embeddedDemo .demoNav{display:none}body.embeddedDemo main{height:100dvh;min-height:0;flex:1}body.embeddedDemo .nycDisplay,body.embeddedDemo .nordicDisplay{min-height:0}body.embeddedDemo .nycArrival,body.embeddedDemo .nordicRow{min-height:50px;padding-block:5px}body.embeddedDemo .nycAttribution,body.embeddedDemo .nordicCredit{padding-right:0}body.embeddedDemo .nycFooter,body.embeddedDemo .nordicFooter{padding-block:6px}body.embeddedDemo .nycDirections button{min-height:32px;padding:4px}body.embeddedDemo .nycStationSign,body.embeddedDemo .nordicHeader{padding:8px 12px}body.embeddedDemo .nordicBand{padding:6px 12px}body.embeddedDemo .nycColumns,body.embeddedDemo .nordicColumns{padding-block:5px}
 </style>
-<script defer src="/destination-board/campaign-tracking.js"></script>
+<script defer src="/destination-board/campaign-tracking.js?v=20261213-consent2"></script>
 <link data-db-logo rel="icon" href="/destination-board/logo.svg" type="image/svg+xml"></head>
 <body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Tokyo</button><button data-demo="nyc" aria-pressed="false">NYC Subway</button><button data-demo="ferry" aria-pressed="false">Norwegian ferries</button><button data-demo="norway" aria-pressed="false">Norway public transport</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>
@@ -2367,7 +2367,18 @@ function load() {
  document.querySelectorAll("[data-demo]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.demo===demoMode)));
  render(base,false);
 }
-document.querySelectorAll("[data-demo]").forEach(button=>button.addEventListener("click",()=>{demoMode=button.dataset.demo;document.querySelectorAll("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));load();}));
+function selectDemoMode(mode) {
+ if (!allowedModes.includes(mode)) return;
+ demoMode = mode;
+ // Keep copied links and reloads on the board the visitor actually selected.
+ const url = new URL(location.href);
+ url.searchParams.set("board", demoMode);
+ try { history.replaceState(history.state, "", url); } catch (_) {}
+ // The home page uses the same preference when opening its full demo.
+ try { localStorage.setItem("db-home-board", demoMode); } catch (_) {}
+ load();
+}
+document.querySelectorAll("[data-demo]").forEach(button=>button.addEventListener("click",()=>selectDemoMode(button.dataset.demo)));
 function tick() {
   const options = { hour: "2-digit", minute: "2-digit" };
   if (boardTimezone) options.timeZone = boardTimezone;
