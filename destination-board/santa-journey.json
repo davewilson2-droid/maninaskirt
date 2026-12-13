@@ -1,0 +1,3958 @@
+{
+  "version": 1,
+  "departureUTC": "2026-12-24T09:00:00Z",
+  "route": [
+    {
+      "name": "Kiritimati",
+      "country": "Kiribati",
+      "tz": "Pacific/Kiritimati",
+      "minute": 42.5
+    },
+    {
+      "name": "Tabwakea",
+      "country": "Kiribati",
+      "tz": "Pacific/Kiritimati",
+      "minute": 55
+    },
+    {
+      "name": "Waitangi (Chatham Islands)",
+      "country": "New Zealand",
+      "tz": "Pacific/Chatham",
+      "minute": 82.5
+    },
+    {
+      "name": "Gisborne",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 101.25
+    },
+    {
+      "name": "Rotorua",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 105
+    },
+    {
+      "name": "Auckland",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 108.75
+    },
+    {
+      "name": "Wellington",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 112.5
+    },
+    {
+      "name": "Nelson",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 116.25
+    },
+    {
+      "name": "Christchurch",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 120
+    },
+    {
+      "name": "Dunedin",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 123.75
+    },
+    {
+      "name": "Queenstown",
+      "country": "New Zealand",
+      "tz": "Pacific/Auckland",
+      "minute": 127.5
+    },
+    {
+      "name": "Apia",
+      "country": "Samoa",
+      "tz": "Pacific/Apia",
+      "minute": 131.25
+    },
+    {
+      "name": "Salelologa",
+      "country": "Samoa",
+      "tz": "Pacific/Apia",
+      "minute": 135
+    },
+    {
+      "name": "Neiafu",
+      "country": "Tonga",
+      "tz": "Pacific/Tongatapu",
+      "minute": 138.75
+    },
+    {
+      "name": "Nukuʻalofa",
+      "country": "Tonga",
+      "tz": "Pacific/Tongatapu",
+      "minute": 142.5
+    },
+    {
+      "name": "Fakaofo",
+      "country": "Tokelau",
+      "tz": "Pacific/Fakaofo",
+      "minute": 146.25
+    },
+    {
+      "name": "Labasa",
+      "country": "Fiji",
+      "tz": "Pacific/Fiji",
+      "minute": 157.5
+    },
+    {
+      "name": "Suva",
+      "country": "Fiji",
+      "tz": "Pacific/Fiji",
+      "minute": 165
+    },
+    {
+      "name": "Nadi",
+      "country": "Fiji",
+      "tz": "Pacific/Fiji",
+      "minute": 172.5
+    },
+    {
+      "name": "Tarawa",
+      "country": "Kiribati",
+      "tz": "Pacific/Tarawa",
+      "minute": 180
+    },
+    {
+      "name": "Majuro",
+      "country": "Marshall Islands",
+      "tz": "Pacific/Majuro",
+      "minute": 187.5
+    },
+    {
+      "name": "Funafuti",
+      "country": "Tuvalu",
+      "tz": "Pacific/Funafuti",
+      "minute": 195
+    },
+    {
+      "name": "Yaren",
+      "country": "Nauru",
+      "tz": "Pacific/Nauru",
+      "minute": 202.5
+    },
+    {
+      "name": "Lifou",
+      "country": "New Caledonia",
+      "tz": "Pacific/Noumea",
+      "minute": 213
+    },
+    {
+      "name": "Nouméa",
+      "country": "New Caledonia",
+      "tz": "Pacific/Noumea",
+      "minute": 216
+    },
+    {
+      "name": "Luganville",
+      "country": "Vanuatu",
+      "tz": "Pacific/Efate",
+      "minute": 219
+    },
+    {
+      "name": "Port Vila",
+      "country": "Vanuatu",
+      "tz": "Pacific/Efate",
+      "minute": 222
+    },
+    {
+      "name": "Gizo",
+      "country": "Solomon Islands",
+      "tz": "Pacific/Guadalcanal",
+      "minute": 225
+    },
+    {
+      "name": "Honiara",
+      "country": "Solomon Islands",
+      "tz": "Pacific/Guadalcanal",
+      "minute": 228
+    },
+    {
+      "name": "Byron Bay",
+      "country": "Australia",
+      "tz": "Australia/Sydney",
+      "minute": 231
+    },
+    {
+      "name": "Newcastle",
+      "country": "Australia",
+      "tz": "Australia/Sydney",
+      "minute": 234
+    },
+    {
+      "name": "Sydney",
+      "country": "Australia",
+      "tz": "Australia/Sydney",
+      "minute": 237
+    },
+    {
+      "name": "Canberra",
+      "country": "Australia",
+      "tz": "Australia/Sydney",
+      "minute": 240
+    },
+    {
+      "name": "Melbourne",
+      "country": "Australia",
+      "tz": "Australia/Sydney",
+      "minute": 243
+    },
+    {
+      "name": "Ballarat",
+      "country": "Australia",
+      "tz": "Australia/Sydney",
+      "minute": 246
+    },
+    {
+      "name": "Launceston",
+      "country": "Australia",
+      "tz": "Australia/Hobart",
+      "minute": 249
+    },
+    {
+      "name": "Hobart",
+      "country": "Australia",
+      "tz": "Australia/Hobart",
+      "minute": 252
+    },
+    {
+      "name": "Adelaide",
+      "country": "Australia",
+      "tz": "Australia/Adelaide",
+      "minute": 265
+    },
+    {
+      "name": "Port Augusta",
+      "country": "Australia",
+      "tz": "Australia/Adelaide",
+      "minute": 275
+    },
+    {
+      "name": "Cairns",
+      "country": "Australia",
+      "tz": "Australia/Brisbane",
+      "minute": 288
+    },
+    {
+      "name": "Townsville",
+      "country": "Australia",
+      "tz": "Australia/Brisbane",
+      "minute": 291
+    },
+    {
+      "name": "Brisbane",
+      "country": "Australia",
+      "tz": "Australia/Brisbane",
+      "minute": 294
+    },
+    {
+      "name": "Toowoomba",
+      "country": "Australia",
+      "tz": "Australia/Brisbane",
+      "minute": 297
+    },
+    {
+      "name": "Rabaul",
+      "country": "Papua New Guinea",
+      "tz": "Pacific/Port_Moresby",
+      "minute": 300
+    },
+    {
+      "name": "Goroka",
+      "country": "Papua New Guinea",
+      "tz": "Pacific/Port_Moresby",
+      "minute": 303
+    },
+    {
+      "name": "Port Moresby",
+      "country": "Papua New Guinea",
+      "tz": "Pacific/Port_Moresby",
+      "minute": 306
+    },
+    {
+      "name": "Hagåtña",
+      "country": "Guam",
+      "tz": "Pacific/Guam",
+      "minute": 309
+    },
+    {
+      "name": "Saipan",
+      "country": "Northern Mariana Islands",
+      "tz": "Pacific/Saipan",
+      "minute": 312
+    },
+    {
+      "name": "Darwin",
+      "country": "Australia",
+      "tz": "Australia/Darwin",
+      "minute": 325
+    },
+    {
+      "name": "Alice Springs",
+      "country": "Australia",
+      "tz": "Australia/Darwin",
+      "minute": 335
+    },
+    {
+      "name": "Sapporo",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 347.143
+    },
+    {
+      "name": "Hakodate",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 349.286
+    },
+    {
+      "name": "Sendai",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 351.429
+    },
+    {
+      "name": "Nikkō",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 353.571
+    },
+    {
+      "name": "Tokyo",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 355.714
+    },
+    {
+      "name": "Kanazawa",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 357.857
+    },
+    {
+      "name": "Kyoto",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 360
+    },
+    {
+      "name": "Osaka",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 362.143
+    },
+    {
+      "name": "Hiroshima",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 364.286
+    },
+    {
+      "name": "Fukuoka",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 366.429
+    },
+    {
+      "name": "Naha",
+      "country": "Japan",
+      "tz": "Asia/Tokyo",
+      "minute": 368.571
+    },
+    {
+      "name": "Sokcho",
+      "country": "South Korea",
+      "tz": "Asia/Seoul",
+      "minute": 370.714
+    },
+    {
+      "name": "Seoul",
+      "country": "South Korea",
+      "tz": "Asia/Seoul",
+      "minute": 372.857
+    },
+    {
+      "name": "Busan",
+      "country": "South Korea",
+      "tz": "Asia/Seoul",
+      "minute": 375
+    },
+    {
+      "name": "Jeju",
+      "country": "South Korea",
+      "tz": "Asia/Seoul",
+      "minute": 377.143
+    },
+    {
+      "name": "Pyongyang",
+      "country": "North Korea",
+      "tz": "Asia/Pyongyang",
+      "minute": 379.286
+    },
+    {
+      "name": "Dili",
+      "country": "Timor-Leste",
+      "tz": "Asia/Dili",
+      "minute": 381.429
+    },
+    {
+      "name": "Jayapura",
+      "country": "Indonesia",
+      "tz": "Asia/Jayapura",
+      "minute": 383.571
+    },
+    {
+      "name": "Ambon",
+      "country": "Indonesia",
+      "tz": "Asia/Jayapura",
+      "minute": 385.714
+    },
+    {
+      "name": "Koror",
+      "country": "Palau",
+      "tz": "Pacific/Palau",
+      "minute": 387.857
+    },
+    {
+      "name": "Broome",
+      "country": "Australia",
+      "tz": "Australia/Perth",
+      "minute": 391.818
+    },
+    {
+      "name": "Perth",
+      "country": "Australia",
+      "tz": "Australia/Perth",
+      "minute": 393.636
+    },
+    {
+      "name": "Albany",
+      "country": "Australia",
+      "tz": "Australia/Perth",
+      "minute": 395.455
+    },
+    {
+      "name": "Baguio",
+      "country": "Philippines",
+      "tz": "Asia/Manila",
+      "minute": 397.273
+    },
+    {
+      "name": "Manila",
+      "country": "Philippines",
+      "tz": "Asia/Manila",
+      "minute": 399.091
+    },
+    {
+      "name": "Cebu",
+      "country": "Philippines",
+      "tz": "Asia/Manila",
+      "minute": 400.909
+    },
+    {
+      "name": "Davao",
+      "country": "Philippines",
+      "tz": "Asia/Manila",
+      "minute": 402.727
+    },
+    {
+      "name": "Hualien",
+      "country": "Taiwan",
+      "tz": "Asia/Taipei",
+      "minute": 404.545
+    },
+    {
+      "name": "Taipei",
+      "country": "Taiwan",
+      "tz": "Asia/Taipei",
+      "minute": 406.364
+    },
+    {
+      "name": "Kaohsiung",
+      "country": "Taiwan",
+      "tz": "Asia/Taipei",
+      "minute": 408.182
+    },
+    {
+      "name": "Hong Kong",
+      "country": "Hong Kong",
+      "tz": "Asia/Hong_Kong",
+      "minute": 410
+    },
+    {
+      "name": "Macao",
+      "country": "Macao",
+      "tz": "Asia/Macau",
+      "minute": 411.818
+    },
+    {
+      "name": "Harbin",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 413.636
+    },
+    {
+      "name": "Beijing",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 415.455
+    },
+    {
+      "name": "Qingdao",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 417.273
+    },
+    {
+      "name": "Shanghai",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 419.091
+    },
+    {
+      "name": "Hangzhou",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 420.909
+    },
+    {
+      "name": "Guangzhou",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 422.727
+    },
+    {
+      "name": "Chengdu",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 424.545
+    },
+    {
+      "name": "Kunming",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 426.364
+    },
+    {
+      "name": "Lhasa",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 428.182
+    },
+    {
+      "name": "Ürümqi",
+      "country": "China",
+      "tz": "Asia/Shanghai",
+      "minute": 430
+    },
+    {
+      "name": "Ulaanbaatar",
+      "country": "Mongolia",
+      "tz": "Asia/Ulaanbaatar",
+      "minute": 431.818
+    },
+    {
+      "name": "Erdenet",
+      "country": "Mongolia",
+      "tz": "Asia/Ulaanbaatar",
+      "minute": 433.636
+    },
+    {
+      "name": "Kota Kinabalu",
+      "country": "Malaysia",
+      "tz": "Asia/Kuala_Lumpur",
+      "minute": 435.455
+    },
+    {
+      "name": "Kuching",
+      "country": "Malaysia",
+      "tz": "Asia/Kuala_Lumpur",
+      "minute": 437.273
+    },
+    {
+      "name": "Kuala Lumpur",
+      "country": "Malaysia",
+      "tz": "Asia/Kuala_Lumpur",
+      "minute": 439.091
+    },
+    {
+      "name": "George Town",
+      "country": "Malaysia",
+      "tz": "Asia/Kuala_Lumpur",
+      "minute": 440.909
+    },
+    {
+      "name": "Bandar Seri Begawan",
+      "country": "Brunei",
+      "tz": "Asia/Brunei",
+      "minute": 442.727
+    },
+    {
+      "name": "Singapore",
+      "country": "Singapore",
+      "tz": "Asia/Singapore",
+      "minute": 444.545
+    },
+    {
+      "name": "Makassar",
+      "country": "Indonesia",
+      "tz": "Asia/Makassar",
+      "minute": 446.364
+    },
+    {
+      "name": "Denpasar",
+      "country": "Indonesia",
+      "tz": "Asia/Makassar",
+      "minute": 448.182
+    },
+    {
+      "name": "Surabaya",
+      "country": "Indonesia",
+      "tz": "Asia/Jakarta",
+      "minute": 452.647
+    },
+    {
+      "name": "Yogyakarta",
+      "country": "Indonesia",
+      "tz": "Asia/Jakarta",
+      "minute": 455.294
+    },
+    {
+      "name": "Jakarta",
+      "country": "Indonesia",
+      "tz": "Asia/Jakarta",
+      "minute": 457.941
+    },
+    {
+      "name": "Banda Aceh",
+      "country": "Indonesia",
+      "tz": "Asia/Jakarta",
+      "minute": 460.588
+    },
+    {
+      "name": "Hanoi",
+      "country": "Vietnam",
+      "tz": "Asia/Ho_Chi_Minh",
+      "minute": 463.235
+    },
+    {
+      "name": "Huế",
+      "country": "Vietnam",
+      "tz": "Asia/Ho_Chi_Minh",
+      "minute": 465.882
+    },
+    {
+      "name": "Đà Nẵng",
+      "country": "Vietnam",
+      "tz": "Asia/Ho_Chi_Minh",
+      "minute": 468.529
+    },
+    {
+      "name": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "tz": "Asia/Ho_Chi_Minh",
+      "minute": 471.176
+    },
+    {
+      "name": "Kampot",
+      "country": "Cambodia",
+      "tz": "Asia/Phnom_Penh",
+      "minute": 473.824
+    },
+    {
+      "name": "Phnom Penh",
+      "country": "Cambodia",
+      "tz": "Asia/Phnom_Penh",
+      "minute": 476.471
+    },
+    {
+      "name": "Siem Reap",
+      "country": "Cambodia",
+      "tz": "Asia/Phnom_Penh",
+      "minute": 479.118
+    },
+    {
+      "name": "Vientiane",
+      "country": "Laos",
+      "tz": "Asia/Vientiane",
+      "minute": 481.765
+    },
+    {
+      "name": "Luang Prabang",
+      "country": "Laos",
+      "tz": "Asia/Vientiane",
+      "minute": 484.412
+    },
+    {
+      "name": "Chiang Mai",
+      "country": "Thailand",
+      "tz": "Asia/Bangkok",
+      "minute": 487.059
+    },
+    {
+      "name": "Bangkok",
+      "country": "Thailand",
+      "tz": "Asia/Bangkok",
+      "minute": 489.706
+    },
+    {
+      "name": "Phuket",
+      "country": "Thailand",
+      "tz": "Asia/Bangkok",
+      "minute": 492.353
+    },
+    {
+      "name": "Yangon",
+      "country": "Myanmar",
+      "tz": "Asia/Yangon",
+      "minute": 505
+    },
+    {
+      "name": "Bagan",
+      "country": "Myanmar",
+      "tz": "Asia/Yangon",
+      "minute": 515
+    },
+    {
+      "name": "Sylhet",
+      "country": "Bangladesh",
+      "tz": "Asia/Dhaka",
+      "minute": 528.214
+    },
+    {
+      "name": "Dhaka",
+      "country": "Bangladesh",
+      "tz": "Asia/Dhaka",
+      "minute": 531.429
+    },
+    {
+      "name": "Paro",
+      "country": "Bhutan",
+      "tz": "Asia/Thimphu",
+      "minute": 534.643
+    },
+    {
+      "name": "Thimphu",
+      "country": "Bhutan",
+      "tz": "Asia/Thimphu",
+      "minute": 537.857
+    },
+    {
+      "name": "Karakol",
+      "country": "Kyrgyzstan",
+      "tz": "Asia/Bishkek",
+      "minute": 541.071
+    },
+    {
+      "name": "Bishkek",
+      "country": "Kyrgyzstan",
+      "tz": "Asia/Bishkek",
+      "minute": 544.286
+    },
+    {
+      "name": "Kathmandu",
+      "country": "Nepal",
+      "tz": "Asia/Kathmandu",
+      "minute": 552.5
+    },
+    {
+      "name": "Pokhara",
+      "country": "Nepal",
+      "tz": "Asia/Kathmandu",
+      "minute": 557.5
+    },
+    {
+      "name": "Shillong",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 564
+    },
+    {
+      "name": "Guwahati",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 565.5
+    },
+    {
+      "name": "Kolkata",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 567
+    },
+    {
+      "name": "Chennai",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 568.5
+    },
+    {
+      "name": "Kochi",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 570
+    },
+    {
+      "name": "Bengaluru",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 571.5
+    },
+    {
+      "name": "Mumbai",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 573
+    },
+    {
+      "name": "Jaipur",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 574.5
+    },
+    {
+      "name": "New Delhi",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 576
+    },
+    {
+      "name": "Srinagar",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 577.5
+    },
+    {
+      "name": "Varanasi",
+      "country": "India",
+      "tz": "Asia/Kolkata",
+      "minute": 579
+    },
+    {
+      "name": "Jaffna",
+      "country": "Sri Lanka",
+      "tz": "Asia/Colombo",
+      "minute": 580.5
+    },
+    {
+      "name": "Kandy",
+      "country": "Sri Lanka",
+      "tz": "Asia/Colombo",
+      "minute": 582
+    },
+    {
+      "name": "Colombo",
+      "country": "Sri Lanka",
+      "tz": "Asia/Colombo",
+      "minute": 583.5
+    },
+    {
+      "name": "Lahore",
+      "country": "Pakistan",
+      "tz": "Asia/Karachi",
+      "minute": 587.308
+    },
+    {
+      "name": "Islamabad",
+      "country": "Pakistan",
+      "tz": "Asia/Karachi",
+      "minute": 589.615
+    },
+    {
+      "name": "Quetta",
+      "country": "Pakistan",
+      "tz": "Asia/Karachi",
+      "minute": 591.923
+    },
+    {
+      "name": "Karachi",
+      "country": "Pakistan",
+      "tz": "Asia/Karachi",
+      "minute": 594.231
+    },
+    {
+      "name": "Malé",
+      "country": "Maldives",
+      "tz": "Indian/Maldives",
+      "minute": 596.538
+    },
+    {
+      "name": "Addu City",
+      "country": "Maldives",
+      "tz": "Indian/Maldives",
+      "minute": 598.846
+    },
+    {
+      "name": "Samarkand",
+      "country": "Uzbekistan",
+      "tz": "Asia/Tashkent",
+      "minute": 601.154
+    },
+    {
+      "name": "Bukhara",
+      "country": "Uzbekistan",
+      "tz": "Asia/Tashkent",
+      "minute": 603.462
+    },
+    {
+      "name": "Dushanbe",
+      "country": "Tajikistan",
+      "tz": "Asia/Dushanbe",
+      "minute": 605.769
+    },
+    {
+      "name": "Ashgabat",
+      "country": "Turkmenistan",
+      "tz": "Asia/Ashgabat",
+      "minute": 608.077
+    },
+    {
+      "name": "Almaty",
+      "country": "Kazakhstan",
+      "tz": "Asia/Almaty",
+      "minute": 610.385
+    },
+    {
+      "name": "Astana",
+      "country": "Kazakhstan",
+      "tz": "Asia/Almaty",
+      "minute": 612.692
+    },
+    {
+      "name": "Kabul",
+      "country": "Afghanistan",
+      "tz": "Asia/Kabul",
+      "minute": 622.5
+    },
+    {
+      "name": "Bamyan",
+      "country": "Afghanistan",
+      "tz": "Asia/Kabul",
+      "minute": 630
+    },
+    {
+      "name": "Herat",
+      "country": "Afghanistan",
+      "tz": "Asia/Kabul",
+      "minute": 637.5
+    },
+    {
+      "name": "Dubai",
+      "country": "United Arab Emirates",
+      "tz": "Asia/Dubai",
+      "minute": 647.5
+    },
+    {
+      "name": "Abu Dhabi",
+      "country": "United Arab Emirates",
+      "tz": "Asia/Dubai",
+      "minute": 650
+    },
+    {
+      "name": "Muscat",
+      "country": "Oman",
+      "tz": "Asia/Muscat",
+      "minute": 652.5
+    },
+    {
+      "name": "Salalah",
+      "country": "Oman",
+      "tz": "Asia/Muscat",
+      "minute": 655
+    },
+    {
+      "name": "Port Louis",
+      "country": "Mauritius",
+      "tz": "Indian/Mauritius",
+      "minute": 657.5
+    },
+    {
+      "name": "Saint-Denis",
+      "country": "Réunion",
+      "tz": "Indian/Reunion",
+      "minute": 660
+    },
+    {
+      "name": "Victoria",
+      "country": "Seychelles",
+      "tz": "Indian/Mahe",
+      "minute": 662.5
+    },
+    {
+      "name": "Baku",
+      "country": "Azerbaijan",
+      "tz": "Asia/Baku",
+      "minute": 665
+    },
+    {
+      "name": "Tbilisi",
+      "country": "Georgia",
+      "tz": "Asia/Tbilisi",
+      "minute": 667.5
+    },
+    {
+      "name": "Batumi",
+      "country": "Georgia",
+      "tz": "Asia/Tbilisi",
+      "minute": 670
+    },
+    {
+      "name": "Yerevan",
+      "country": "Armenia",
+      "tz": "Asia/Yerevan",
+      "minute": 672.5
+    },
+    {
+      "name": "Tehran",
+      "country": "Iran",
+      "tz": "Asia/Tehran",
+      "minute": 682.5
+    },
+    {
+      "name": "Isfahan",
+      "country": "Iran",
+      "tz": "Asia/Tehran",
+      "minute": 690
+    },
+    {
+      "name": "Shiraz",
+      "country": "Iran",
+      "tz": "Asia/Tehran",
+      "minute": 697.5
+    },
+    {
+      "name": "Mombasa",
+      "country": "Kenya",
+      "tz": "Africa/Nairobi",
+      "minute": 706.184
+    },
+    {
+      "name": "Nairobi",
+      "country": "Kenya",
+      "tz": "Africa/Nairobi",
+      "minute": 707.368
+    },
+    {
+      "name": "Nakuru",
+      "country": "Kenya",
+      "tz": "Africa/Nairobi",
+      "minute": 708.553
+    },
+    {
+      "name": "Zanzibar",
+      "country": "Tanzania",
+      "tz": "Africa/Dar_es_Salaam",
+      "minute": 709.737
+    },
+    {
+      "name": "Arusha",
+      "country": "Tanzania",
+      "tz": "Africa/Dar_es_Salaam",
+      "minute": 710.921
+    },
+    {
+      "name": "Jinja",
+      "country": "Uganda",
+      "tz": "Africa/Kampala",
+      "minute": 712.105
+    },
+    {
+      "name": "Kampala",
+      "country": "Uganda",
+      "tz": "Africa/Kampala",
+      "minute": 713.289
+    },
+    {
+      "name": "Addis Ababa",
+      "country": "Ethiopia",
+      "tz": "Africa/Addis_Ababa",
+      "minute": 714.474
+    },
+    {
+      "name": "Gondar",
+      "country": "Ethiopia",
+      "tz": "Africa/Addis_Ababa",
+      "minute": 715.658
+    },
+    {
+      "name": "Massawa",
+      "country": "Eritrea",
+      "tz": "Africa/Asmara",
+      "minute": 716.842
+    },
+    {
+      "name": "Asmara",
+      "country": "Eritrea",
+      "tz": "Africa/Asmara",
+      "minute": 718.026
+    },
+    {
+      "name": "Djibouti",
+      "country": "Djibouti",
+      "tz": "Africa/Djibouti",
+      "minute": 719.211
+    },
+    {
+      "name": "Mogadishu",
+      "country": "Somalia",
+      "tz": "Africa/Mogadishu",
+      "minute": 720.395
+    },
+    {
+      "name": "Antananarivo",
+      "country": "Madagascar",
+      "tz": "Indian/Antananarivo",
+      "minute": 721.579
+    },
+    {
+      "name": "Toliara",
+      "country": "Madagascar",
+      "tz": "Indian/Antananarivo",
+      "minute": 722.763
+    },
+    {
+      "name": "Moroni",
+      "country": "Comoros",
+      "tz": "Indian/Comoro",
+      "minute": 723.947
+    },
+    {
+      "name": "Mamoudzou",
+      "country": "Mayotte",
+      "tz": "Indian/Mayotte",
+      "minute": 725.132
+    },
+    {
+      "name": "Riyadh",
+      "country": "Saudi Arabia",
+      "tz": "Asia/Riyadh",
+      "minute": 726.316
+    },
+    {
+      "name": "Jeddah",
+      "country": "Saudi Arabia",
+      "tz": "Asia/Riyadh",
+      "minute": 727.5
+    },
+    {
+      "name": "Doha",
+      "country": "Qatar",
+      "tz": "Asia/Qatar",
+      "minute": 728.684
+    },
+    {
+      "name": "Manama",
+      "country": "Bahrain",
+      "tz": "Asia/Bahrain",
+      "minute": 729.868
+    },
+    {
+      "name": "Kuwait City",
+      "country": "Kuwait",
+      "tz": "Asia/Kuwait",
+      "minute": 731.053
+    },
+    {
+      "name": "Baghdad",
+      "country": "Iraq",
+      "tz": "Asia/Baghdad",
+      "minute": 732.237
+    },
+    {
+      "name": "Erbil",
+      "country": "Iraq",
+      "tz": "Asia/Baghdad",
+      "minute": 733.421
+    },
+    {
+      "name": "Aden",
+      "country": "Yemen",
+      "tz": "Asia/Aden",
+      "minute": 734.605
+    },
+    {
+      "name": "Amman",
+      "country": "Jordan",
+      "tz": "Asia/Amman",
+      "minute": 735.789
+    },
+    {
+      "name": "Damascus",
+      "country": "Syria",
+      "tz": "Asia/Damascus",
+      "minute": 736.974
+    },
+    {
+      "name": "Aleppo",
+      "country": "Syria",
+      "tz": "Asia/Damascus",
+      "minute": 738.158
+    },
+    {
+      "name": "Van",
+      "country": "Türkiye",
+      "tz": "Europe/Istanbul",
+      "minute": 739.342
+    },
+    {
+      "name": "Cappadocia",
+      "country": "Türkiye",
+      "tz": "Europe/Istanbul",
+      "minute": 740.526
+    },
+    {
+      "name": "Ankara",
+      "country": "Türkiye",
+      "tz": "Europe/Istanbul",
+      "minute": 741.711
+    },
+    {
+      "name": "İzmir",
+      "country": "Türkiye",
+      "tz": "Europe/Istanbul",
+      "minute": 742.895
+    },
+    {
+      "name": "Istanbul",
+      "country": "Türkiye",
+      "tz": "Europe/Istanbul",
+      "minute": 744.079
+    },
+    {
+      "name": "Kazan",
+      "country": "Russia",
+      "tz": "Europe/Moscow",
+      "minute": 745.263
+    },
+    {
+      "name": "Moscow",
+      "country": "Russia",
+      "tz": "Europe/Moscow",
+      "minute": 746.447
+    },
+    {
+      "name": "St Petersburg",
+      "country": "Russia",
+      "tz": "Europe/Moscow",
+      "minute": 747.632
+    },
+    {
+      "name": "Minsk",
+      "country": "Belarus",
+      "tz": "Europe/Minsk",
+      "minute": 748.816
+    },
+    {
+      "name": "Johannesburg",
+      "country": "South Africa",
+      "tz": "Africa/Johannesburg",
+      "minute": 751.071
+    },
+    {
+      "name": "Durban",
+      "country": "South Africa",
+      "tz": "Africa/Johannesburg",
+      "minute": 752.143
+    },
+    {
+      "name": "Knysna",
+      "country": "South Africa",
+      "tz": "Africa/Johannesburg",
+      "minute": 753.214
+    },
+    {
+      "name": "Cape Town",
+      "country": "South Africa",
+      "tz": "Africa/Johannesburg",
+      "minute": 754.286
+    },
+    {
+      "name": "Beira",
+      "country": "Mozambique",
+      "tz": "Africa/Maputo",
+      "minute": 755.357
+    },
+    {
+      "name": "Maputo",
+      "country": "Mozambique",
+      "tz": "Africa/Maputo",
+      "minute": 756.429
+    },
+    {
+      "name": "Harare",
+      "country": "Zimbabwe",
+      "tz": "Africa/Harare",
+      "minute": 757.5
+    },
+    {
+      "name": "Bulawayo",
+      "country": "Zimbabwe",
+      "tz": "Africa/Harare",
+      "minute": 758.571
+    },
+    {
+      "name": "Lusaka",
+      "country": "Zambia",
+      "tz": "Africa/Lusaka",
+      "minute": 759.643
+    },
+    {
+      "name": "Livingstone",
+      "country": "Zambia",
+      "tz": "Africa/Lusaka",
+      "minute": 760.714
+    },
+    {
+      "name": "Lilongwe",
+      "country": "Malawi",
+      "tz": "Africa/Blantyre",
+      "minute": 761.786
+    },
+    {
+      "name": "Blantyre",
+      "country": "Malawi",
+      "tz": "Africa/Blantyre",
+      "minute": 762.857
+    },
+    {
+      "name": "Maun",
+      "country": "Botswana",
+      "tz": "Africa/Gaborone",
+      "minute": 763.929
+    },
+    {
+      "name": "Gaborone",
+      "country": "Botswana",
+      "tz": "Africa/Gaborone",
+      "minute": 765
+    },
+    {
+      "name": "Windhoek",
+      "country": "Namibia",
+      "tz": "Africa/Windhoek",
+      "minute": 766.071
+    },
+    {
+      "name": "Swakopmund",
+      "country": "Namibia",
+      "tz": "Africa/Windhoek",
+      "minute": 767.143
+    },
+    {
+      "name": "Maseru",
+      "country": "Lesotho",
+      "tz": "Africa/Maseru",
+      "minute": 768.214
+    },
+    {
+      "name": "Mbabane",
+      "country": "Eswatini",
+      "tz": "Africa/Mbabane",
+      "minute": 769.286
+    },
+    {
+      "name": "Kigali",
+      "country": "Rwanda",
+      "tz": "Africa/Kigali",
+      "minute": 770.357
+    },
+    {
+      "name": "Gitega",
+      "country": "Burundi",
+      "tz": "Africa/Bujumbura",
+      "minute": 771.429
+    },
+    {
+      "name": "Goma",
+      "country": "DR Congo",
+      "tz": "Africa/Lubumbashi",
+      "minute": 772.5
+    },
+    {
+      "name": "Lubumbashi",
+      "country": "DR Congo",
+      "tz": "Africa/Lubumbashi",
+      "minute": 773.571
+    },
+    {
+      "name": "Juba",
+      "country": "South Sudan",
+      "tz": "Africa/Juba",
+      "minute": 774.643
+    },
+    {
+      "name": "Khartoum",
+      "country": "Sudan",
+      "tz": "Africa/Khartoum",
+      "minute": 775.714
+    },
+    {
+      "name": "Aswan",
+      "country": "Egypt",
+      "tz": "Africa/Cairo",
+      "minute": 776.786
+    },
+    {
+      "name": "Luxor",
+      "country": "Egypt",
+      "tz": "Africa/Cairo",
+      "minute": 777.857
+    },
+    {
+      "name": "Cairo",
+      "country": "Egypt",
+      "tz": "Africa/Cairo",
+      "minute": 778.929
+    },
+    {
+      "name": "Tripoli",
+      "country": "Libya",
+      "tz": "Africa/Tripoli",
+      "minute": 780
+    },
+    {
+      "name": "Haifa",
+      "country": "Israel",
+      "tz": "Asia/Jerusalem",
+      "minute": 781.071
+    },
+    {
+      "name": "Jerusalem",
+      "country": "Israel",
+      "tz": "Asia/Jerusalem",
+      "minute": 782.143
+    },
+    {
+      "name": "Bethlehem",
+      "country": "Palestine",
+      "tz": "Asia/Hebron",
+      "minute": 783.214
+    },
+    {
+      "name": "Ramallah",
+      "country": "Palestine",
+      "tz": "Asia/Hebron",
+      "minute": 784.286
+    },
+    {
+      "name": "Gaza City",
+      "country": "Palestine",
+      "tz": "Asia/Hebron",
+      "minute": 785.357
+    },
+    {
+      "name": "Beirut",
+      "country": "Lebanon",
+      "tz": "Asia/Beirut",
+      "minute": 786.429
+    },
+    {
+      "name": "Paphos",
+      "country": "Cyprus",
+      "tz": "Asia/Nicosia",
+      "minute": 787.5
+    },
+    {
+      "name": "Nicosia",
+      "country": "Cyprus",
+      "tz": "Asia/Nicosia",
+      "minute": 788.571
+    },
+    {
+      "name": "Rhodes",
+      "country": "Greece",
+      "tz": "Europe/Athens",
+      "minute": 789.643
+    },
+    {
+      "name": "Athens",
+      "country": "Greece",
+      "tz": "Europe/Athens",
+      "minute": 790.714
+    },
+    {
+      "name": "Thessaloniki",
+      "country": "Greece",
+      "tz": "Europe/Athens",
+      "minute": 791.786
+    },
+    {
+      "name": "Sofia",
+      "country": "Bulgaria",
+      "tz": "Europe/Sofia",
+      "minute": 792.857
+    },
+    {
+      "name": "Brașov",
+      "country": "Romania",
+      "tz": "Europe/Bucharest",
+      "minute": 793.929
+    },
+    {
+      "name": "Bucharest",
+      "country": "Romania",
+      "tz": "Europe/Bucharest",
+      "minute": 795
+    },
+    {
+      "name": "Chișinău",
+      "country": "Moldova",
+      "tz": "Europe/Chisinau",
+      "minute": 796.071
+    },
+    {
+      "name": "Kharkiv",
+      "country": "Ukraine",
+      "tz": "Europe/Kyiv",
+      "minute": 797.143
+    },
+    {
+      "name": "Kyiv",
+      "country": "Ukraine",
+      "tz": "Europe/Kyiv",
+      "minute": 798.214
+    },
+    {
+      "name": "Lviv",
+      "country": "Ukraine",
+      "tz": "Europe/Kyiv",
+      "minute": 799.286
+    },
+    {
+      "name": "Helsinki",
+      "country": "Finland",
+      "tz": "Europe/Helsinki",
+      "minute": 800.357
+    },
+    {
+      "name": "Tampere",
+      "country": "Finland",
+      "tz": "Europe/Helsinki",
+      "minute": 801.429
+    },
+    {
+      "name": "Oulu",
+      "country": "Finland",
+      "tz": "Europe/Helsinki",
+      "minute": 802.5
+    },
+    {
+      "name": "Rovaniemi",
+      "country": "Finland",
+      "tz": "Europe/Helsinki",
+      "minute": 803.571
+    },
+    {
+      "name": "Tartu",
+      "country": "Estonia",
+      "tz": "Europe/Tallinn",
+      "minute": 804.643
+    },
+    {
+      "name": "Tallinn",
+      "country": "Estonia",
+      "tz": "Europe/Tallinn",
+      "minute": 805.714
+    },
+    {
+      "name": "Riga",
+      "country": "Latvia",
+      "tz": "Europe/Riga",
+      "minute": 806.786
+    },
+    {
+      "name": "Vilnius",
+      "country": "Lithuania",
+      "tz": "Europe/Vilnius",
+      "minute": 807.857
+    },
+    {
+      "name": "Klaipėda",
+      "country": "Lithuania",
+      "tz": "Europe/Vilnius",
+      "minute": 808.929
+    },
+    {
+      "name": "Kirkenes",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 810.6
+    },
+    {
+      "name": "Tromsø",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 811.2
+    },
+    {
+      "name": "Bodø",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 811.8
+    },
+    {
+      "name": "Svolvær",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 812.4
+    },
+    {
+      "name": "Trondheim",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 813
+    },
+    {
+      "name": "Ålesund",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 813.6
+    },
+    {
+      "name": "Bergen",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 814.2
+    },
+    {
+      "name": "Stavanger",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 814.8
+    },
+    {
+      "name": "Oslo",
+      "country": "Norway",
+      "tz": "Europe/Oslo",
+      "minute": 815.4
+    },
+    {
+      "name": "Kiruna",
+      "country": "Sweden",
+      "tz": "Europe/Stockholm",
+      "minute": 816
+    },
+    {
+      "name": "Stockholm",
+      "country": "Sweden",
+      "tz": "Europe/Stockholm",
+      "minute": 816.6
+    },
+    {
+      "name": "Visby",
+      "country": "Sweden",
+      "tz": "Europe/Stockholm",
+      "minute": 817.2
+    },
+    {
+      "name": "Malmö",
+      "country": "Sweden",
+      "tz": "Europe/Stockholm",
+      "minute": 817.8
+    },
+    {
+      "name": "Skagen",
+      "country": "Denmark",
+      "tz": "Europe/Copenhagen",
+      "minute": 818.4
+    },
+    {
+      "name": "Aalborg",
+      "country": "Denmark",
+      "tz": "Europe/Copenhagen",
+      "minute": 819
+    },
+    {
+      "name": "Copenhagen",
+      "country": "Denmark",
+      "tz": "Europe/Copenhagen",
+      "minute": 819.6
+    },
+    {
+      "name": "Gdańsk",
+      "country": "Poland",
+      "tz": "Europe/Warsaw",
+      "minute": 820.2
+    },
+    {
+      "name": "Warsaw",
+      "country": "Poland",
+      "tz": "Europe/Warsaw",
+      "minute": 820.8
+    },
+    {
+      "name": "Kraków",
+      "country": "Poland",
+      "tz": "Europe/Warsaw",
+      "minute": 821.4
+    },
+    {
+      "name": "Prague",
+      "country": "Czechia",
+      "tz": "Europe/Prague",
+      "minute": 822
+    },
+    {
+      "name": "Český Krumlov",
+      "country": "Czechia",
+      "tz": "Europe/Prague",
+      "minute": 822.6
+    },
+    {
+      "name": "Košice",
+      "country": "Slovakia",
+      "tz": "Europe/Bratislava",
+      "minute": 823.2
+    },
+    {
+      "name": "Bratislava",
+      "country": "Slovakia",
+      "tz": "Europe/Bratislava",
+      "minute": 823.8
+    },
+    {
+      "name": "Budapest",
+      "country": "Hungary",
+      "tz": "Europe/Budapest",
+      "minute": 824.4
+    },
+    {
+      "name": "Pécs",
+      "country": "Hungary",
+      "tz": "Europe/Budapest",
+      "minute": 825
+    },
+    {
+      "name": "Belgrade",
+      "country": "Serbia",
+      "tz": "Europe/Belgrade",
+      "minute": 825.6
+    },
+    {
+      "name": "Ohrid",
+      "country": "North Macedonia",
+      "tz": "Europe/Skopje",
+      "minute": 826.2
+    },
+    {
+      "name": "Skopje",
+      "country": "North Macedonia",
+      "tz": "Europe/Skopje",
+      "minute": 826.8
+    },
+    {
+      "name": "Tirana",
+      "country": "Albania",
+      "tz": "Europe/Tirane",
+      "minute": 827.4
+    },
+    {
+      "name": "Kotor",
+      "country": "Montenegro",
+      "tz": "Europe/Podgorica",
+      "minute": 828
+    },
+    {
+      "name": "Mostar",
+      "country": "Bosnia and Herzegovina",
+      "tz": "Europe/Sarajevo",
+      "minute": 828.6
+    },
+    {
+      "name": "Sarajevo",
+      "country": "Bosnia and Herzegovina",
+      "tz": "Europe/Sarajevo",
+      "minute": 829.2
+    },
+    {
+      "name": "Dubrovnik",
+      "country": "Croatia",
+      "tz": "Europe/Zagreb",
+      "minute": 829.8
+    },
+    {
+      "name": "Zagreb",
+      "country": "Croatia",
+      "tz": "Europe/Zagreb",
+      "minute": 830.4
+    },
+    {
+      "name": "Bled",
+      "country": "Slovenia",
+      "tz": "Europe/Ljubljana",
+      "minute": 831
+    },
+    {
+      "name": "Ljubljana",
+      "country": "Slovenia",
+      "tz": "Europe/Ljubljana",
+      "minute": 831.6
+    },
+    {
+      "name": "Vienna",
+      "country": "Austria",
+      "tz": "Europe/Vienna",
+      "minute": 832.2
+    },
+    {
+      "name": "Salzburg",
+      "country": "Austria",
+      "tz": "Europe/Vienna",
+      "minute": 832.8
+    },
+    {
+      "name": "Innsbruck",
+      "country": "Austria",
+      "tz": "Europe/Vienna",
+      "minute": 833.4
+    },
+    {
+      "name": "Venice",
+      "country": "Italy",
+      "tz": "Europe/Rome",
+      "minute": 834
+    },
+    {
+      "name": "Florence",
+      "country": "Italy",
+      "tz": "Europe/Rome",
+      "minute": 834.6
+    },
+    {
+      "name": "Rome",
+      "country": "Italy",
+      "tz": "Europe/Rome",
+      "minute": 835.2
+    },
+    {
+      "name": "Naples",
+      "country": "Italy",
+      "tz": "Europe/Rome",
+      "minute": 835.8
+    },
+    {
+      "name": "Palermo",
+      "country": "Italy",
+      "tz": "Europe/Rome",
+      "minute": 836.4
+    },
+    {
+      "name": "Milan",
+      "country": "Italy",
+      "tz": "Europe/Rome",
+      "minute": 837
+    },
+    {
+      "name": "Valletta",
+      "country": "Malta",
+      "tz": "Europe/Malta",
+      "minute": 837.6
+    },
+    {
+      "name": "Vatican City",
+      "country": "Vatican City",
+      "tz": "Europe/Vatican",
+      "minute": 838.2
+    },
+    {
+      "name": "San Marino",
+      "country": "San Marino",
+      "tz": "Europe/San_Marino",
+      "minute": 838.8
+    },
+    {
+      "name": "Chur",
+      "country": "Switzerland",
+      "tz": "Europe/Zurich",
+      "minute": 839.4
+    },
+    {
+      "name": "Zurich",
+      "country": "Switzerland",
+      "tz": "Europe/Zurich",
+      "minute": 840
+    },
+    {
+      "name": "Geneva",
+      "country": "Switzerland",
+      "tz": "Europe/Zurich",
+      "minute": 840.6
+    },
+    {
+      "name": "Vaduz",
+      "country": "Liechtenstein",
+      "tz": "Europe/Vaduz",
+      "minute": 841.2
+    },
+    {
+      "name": "Dresden",
+      "country": "Germany",
+      "tz": "Europe/Berlin",
+      "minute": 841.8
+    },
+    {
+      "name": "Berlin",
+      "country": "Germany",
+      "tz": "Europe/Berlin",
+      "minute": 842.4
+    },
+    {
+      "name": "Hamburg",
+      "country": "Germany",
+      "tz": "Europe/Berlin",
+      "minute": 843
+    },
+    {
+      "name": "Munich",
+      "country": "Germany",
+      "tz": "Europe/Berlin",
+      "minute": 843.6
+    },
+    {
+      "name": "Cologne",
+      "country": "Germany",
+      "tz": "Europe/Berlin",
+      "minute": 844.2
+    },
+    {
+      "name": "Groningen",
+      "country": "Netherlands",
+      "tz": "Europe/Amsterdam",
+      "minute": 844.8
+    },
+    {
+      "name": "Amsterdam",
+      "country": "Netherlands",
+      "tz": "Europe/Amsterdam",
+      "minute": 845.4
+    },
+    {
+      "name": "Rotterdam",
+      "country": "Netherlands",
+      "tz": "Europe/Amsterdam",
+      "minute": 846
+    },
+    {
+      "name": "Bruges",
+      "country": "Belgium",
+      "tz": "Europe/Brussels",
+      "minute": 846.6
+    },
+    {
+      "name": "Brussels",
+      "country": "Belgium",
+      "tz": "Europe/Brussels",
+      "minute": 847.2
+    },
+    {
+      "name": "Luxembourg",
+      "country": "Luxembourg",
+      "tz": "Europe/Luxembourg",
+      "minute": 847.8
+    },
+    {
+      "name": "Strasbourg",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 848.4
+    },
+    {
+      "name": "Lyon",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 849
+    },
+    {
+      "name": "Annecy",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 849.6
+    },
+    {
+      "name": "Marseille",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 850.2
+    },
+    {
+      "name": "Toulouse",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 850.8
+    },
+    {
+      "name": "Bordeaux",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 851.4
+    },
+    {
+      "name": "Paris",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 852
+    },
+    {
+      "name": "Brest",
+      "country": "France",
+      "tz": "Europe/Paris",
+      "minute": 852.6
+    },
+    {
+      "name": "Monaco",
+      "country": "Monaco",
+      "tz": "Europe/Monaco",
+      "minute": 853.2
+    },
+    {
+      "name": "Andorra la Vella",
+      "country": "Andorra",
+      "tz": "Europe/Andorra",
+      "minute": 853.8
+    },
+    {
+      "name": "Barcelona",
+      "country": "Spain",
+      "tz": "Europe/Madrid",
+      "minute": 854.4
+    },
+    {
+      "name": "Valencia",
+      "country": "Spain",
+      "tz": "Europe/Madrid",
+      "minute": 855
+    },
+    {
+      "name": "Granada",
+      "country": "Spain",
+      "tz": "Europe/Madrid",
+      "minute": 855.6
+    },
+    {
+      "name": "Seville",
+      "country": "Spain",
+      "tz": "Europe/Madrid",
+      "minute": 856.2
+    },
+    {
+      "name": "Madrid",
+      "country": "Spain",
+      "tz": "Europe/Madrid",
+      "minute": 856.8
+    },
+    {
+      "name": "Santiago de Compostela",
+      "country": "Spain",
+      "tz": "Europe/Madrid",
+      "minute": 857.4
+    },
+    {
+      "name": "Chefchaouen",
+      "country": "Morocco",
+      "tz": "Africa/Casablanca",
+      "minute": 858
+    },
+    {
+      "name": "Marrakesh",
+      "country": "Morocco",
+      "tz": "Africa/Casablanca",
+      "minute": 858.6
+    },
+    {
+      "name": "Algiers",
+      "country": "Algeria",
+      "tz": "Africa/Algiers",
+      "minute": 859.2
+    },
+    {
+      "name": "Tunis",
+      "country": "Tunisia",
+      "tz": "Africa/Tunis",
+      "minute": 859.8
+    },
+    {
+      "name": "Kano",
+      "country": "Nigeria",
+      "tz": "Africa/Lagos",
+      "minute": 860.4
+    },
+    {
+      "name": "Abuja",
+      "country": "Nigeria",
+      "tz": "Africa/Lagos",
+      "minute": 861
+    },
+    {
+      "name": "Lagos",
+      "country": "Nigeria",
+      "tz": "Africa/Lagos",
+      "minute": 861.6
+    },
+    {
+      "name": "Cotonou",
+      "country": "Benin",
+      "tz": "Africa/Porto-Novo",
+      "minute": 862.2
+    },
+    {
+      "name": "Agadez",
+      "country": "Niger",
+      "tz": "Africa/Niamey",
+      "minute": 862.8
+    },
+    {
+      "name": "Niamey",
+      "country": "Niger",
+      "tz": "Africa/Niamey",
+      "minute": 863.4
+    },
+    {
+      "name": "N’Djamena",
+      "country": "Chad",
+      "tz": "Africa/Ndjamena",
+      "minute": 864
+    },
+    {
+      "name": "Yaoundé",
+      "country": "Cameroon",
+      "tz": "Africa/Douala",
+      "minute": 864.6
+    },
+    {
+      "name": "Limbe",
+      "country": "Cameroon",
+      "tz": "Africa/Douala",
+      "minute": 865.2
+    },
+    {
+      "name": "Bangui",
+      "country": "Central African Republic",
+      "tz": "Africa/Bangui",
+      "minute": 865.8
+    },
+    {
+      "name": "Malabo",
+      "country": "Equatorial Guinea",
+      "tz": "Africa/Malabo",
+      "minute": 866.4
+    },
+    {
+      "name": "Libreville",
+      "country": "Gabon",
+      "tz": "Africa/Libreville",
+      "minute": 867
+    },
+    {
+      "name": "Brazzaville",
+      "country": "Republic of the Congo",
+      "tz": "Africa/Brazzaville",
+      "minute": 867.6
+    },
+    {
+      "name": "Kinshasa",
+      "country": "DR Congo",
+      "tz": "Africa/Kinshasa",
+      "minute": 868.2
+    },
+    {
+      "name": "Luanda",
+      "country": "Angola",
+      "tz": "Africa/Luanda",
+      "minute": 868.8
+    },
+    {
+      "name": "Lubango",
+      "country": "Angola",
+      "tz": "Africa/Luanda",
+      "minute": 869.4
+    },
+    {
+      "name": "Porto",
+      "country": "Portugal",
+      "tz": "Europe/Lisbon",
+      "minute": 870.882
+    },
+    {
+      "name": "Coimbra",
+      "country": "Portugal",
+      "tz": "Europe/Lisbon",
+      "minute": 871.765
+    },
+    {
+      "name": "Lisbon",
+      "country": "Portugal",
+      "tz": "Europe/Lisbon",
+      "minute": 872.647
+    },
+    {
+      "name": "Évora",
+      "country": "Portugal",
+      "tz": "Europe/Lisbon",
+      "minute": 873.529
+    },
+    {
+      "name": "Faro",
+      "country": "Portugal",
+      "tz": "Europe/Lisbon",
+      "minute": 874.412
+    },
+    {
+      "name": "Funchal",
+      "country": "Portugal",
+      "tz": "Atlantic/Madeira",
+      "minute": 875.294
+    },
+    {
+      "name": "Las Palmas",
+      "country": "Canary Islands",
+      "tz": "Atlantic/Canary",
+      "minute": 876.176
+    },
+    {
+      "name": "Tamale",
+      "country": "Ghana",
+      "tz": "Africa/Accra",
+      "minute": 877.059
+    },
+    {
+      "name": "Kumasi",
+      "country": "Ghana",
+      "tz": "Africa/Accra",
+      "minute": 877.941
+    },
+    {
+      "name": "Accra",
+      "country": "Ghana",
+      "tz": "Africa/Accra",
+      "minute": 878.824
+    },
+    {
+      "name": "Lomé",
+      "country": "Togo",
+      "tz": "Africa/Lome",
+      "minute": 879.706
+    },
+    {
+      "name": "Ouagadougou",
+      "country": "Burkina Faso",
+      "tz": "Africa/Ouagadougou",
+      "minute": 880.588
+    },
+    {
+      "name": "Abidjan",
+      "country": "Côte d’Ivoire",
+      "tz": "Africa/Abidjan",
+      "minute": 881.471
+    },
+    {
+      "name": "Bamako",
+      "country": "Mali",
+      "tz": "Africa/Bamako",
+      "minute": 882.353
+    },
+    {
+      "name": "Monrovia",
+      "country": "Liberia",
+      "tz": "Africa/Monrovia",
+      "minute": 883.235
+    },
+    {
+      "name": "Freetown",
+      "country": "Sierra Leone",
+      "tz": "Africa/Freetown",
+      "minute": 884.118
+    },
+    {
+      "name": "Conakry",
+      "country": "Guinea",
+      "tz": "Africa/Conakry",
+      "minute": 885
+    },
+    {
+      "name": "Bissau",
+      "country": "Guinea-Bissau",
+      "tz": "Africa/Bissau",
+      "minute": 885.882
+    },
+    {
+      "name": "Saint-Louis",
+      "country": "Senegal",
+      "tz": "Africa/Dakar",
+      "minute": 886.765
+    },
+    {
+      "name": "Dakar",
+      "country": "Senegal",
+      "tz": "Africa/Dakar",
+      "minute": 887.647
+    },
+    {
+      "name": "Banjul",
+      "country": "Gambia",
+      "tz": "Africa/Banjul",
+      "minute": 888.529
+    },
+    {
+      "name": "Nouakchott",
+      "country": "Mauritania",
+      "tz": "Africa/Nouakchott",
+      "minute": 889.412
+    },
+    {
+      "name": "São Tomé",
+      "country": "São Tomé and Príncipe",
+      "tz": "Africa/Sao_Tome",
+      "minute": 890.294
+    },
+    {
+      "name": "Jamestown",
+      "country": "Saint Helena",
+      "tz": "Atlantic/St_Helena",
+      "minute": 891.176
+    },
+    {
+      "name": "Dover",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 892.059
+    },
+    {
+      "name": "London",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 892.941
+    },
+    {
+      "name": "Canterbury",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 893.824
+    },
+    {
+      "name": "Brighton",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 894.706
+    },
+    {
+      "name": "Exeter",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 895.588
+    },
+    {
+      "name": "Penzance",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 896.471
+    },
+    {
+      "name": "Bristol",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 897.353
+    },
+    {
+      "name": "Oxford",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 898.235
+    },
+    {
+      "name": "Cambridge",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 899.118
+    },
+    {
+      "name": "Norwich",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 900
+    },
+    {
+      "name": "Lowestoft",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 900.882
+    },
+    {
+      "name": "Birmingham",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 901.765
+    },
+    {
+      "name": "Manchester",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 902.647
+    },
+    {
+      "name": "York",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 903.529
+    },
+    {
+      "name": "Newcastle upon Tyne",
+      "country": "England",
+      "tz": "Europe/London",
+      "minute": 904.412
+    },
+    {
+      "name": "Cardiff",
+      "country": "Wales",
+      "tz": "Europe/London",
+      "minute": 905.294
+    },
+    {
+      "name": "Swansea",
+      "country": "Wales",
+      "tz": "Europe/London",
+      "minute": 906.176
+    },
+    {
+      "name": "Tenby",
+      "country": "Wales",
+      "tz": "Europe/London",
+      "minute": 907.059
+    },
+    {
+      "name": "Narberth",
+      "country": "Wales",
+      "tz": "Europe/London",
+      "minute": 907.941
+    },
+    {
+      "name": "Aberystwyth",
+      "country": "Wales",
+      "tz": "Europe/London",
+      "minute": 908.824
+    },
+    {
+      "name": "Caernarfon",
+      "country": "Wales",
+      "tz": "Europe/London",
+      "minute": 909.706
+    },
+    {
+      "name": "Edinburgh",
+      "country": "Scotland",
+      "tz": "Europe/London",
+      "minute": 910.588
+    },
+    {
+      "name": "Glasgow",
+      "country": "Scotland",
+      "tz": "Europe/London",
+      "minute": 911.471
+    },
+    {
+      "name": "Oban",
+      "country": "Scotland",
+      "tz": "Europe/London",
+      "minute": 912.353
+    },
+    {
+      "name": "Inverness",
+      "country": "Scotland",
+      "tz": "Europe/London",
+      "minute": 913.235
+    },
+    {
+      "name": "Stornoway",
+      "country": "Scotland",
+      "tz": "Europe/London",
+      "minute": 914.118
+    },
+    {
+      "name": "Lerwick",
+      "country": "Scotland",
+      "tz": "Europe/London",
+      "minute": 915
+    },
+    {
+      "name": "Belfast",
+      "country": "Northern Ireland",
+      "tz": "Europe/London",
+      "minute": 915.882
+    },
+    {
+      "name": "Enniskillen",
+      "country": "Northern Ireland",
+      "tz": "Europe/London",
+      "minute": 916.765
+    },
+    {
+      "name": "Derry",
+      "country": "Northern Ireland",
+      "tz": "Europe/London",
+      "minute": 917.647
+    },
+    {
+      "name": "Dublin",
+      "country": "Ireland",
+      "tz": "Europe/Dublin",
+      "minute": 918.529
+    },
+    {
+      "name": "Galway",
+      "country": "Ireland",
+      "tz": "Europe/Dublin",
+      "minute": 919.412
+    },
+    {
+      "name": "Westport",
+      "country": "Ireland",
+      "tz": "Europe/Dublin",
+      "minute": 920.294
+    },
+    {
+      "name": "Limerick",
+      "country": "Ireland",
+      "tz": "Europe/Dublin",
+      "minute": 921.176
+    },
+    {
+      "name": "Killarney",
+      "country": "Ireland",
+      "tz": "Europe/Dublin",
+      "minute": 922.059
+    },
+    {
+      "name": "Cork",
+      "country": "Ireland",
+      "tz": "Europe/Dublin",
+      "minute": 922.941
+    },
+    {
+      "name": "Douglas",
+      "country": "Isle of Man",
+      "tz": "Europe/Isle_of_Man",
+      "minute": 923.824
+    },
+    {
+      "name": "Saint Helier",
+      "country": "Jersey",
+      "tz": "Europe/Jersey",
+      "minute": 924.706
+    },
+    {
+      "name": "St Peter Port",
+      "country": "Guernsey",
+      "tz": "Europe/Guernsey",
+      "minute": 925.588
+    },
+    {
+      "name": "Tórshavn",
+      "country": "Faroe Islands",
+      "tz": "Atlantic/Faroe",
+      "minute": 926.471
+    },
+    {
+      "name": "Akureyri",
+      "country": "Iceland",
+      "tz": "Atlantic/Reykjavik",
+      "minute": 927.353
+    },
+    {
+      "name": "Reykjavík",
+      "country": "Iceland",
+      "tz": "Atlantic/Reykjavik",
+      "minute": 928.235
+    },
+    {
+      "name": "Vík",
+      "country": "Iceland",
+      "tz": "Atlantic/Reykjavik",
+      "minute": 929.118
+    },
+    {
+      "name": "Ponta Delgada",
+      "country": "Azores",
+      "tz": "Atlantic/Azores",
+      "minute": 942
+    },
+    {
+      "name": "Horta",
+      "country": "Azores",
+      "tz": "Atlantic/Azores",
+      "minute": 954
+    },
+    {
+      "name": "Mindelo",
+      "country": "Cabo Verde",
+      "tz": "Atlantic/Cape_Verde",
+      "minute": 966
+    },
+    {
+      "name": "Praia",
+      "country": "Cabo Verde",
+      "tz": "Atlantic/Cape_Verde",
+      "minute": 978
+    },
+    {
+      "name": "Fernando de Noronha",
+      "country": "Brazil",
+      "tz": "America/Noronha",
+      "minute": 1002
+    },
+    {
+      "name": "Tasiilaq",
+      "country": "Greenland",
+      "tz": "America/Nuuk",
+      "minute": 1014
+    },
+    {
+      "name": "Nuuk",
+      "country": "Greenland",
+      "tz": "America/Nuuk",
+      "minute": 1026
+    },
+    {
+      "name": "Ilulissat",
+      "country": "Greenland",
+      "tz": "America/Nuuk",
+      "minute": 1038
+    },
+    {
+      "name": "Recife",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1051.875
+    },
+    {
+      "name": "Salvador",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1053.75
+    },
+    {
+      "name": "Rio de Janeiro",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1055.625
+    },
+    {
+      "name": "São Paulo",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1057.5
+    },
+    {
+      "name": "Curitiba",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1059.375
+    },
+    {
+      "name": "Porto Alegre",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1061.25
+    },
+    {
+      "name": "Brasília",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1063.125
+    },
+    {
+      "name": "Belém",
+      "country": "Brazil",
+      "tz": "America/Sao_Paulo",
+      "minute": 1065
+    },
+    {
+      "name": "Iguazú",
+      "country": "Argentina",
+      "tz": "America/Argentina/Buenos_Aires",
+      "minute": 1066.875
+    },
+    {
+      "name": "Buenos Aires",
+      "country": "Argentina",
+      "tz": "America/Argentina/Buenos_Aires",
+      "minute": 1068.75
+    },
+    {
+      "name": "Bariloche",
+      "country": "Argentina",
+      "tz": "America/Argentina/Buenos_Aires",
+      "minute": 1070.625
+    },
+    {
+      "name": "Ushuaia",
+      "country": "Argentina",
+      "tz": "America/Argentina/Buenos_Aires",
+      "minute": 1072.5
+    },
+    {
+      "name": "Mendoza",
+      "country": "Argentina",
+      "tz": "America/Argentina/Buenos_Aires",
+      "minute": 1074.375
+    },
+    {
+      "name": "Punta del Este",
+      "country": "Uruguay",
+      "tz": "America/Montevideo",
+      "minute": 1076.25
+    },
+    {
+      "name": "Montevideo",
+      "country": "Uruguay",
+      "tz": "America/Montevideo",
+      "minute": 1078.125
+    },
+    {
+      "name": "Asunción",
+      "country": "Paraguay",
+      "tz": "America/Asuncion",
+      "minute": 1080
+    },
+    {
+      "name": "Punta Arenas",
+      "country": "Chile",
+      "tz": "America/Santiago",
+      "minute": 1081.875
+    },
+    {
+      "name": "Valdivia",
+      "country": "Chile",
+      "tz": "America/Santiago",
+      "minute": 1083.75
+    },
+    {
+      "name": "Santiago",
+      "country": "Chile",
+      "tz": "America/Santiago",
+      "minute": 1085.625
+    },
+    {
+      "name": "Valparaíso",
+      "country": "Chile",
+      "tz": "America/Santiago",
+      "minute": 1087.5
+    },
+    {
+      "name": "Stanley",
+      "country": "Falkland Islands",
+      "tz": "Atlantic/Stanley",
+      "minute": 1089.375
+    },
+    {
+      "name": "Paramaribo",
+      "country": "Suriname",
+      "tz": "America/Paramaribo",
+      "minute": 1091.25
+    },
+    {
+      "name": "Cayenne",
+      "country": "French Guiana",
+      "tz": "America/Cayenne",
+      "minute": 1093.125
+    },
+    {
+      "name": "St John’s",
+      "country": "Canada",
+      "tz": "America/St_Johns",
+      "minute": 1105
+    },
+    {
+      "name": "Gander",
+      "country": "Canada",
+      "tz": "America/St_Johns",
+      "minute": 1115
+    },
+    {
+      "name": "Uyuni",
+      "country": "Bolivia",
+      "tz": "America/La_Paz",
+      "minute": 1126.607
+    },
+    {
+      "name": "La Paz",
+      "country": "Bolivia",
+      "tz": "America/La_Paz",
+      "minute": 1128.214
+    },
+    {
+      "name": "Santa Cruz",
+      "country": "Bolivia",
+      "tz": "America/La_Paz",
+      "minute": 1129.821
+    },
+    {
+      "name": "Manaus",
+      "country": "Brazil",
+      "tz": "America/Manaus",
+      "minute": 1131.429
+    },
+    {
+      "name": "Caracas",
+      "country": "Venezuela",
+      "tz": "America/Caracas",
+      "minute": 1133.036
+    },
+    {
+      "name": "Mérida",
+      "country": "Venezuela",
+      "tz": "America/Caracas",
+      "minute": 1134.643
+    },
+    {
+      "name": "Georgetown",
+      "country": "Guyana",
+      "tz": "America/Guyana",
+      "minute": 1136.25
+    },
+    {
+      "name": "Halifax",
+      "country": "Canada",
+      "tz": "America/Halifax",
+      "minute": 1137.857
+    },
+    {
+      "name": "Charlottetown",
+      "country": "Canada",
+      "tz": "America/Halifax",
+      "minute": 1139.464
+    },
+    {
+      "name": "San Juan",
+      "country": "Puerto Rico",
+      "tz": "America/Puerto_Rico",
+      "minute": 1141.071
+    },
+    {
+      "name": "Ponce",
+      "country": "Puerto Rico",
+      "tz": "America/Puerto_Rico",
+      "minute": 1142.679
+    },
+    {
+      "name": "Santo Domingo",
+      "country": "Dominican Republic",
+      "tz": "America/Santo_Domingo",
+      "minute": 1144.286
+    },
+    {
+      "name": "Bridgetown",
+      "country": "Barbados",
+      "tz": "America/Barbados",
+      "minute": 1145.893
+    },
+    {
+      "name": "Scarborough (Tobago)",
+      "country": "Trinidad and Tobago",
+      "tz": "America/Port_of_Spain",
+      "minute": 1147.5
+    },
+    {
+      "name": "Port of Spain",
+      "country": "Trinidad and Tobago",
+      "tz": "America/Port_of_Spain",
+      "minute": 1149.107
+    },
+    {
+      "name": "St George’s",
+      "country": "Grenada",
+      "tz": "America/Grenada",
+      "minute": 1150.714
+    },
+    {
+      "name": "Castries",
+      "country": "Saint Lucia",
+      "tz": "America/St_Lucia",
+      "minute": 1152.321
+    },
+    {
+      "name": "Kingstown",
+      "country": "Saint Vincent and the Grenadines",
+      "tz": "America/St_Vincent",
+      "minute": 1153.929
+    },
+    {
+      "name": "Roseau",
+      "country": "Dominica",
+      "tz": "America/Dominica",
+      "minute": 1155.536
+    },
+    {
+      "name": "St John’s (Antigua)",
+      "country": "Antigua and Barbuda",
+      "tz": "America/Antigua",
+      "minute": 1157.143
+    },
+    {
+      "name": "Basseterre",
+      "country": "Saint Kitts and Nevis",
+      "tz": "America/St_Kitts",
+      "minute": 1158.75
+    },
+    {
+      "name": "Fort-de-France",
+      "country": "Martinique",
+      "tz": "America/Martinique",
+      "minute": 1160.357
+    },
+    {
+      "name": "Pointe-à-Pitre",
+      "country": "Guadeloupe",
+      "tz": "America/Guadeloupe",
+      "minute": 1161.964
+    },
+    {
+      "name": "Willemstad",
+      "country": "Curaçao",
+      "tz": "America/Curacao",
+      "minute": 1163.571
+    },
+    {
+      "name": "Oranjestad",
+      "country": "Aruba",
+      "tz": "America/Aruba",
+      "minute": 1165.179
+    },
+    {
+      "name": "Road Town",
+      "country": "British Virgin Islands",
+      "tz": "America/Tortola",
+      "minute": 1166.786
+    },
+    {
+      "name": "Charlotte Amalie",
+      "country": "US Virgin Islands",
+      "tz": "America/St_Thomas",
+      "minute": 1168.393
+    },
+    {
+      "name": "Cusco",
+      "country": "Peru",
+      "tz": "America/Lima",
+      "minute": 1171.765
+    },
+    {
+      "name": "Arequipa",
+      "country": "Peru",
+      "tz": "America/Lima",
+      "minute": 1173.529
+    },
+    {
+      "name": "Lima",
+      "country": "Peru",
+      "tz": "America/Lima",
+      "minute": 1175.294
+    },
+    {
+      "name": "Iquitos",
+      "country": "Peru",
+      "tz": "America/Lima",
+      "minute": 1177.059
+    },
+    {
+      "name": "Cuenca",
+      "country": "Ecuador",
+      "tz": "America/Guayaquil",
+      "minute": 1178.824
+    },
+    {
+      "name": "Quito",
+      "country": "Ecuador",
+      "tz": "America/Guayaquil",
+      "minute": 1180.588
+    },
+    {
+      "name": "Cali",
+      "country": "Colombia",
+      "tz": "America/Bogota",
+      "minute": 1182.353
+    },
+    {
+      "name": "Medellín",
+      "country": "Colombia",
+      "tz": "America/Bogota",
+      "minute": 1184.118
+    },
+    {
+      "name": "Bogotá",
+      "country": "Colombia",
+      "tz": "America/Bogota",
+      "minute": 1185.882
+    },
+    {
+      "name": "Cartagena",
+      "country": "Colombia",
+      "tz": "America/Bogota",
+      "minute": 1187.647
+    },
+    {
+      "name": "Panama City",
+      "country": "Panama",
+      "tz": "America/Panama",
+      "minute": 1189.412
+    },
+    {
+      "name": "Kingston",
+      "country": "Jamaica",
+      "tz": "America/Jamaica",
+      "minute": 1191.176
+    },
+    {
+      "name": "Montego Bay",
+      "country": "Jamaica",
+      "tz": "America/Jamaica",
+      "minute": 1192.941
+    },
+    {
+      "name": "Jacmel",
+      "country": "Haiti",
+      "tz": "America/Port-au-Prince",
+      "minute": 1194.706
+    },
+    {
+      "name": "Port-au-Prince",
+      "country": "Haiti",
+      "tz": "America/Port-au-Prince",
+      "minute": 1196.471
+    },
+    {
+      "name": "Trinidad",
+      "country": "Cuba",
+      "tz": "America/Havana",
+      "minute": 1198.235
+    },
+    {
+      "name": "Havana",
+      "country": "Cuba",
+      "tz": "America/Havana",
+      "minute": 1200
+    },
+    {
+      "name": "Nassau",
+      "country": "Bahamas",
+      "tz": "America/Nassau",
+      "minute": 1201.765
+    },
+    {
+      "name": "Cockburn Town",
+      "country": "Turks and Caicos Islands",
+      "tz": "America/Grand_Turk",
+      "minute": 1203.529
+    },
+    {
+      "name": "Québec City",
+      "country": "Canada",
+      "tz": "America/Toronto",
+      "minute": 1205.294
+    },
+    {
+      "name": "Montréal",
+      "country": "Canada",
+      "tz": "America/Toronto",
+      "minute": 1207.059
+    },
+    {
+      "name": "Ottawa",
+      "country": "Canada",
+      "tz": "America/Toronto",
+      "minute": 1208.824
+    },
+    {
+      "name": "Toronto",
+      "country": "Canada",
+      "tz": "America/Toronto",
+      "minute": 1210.588
+    },
+    {
+      "name": "Thunder Bay",
+      "country": "Canada",
+      "tz": "America/Toronto",
+      "minute": 1212.353
+    },
+    {
+      "name": "Bar Harbor",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1214.118
+    },
+    {
+      "name": "Boston",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1215.882
+    },
+    {
+      "name": "New York",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1217.647
+    },
+    {
+      "name": "Philadelphia",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1219.412
+    },
+    {
+      "name": "Washington DC",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1221.176
+    },
+    {
+      "name": "Savannah",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1222.941
+    },
+    {
+      "name": "Miami",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1224.706
+    },
+    {
+      "name": "Asheville",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1226.471
+    },
+    {
+      "name": "Detroit",
+      "country": "United States",
+      "tz": "America/New_York",
+      "minute": 1228.235
+    },
+    {
+      "name": "Chicago",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1232.143
+    },
+    {
+      "name": "Minneapolis",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1234.286
+    },
+    {
+      "name": "Des Moines",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1236.429
+    },
+    {
+      "name": "St Louis",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1238.571
+    },
+    {
+      "name": "Nashville",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1240.714
+    },
+    {
+      "name": "New Orleans",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1242.857
+    },
+    {
+      "name": "Houston",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1245
+    },
+    {
+      "name": "Austin",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1247.143
+    },
+    {
+      "name": "Fargo",
+      "country": "United States",
+      "tz": "America/Chicago",
+      "minute": 1249.286
+    },
+    {
+      "name": "Winnipeg",
+      "country": "Canada",
+      "tz": "America/Winnipeg",
+      "minute": 1251.429
+    },
+    {
+      "name": "Saskatoon",
+      "country": "Canada",
+      "tz": "America/Regina",
+      "minute": 1253.571
+    },
+    {
+      "name": "Mérida",
+      "country": "Mexico",
+      "tz": "America/Mexico_City",
+      "minute": 1255.714
+    },
+    {
+      "name": "Oaxaca",
+      "country": "Mexico",
+      "tz": "America/Mexico_City",
+      "minute": 1257.857
+    },
+    {
+      "name": "Mexico City",
+      "country": "Mexico",
+      "tz": "America/Mexico_City",
+      "minute": 1260
+    },
+    {
+      "name": "Guanajuato",
+      "country": "Mexico",
+      "tz": "America/Mexico_City",
+      "minute": 1262.143
+    },
+    {
+      "name": "Guadalajara",
+      "country": "Mexico",
+      "tz": "America/Mexico_City",
+      "minute": 1264.286
+    },
+    {
+      "name": "Monterrey",
+      "country": "Mexico",
+      "tz": "America/Mexico_City",
+      "minute": 1266.429
+    },
+    {
+      "name": "Antigua Guatemala",
+      "country": "Guatemala",
+      "tz": "America/Guatemala",
+      "minute": 1268.571
+    },
+    {
+      "name": "Guatemala City",
+      "country": "Guatemala",
+      "tz": "America/Guatemala",
+      "minute": 1270.714
+    },
+    {
+      "name": "Belize City",
+      "country": "Belize",
+      "tz": "America/Belize",
+      "minute": 1272.857
+    },
+    {
+      "name": "Tegucigalpa",
+      "country": "Honduras",
+      "tz": "America/Tegucigalpa",
+      "minute": 1275
+    },
+    {
+      "name": "San Salvador",
+      "country": "El Salvador",
+      "tz": "America/El_Salvador",
+      "minute": 1277.143
+    },
+    {
+      "name": "Granada",
+      "country": "Nicaragua",
+      "tz": "America/Managua",
+      "minute": 1279.286
+    },
+    {
+      "name": "Managua",
+      "country": "Nicaragua",
+      "tz": "America/Managua",
+      "minute": 1281.429
+    },
+    {
+      "name": "San José",
+      "country": "Costa Rica",
+      "tz": "America/Costa_Rica",
+      "minute": 1283.571
+    },
+    {
+      "name": "Puntarenas",
+      "country": "Costa Rica",
+      "tz": "America/Costa_Rica",
+      "minute": 1285.714
+    },
+    {
+      "name": "Puerto Ayora",
+      "country": "Ecuador",
+      "tz": "Pacific/Galapagos",
+      "minute": 1287.857
+    },
+    {
+      "name": "Rapid City",
+      "country": "United States",
+      "tz": "America/Denver",
+      "minute": 1293.529
+    },
+    {
+      "name": "Denver",
+      "country": "United States",
+      "tz": "America/Denver",
+      "minute": 1297.059
+    },
+    {
+      "name": "Durango",
+      "country": "United States",
+      "tz": "America/Denver",
+      "minute": 1300.588
+    },
+    {
+      "name": "Santa Fe",
+      "country": "United States",
+      "tz": "America/Denver",
+      "minute": 1304.118
+    },
+    {
+      "name": "Salt Lake City",
+      "country": "United States",
+      "tz": "America/Denver",
+      "minute": 1307.647
+    },
+    {
+      "name": "Boise",
+      "country": "United States",
+      "tz": "America/Denver",
+      "minute": 1311.176
+    },
+    {
+      "name": "Flagstaff",
+      "country": "United States",
+      "tz": "America/Phoenix",
+      "minute": 1314.706
+    },
+    {
+      "name": "Grand Canyon Village",
+      "country": "United States",
+      "tz": "America/Phoenix",
+      "minute": 1318.235
+    },
+    {
+      "name": "Phoenix",
+      "country": "United States",
+      "tz": "America/Phoenix",
+      "minute": 1321.765
+    },
+    {
+      "name": "Calgary",
+      "country": "Canada",
+      "tz": "America/Edmonton",
+      "minute": 1325.294
+    },
+    {
+      "name": "Banff",
+      "country": "Canada",
+      "tz": "America/Edmonton",
+      "minute": 1328.824
+    },
+    {
+      "name": "Edmonton",
+      "country": "Canada",
+      "tz": "America/Edmonton",
+      "minute": 1332.353
+    },
+    {
+      "name": "Jasper",
+      "country": "Canada",
+      "tz": "America/Edmonton",
+      "minute": 1335.882
+    },
+    {
+      "name": "Yellowknife",
+      "country": "Canada",
+      "tz": "America/Yellowknife",
+      "minute": 1339.412
+    },
+    {
+      "name": "Hermosillo",
+      "country": "Mexico",
+      "tz": "America/Hermosillo",
+      "minute": 1342.941
+    },
+    {
+      "name": "Cabo San Lucas",
+      "country": "Mexico",
+      "tz": "America/Mazatlan",
+      "minute": 1346.471
+    },
+    {
+      "name": "San Diego",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1354
+    },
+    {
+      "name": "Los Angeles",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1358
+    },
+    {
+      "name": "Monterey",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1362
+    },
+    {
+      "name": "San Francisco",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1366
+    },
+    {
+      "name": "Las Vegas",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1370
+    },
+    {
+      "name": "Portland (Oregon)",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1374
+    },
+    {
+      "name": "Astoria",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1378
+    },
+    {
+      "name": "Seattle",
+      "country": "United States",
+      "tz": "America/Los_Angeles",
+      "minute": 1382
+    },
+    {
+      "name": "Victoria",
+      "country": "Canada",
+      "tz": "America/Vancouver",
+      "minute": 1386
+    },
+    {
+      "name": "Tofino",
+      "country": "Canada",
+      "tz": "America/Vancouver",
+      "minute": 1390
+    },
+    {
+      "name": "Vancouver",
+      "country": "Canada",
+      "tz": "America/Vancouver",
+      "minute": 1394
+    },
+    {
+      "name": "Whistler",
+      "country": "Canada",
+      "tz": "America/Vancouver",
+      "minute": 1398
+    },
+    {
+      "name": "Prince Rupert",
+      "country": "Canada",
+      "tz": "America/Vancouver",
+      "minute": 1402
+    },
+    {
+      "name": "Tijuana",
+      "country": "Mexico",
+      "tz": "America/Tijuana",
+      "minute": 1406
+    },
+    {
+      "name": "Juneau",
+      "country": "United States",
+      "tz": "America/Anchorage",
+      "minute": 1415.625
+    },
+    {
+      "name": "Sitka",
+      "country": "United States",
+      "tz": "America/Anchorage",
+      "minute": 1421.25
+    },
+    {
+      "name": "Anchorage",
+      "country": "United States",
+      "tz": "America/Anchorage",
+      "minute": 1426.875
+    },
+    {
+      "name": "Fairbanks",
+      "country": "United States",
+      "tz": "America/Anchorage",
+      "minute": 1432.5
+    },
+    {
+      "name": "Nome",
+      "country": "United States",
+      "tz": "America/Anchorage",
+      "minute": 1438.125
+    },
+    {
+      "name": "Utqiaġvik",
+      "country": "United States",
+      "tz": "America/Anchorage",
+      "minute": 1443.75
+    },
+    {
+      "name": "Rikitea",
+      "country": "French Polynesia",
+      "tz": "Pacific/Gambier",
+      "minute": 1449.375
+    },
+    {
+      "name": "Taiohae",
+      "country": "French Polynesia",
+      "tz": "Pacific/Marquesas",
+      "minute": 1470
+    },
+    {
+      "name": "Hilo",
+      "country": "United States",
+      "tz": "Pacific/Honolulu",
+      "minute": 1492.5
+    },
+    {
+      "name": "Honolulu",
+      "country": "United States",
+      "tz": "Pacific/Honolulu",
+      "minute": 1500
+    },
+    {
+      "name": "Papeete",
+      "country": "French Polynesia",
+      "tz": "Pacific/Tahiti",
+      "minute": 1507.5
+    },
+    {
+      "name": "Bora Bora",
+      "country": "French Polynesia",
+      "tz": "Pacific/Tahiti",
+      "minute": 1515
+    },
+    {
+      "name": "Avarua",
+      "country": "Cook Islands",
+      "tz": "Pacific/Rarotonga",
+      "minute": 1522.5
+    },
+    {
+      "name": "Alofi",
+      "country": "Niue",
+      "tz": "Pacific/Niue",
+      "minute": 1551.667
+    },
+    {
+      "name": "Pago Pago",
+      "country": "American Samoa",
+      "tz": "Pacific/Pago_Pago",
+      "minute": 1573.333
+    }
+  ],
+  "events": [
+    {
+      "minute": 42.35,
+      "name": "Kiritimati",
+      "country": "Kiribati",
+      "delay": 2,
+      "message": "High winds. Stopping to top up the sleigh's magic."
+    },
+    {
+      "minute": 108.6,
+      "name": "Auckland",
+      "country": "New Zealand",
+      "delay": 1,
+      "message": "Dasher has stopped to ask a friendly kākāpō for directions."
+    },
+    {
+      "minute": 164.85,
+      "name": "Suva",
+      "country": "Fiji",
+      "delay": 0,
+      "message": "A pod of dolphins is following the sleigh's reflection."
+    },
+    {
+      "minute": 236.85,
+      "name": "Sydney",
+      "country": "Australia",
+      "delay": 2,
+      "message": "A curious kangaroo has hopped aboard the sleigh. Santa is finding somewhere safe for it to hop off."
+    },
+    {
+      "minute": 293.85,
+      "name": "Brisbane",
+      "country": "Australia",
+      "delay": -2,
+      "message": "A little cooling magic has given the reindeer an extra lift."
+    },
+    {
+      "minute": 346.993,
+      "name": "Sapporo",
+      "country": "Japan",
+      "delay": 2,
+      "message": "Snow is collecting on the sleigh's runners."
+    },
+    {
+      "minute": 355.564,
+      "name": "Tokyo",
+      "country": "Japan",
+      "delay": 0,
+      "message": "Mount Fuji has appeared through a gap in the clouds."
+    },
+    {
+      "minute": 372.70700000000005,
+      "name": "Seoul",
+      "country": "South Korea",
+      "delay": -2,
+      "message": "The elves have discovered a particularly magical cloud."
+    },
+    {
+      "minute": 398.94100000000003,
+      "name": "Manila",
+      "country": "Philippines",
+      "delay": 3,
+      "message": "Tropical thunderstorms. Santa is climbing above the clouds."
+    },
+    {
+      "minute": 444.39500000000004,
+      "name": "Singapore",
+      "country": "Singapore",
+      "delay": 0,
+      "message": "A curious little gecko has joined the elves."
+    },
+    {
+      "minute": 552.35,
+      "name": "Kathmandu",
+      "country": "Nepal",
+      "delay": 2,
+      "message": "Extra magic needed to reach a village high in the mountains."
+    },
+    {
+      "minute": 557.35,
+      "name": "Pokhara",
+      "country": "Nepal",
+      "delay": 0,
+      "message": "The snowy peaks of the Himalayas are visible ahead."
+    },
+    {
+      "minute": 575.85,
+      "name": "New Delhi",
+      "country": "India",
+      "delay": -3,
+      "message": "A magical wind is carrying the sleigh over the mountain passes."
+    },
+    {
+      "minute": 647.35,
+      "name": "Dubai",
+      "country": "United Arab Emirates",
+      "delay": 2,
+      "message": "Desert winds. Stopping to replenish flying magic."
+    },
+    {
+      "minute": 652.35,
+      "name": "Muscat",
+      "country": "Oman",
+      "delay": -2,
+      "message": "A shooting star has shown Rudolph the way."
+    },
+    {
+      "minute": 706.034,
+      "name": "Mombasa",
+      "country": "Kenya",
+      "delay": 2,
+      "message": "The reindeer have stopped for a drink of water."
+    },
+    {
+      "minute": 707.2180000000001,
+      "name": "Nairobi",
+      "country": "Kenya",
+      "delay": 0,
+      "message": "A family of giraffes has spotted the sleigh."
+    },
+    {
+      "minute": 754.136,
+      "name": "Cape Town",
+      "country": "South Africa",
+      "delay": 0,
+      "message": "A penguin has spotted Santa flying over the coastline."
+    },
+    {
+      "minute": 783.0640000000001,
+      "name": "Bethlehem",
+      "country": "Palestine",
+      "delay": 0,
+      "message": "The elves have activated the sleigh's chimney-free delivery magic."
+    },
+    {
+      "minute": 802.35,
+      "name": "Oulu",
+      "country": "Finland",
+      "delay": 0,
+      "message": "The Northern Lights have appeared ahead of the sleigh."
+    },
+    {
+      "minute": 803.421,
+      "name": "Rovaniemi",
+      "country": "Finland",
+      "delay": 2,
+      "message": "Santa is giving his sleigh bells an extra ring for all the children visiting Lapland this Christmas."
+    },
+    {
+      "minute": 811.0500000000001,
+      "name": "Tromsø",
+      "country": "Norway",
+      "delay": 2,
+      "message": "Dasher and Dancer have stopped to watch the Northern Lights."
+    },
+    {
+      "minute": 814.0500000000001,
+      "name": "Bergen",
+      "country": "Norway",
+      "delay": 2,
+      "message": "Strong winds over the fjords. A little more magic required."
+    },
+    {
+      "minute": 815.25,
+      "name": "Oslo",
+      "country": "Norway",
+      "delay": -3,
+      "message": "The Northern Lights are guiding Rudolph onwards."
+    },
+    {
+      "minute": 833.25,
+      "name": "Innsbruck",
+      "country": "Austria",
+      "delay": 2,
+      "message": "Snow falling heavily over the Alps."
+    },
+    {
+      "minute": 846.45,
+      "name": "Bruges",
+      "country": "Belgium",
+      "delay": 1,
+      "message": "An elf has discovered a pocket full of chocolate coins."
+    },
+    {
+      "minute": 872.4970000000001,
+      "name": "Lisbon",
+      "country": "Portugal",
+      "delay": 0,
+      "message": "Christmas lights are sparkling along the Portuguese coast."
+    },
+    {
+      "minute": 878.674,
+      "name": "Accra",
+      "country": "Ghana",
+      "delay": -3,
+      "message": "A warm breeze is lifting the sleigh above the clouds."
+    },
+    {
+      "minute": 891.0260000000001,
+      "name": "Jamestown",
+      "country": "Saint Helena",
+      "delay": 2,
+      "message": "Extra magic needed for a delivery to a remote island."
+    },
+    {
+      "minute": 891.909,
+      "name": "Dover",
+      "country": "England",
+      "delay": 2,
+      "message": "High winds over the Channel. Topping up the sleigh's magic."
+    },
+    {
+      "minute": 892.791,
+      "name": "London",
+      "country": "England",
+      "delay": 1,
+      "message": "A particularly large mince pie."
+    },
+    {
+      "minute": 905.144,
+      "name": "Cardiff",
+      "country": "Wales",
+      "delay": 0,
+      "message": "Santa has spotted a little Christmas train."
+    },
+    {
+      "minute": 907.791,
+      "name": "Narberth",
+      "country": "Wales",
+      "delay": 0,
+      "message": "A little extra Christmas magic has been sprinkled over the rooftops of Pembrokeshire."
+    },
+    {
+      "minute": 913.085,
+      "name": "Inverness",
+      "country": "Scotland",
+      "delay": 2,
+      "message": "Snow falling heavily over the Scottish Highlands."
+    },
+    {
+      "minute": 919.2620000000001,
+      "name": "Galway",
+      "country": "Ireland",
+      "delay": -2,
+      "message": "Rudolph has found a shortcut through the clouds."
+    },
+    {
+      "minute": 928.085,
+      "name": "Reykjavík",
+      "country": "Iceland",
+      "delay": 0,
+      "message": "The sleigh is passing above Iceland's snowy mountains."
+    },
+    {
+      "minute": 1025.85,
+      "name": "Nuuk",
+      "country": "Greenland",
+      "delay": 2,
+      "message": "Extra magic required for the long ocean crossing."
+    },
+    {
+      "minute": 1051.725,
+      "name": "Recife",
+      "country": "Brazil",
+      "delay": 0,
+      "message": "A pod of whales has been spotted beneath the moonlight."
+    },
+    {
+      "minute": 1057.35,
+      "name": "São Paulo",
+      "country": "Brazil",
+      "delay": 2,
+      "message": "A curious capybara has caught the elves' attention."
+    },
+    {
+      "minute": 1171.615,
+      "name": "Cusco",
+      "country": "Peru",
+      "delay": 2,
+      "message": "Mountain winds over the Andes. Extra flying magic required."
+    },
+    {
+      "minute": 1180.4379999999999,
+      "name": "Quito",
+      "country": "Ecuador",
+      "delay": -2,
+      "message": "A Christmas star is guiding Santa towards his next destination."
+    },
+    {
+      "minute": 1191.0259999999998,
+      "name": "Kingston",
+      "country": "Jamaica",
+      "delay": 0,
+      "message": "Christmas lights are reflecting in the Caribbean Sea."
+    },
+    {
+      "minute": 1201.615,
+      "name": "Nassau",
+      "country": "Bahamas",
+      "delay": 2,
+      "message": "Tropical rain. The elves are keeping the presents dry."
+    },
+    {
+      "minute": 1210.4379999999999,
+      "name": "Toronto",
+      "country": "Canada",
+      "delay": 2,
+      "message": "Heavy snowfall. Rudolph's nose needs a little extra sparkle."
+    },
+    {
+      "minute": 1217.4969999999998,
+      "name": "New York",
+      "country": "United States",
+      "delay": 0,
+      "message": "Santa has spotted his reflection in the skyscrapers."
+    },
+    {
+      "minute": 1231.993,
+      "name": "Chicago",
+      "country": "United States",
+      "delay": -3,
+      "message": "The sleigh has caught a magical wind over the Great Lakes."
+    },
+    {
+      "minute": 1244.85,
+      "name": "Houston",
+      "country": "United States",
+      "delay": 1,
+      "message": "An exceptionally large plate of cookies."
+    },
+    {
+      "minute": 1318.0849999999998,
+      "name": "Grand Canyon Village",
+      "country": "United States",
+      "delay": 0,
+      "message": "The Grand Canyon is glowing in the moonlight."
+    },
+    {
+      "minute": 1328.674,
+      "name": "Banff",
+      "country": "Canada",
+      "delay": 3,
+      "message": "High winds over the Rocky Mountains. Replenishing flying magic."
+    },
+    {
+      "minute": 1365.85,
+      "name": "San Francisco",
+      "country": "United States",
+      "delay": -2,
+      "message": "Perfect flying conditions above California."
+    },
+    {
+      "minute": 1389.85,
+      "name": "Tofino",
+      "country": "Canada",
+      "delay": 0,
+      "message": "A sea otter has been spotted floating on its back."
+    },
+    {
+      "minute": 1426.725,
+      "name": "Anchorage",
+      "country": "United States",
+      "delay": 0,
+      "message": "The Northern Lights have appeared again."
+    },
+    {
+      "minute": 1499.85,
+      "name": "Honolulu",
+      "country": "United States",
+      "delay": 2,
+      "message": "The reindeer are enjoying a final drink of water."
+    },
+    {
+      "minute": 1522.35,
+      "name": "Avarua",
+      "country": "Cook Islands",
+      "delay": -1,
+      "message": "The last of the sleigh's Christmas magic is helping Santa along."
+    },
+    {
+      "minute": 1573.183,
+      "name": "Pago Pago",
+      "country": "American Samoa",
+      "delay": 0,
+      "message": "The final sack of presents is almost empty."
+    }
+  ],
+  "notes": "Illustrative fictional route ordered by Christmas local time zone. Stops are named places, not geocoded flight coordinates; no exact house tracking. Local time target around midnight."
+}
