@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#efede5">
 <meta name="description" content="Turn your own screen into a live departure board for home. UK rail, London buses and Tube, NYC Subway, Norwegian transport and Tokyo Toei boards in your browser. Software subscription £2.99/month.">
 <title>Live Departure Boards for Home | Destination Board</title>
-<link rel="icon" href="/assets/apps/destination-board.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apps/destination-board.png">
+<link data-db-logo rel="icon" href="/destination-board/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apps/destination-board.png">
 <link rel="canonical" href="https://destinationboard.co.uk/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <body class="compact-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap">
-<a class="brand" href="https://destinationboard.co.uk" aria-label="Destination Board home"><img src="/assets/apps/destination-board.png" width="44" height="44" alt="Destination Board icon"><span>Destination<br><b>Board.</b><small>by niwrosbeis</small></span></a>
+<a class="brand" href="https://destinationboard.co.uk" aria-label="Destination Board home"><img data-db-logo src="/destination-board/logo.svg" width="44" height="44" alt="Destination Board icon"><span>Destination<br><b>Board.</b><small>by niwrosbeis</small></span></a>
 <nav aria-label="Main navigation"><a href="#boards" class="desktop-link">The boards</a><a href="#screens" class="desktop-link">Your screen</a><a href="#pricing" class="desktop-link">Pricing</a><a href="/destination-board/business.html" class="desktop-link">For business</a><a href="https://destinationboard.co.uk/login">Log in</a><a class="button small" href="https://destinationboard.co.uk/signup">Sign up <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
@@ -79,6 +79,6 @@ document.querySelectorAll("[data-country]").forEach(b=>b.addEventListener("click
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>selectBoard(b.dataset.mode,true)));
 selectBoard(mode);
 </script>
-</body></html>
+<script src="/destination-board/seasonal-logo.js"></script></body></html>
 
 
