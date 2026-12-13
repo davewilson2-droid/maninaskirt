@@ -87,7 +87,7 @@ try {
     await setTime(data.route[0].minute + .001);
     assert.ok((await state()).presents > 0); assert.notEqual(await page.locator('#presents').textContent(), '0');
   });
-  const holds = data.events.filter(event => event.affectsRoute && event.durationMinutes > 0);
+  const holds = data.events.filter(event => event.affectsRoute && event.durationMinutes > 0 && !event.id.startsWith('legacy-'));
   assert.equal(holds.length, 6);
   for (const event of holds) {
     await check('Diversion freezes deliveries: ' + (event.title || event.name || event.id), async () => {
@@ -102,6 +102,49 @@ try {
       assert.equal(await page.locator('#stops td').nth(2).textContent(), 'DIVERTING');
     });
   }
+  await check('Original London mince-pie delay pauses the sleigh and displays DELAYED', async () => {
+    const event = data.events.find(item => item.id === 'legacy-031');
+    assert.ok(event); assert.equal(event.message, 'A particularly large mince pie.');
+    assert.equal(await page.locator('#jump option[data-event-id^="legacy-"]').count(), 55);
+    const option = page.locator('#jump option[data-event-id="legacy-031"]');
+    assert.equal(await option.textContent(), 'London, England · Delay');
+    await page.selectOption('#jump', await option.getAttribute('value')); const before = await state();
+    assert.equal(before.hold, true); assert.equal(before.activeEvent, event.id);
+    assert.equal(await page.locator('#approach-label').textContent(), 'A LITTLE DELAY');
+    assert.equal(await page.locator('#stops td').nth(2).textContent(), 'DELAYED');
+    assert.ok((await page.locator('#update-message').textContent()).endsWith(event.message));
+    await setTime(event.minute + event.delay - .1); const after = await state();
+    assert.equal(before.count, after.count); assert.equal(before.presents, after.presents); assert.equal(before.km, after.km);
+  });
+  await check('Every original magic boost flies onward and labels its actual early or recovery state', async () => {
+    const cases = await page.evaluate(() => {
+      const journey = window.santaTest.journey;
+      return journey.events.filter(event => event.id.startsWith('legacy-') && event.delay < 0).map(event => {
+        const segment = journey.timingSegments.find(item => item.kind === 'boost' && item.eventId === event.id);
+        const minute = (segment.start + segment.end) / 2, current = journey.state(minute);
+        return { minute, id: event.id, message: event.message, early: current.next.minute < current.next.scheduledMinute - .5 };
+      });
+    });
+    assert.equal(cases.length, 11);
+    for (const item of cases) {
+      await setTime(item.minute); const current = await state();
+      assert.equal(current.hold, false); assert.equal(current.activeEvent, item.id);
+      assert.equal(await page.locator('#approach-label').textContent(), item.early ? 'RUNNING EARLY' : 'MAKING UP TIME');
+      assert.ok((await page.locator('#update-message').textContent()).endsWith(item.message));
+    }
+    assert.ok(cases.some(item => item.early), 'No restored boost produces a genuinely early next arrival.');
+  });
+  await check('EARLY and DELAYED rows show genuine earlier and later arrival times', async () => {
+    for (const [status, direction] of [['EARLY', -1], ['DELAYED', 1]]) {
+      const place = data.route.find(item => direction * (item.minute - item.scheduledMinute) > .5);
+      assert.ok(place, status);
+      await setTime(place.minute - .0001);
+      assert.equal((await state()).hold, false);
+      assert.equal(await page.locator('#stops td').nth(2).textContent(), status);
+      const actual = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date(start + place.minute * 60000));
+      assert.equal(await page.locator('#stops td').first().textContent(), actual);
+    }
+  });
   await check('Return leg freezes the final present total while distance increases', async () => {
     await setTime(data.route.at(-1).minute + .01); const from = await state();
     await setTime(data.returnMinute - .01); const to = await state();
@@ -112,6 +155,8 @@ try {
     assert.equal(await page.locator('#history article').count(), 2098);
     assert.equal(await page.locator('#history article.destination').count(), 2000);
     assert.equal(await page.locator('#history article.magic').count(), 96);
+    const stories = await page.locator('#history article.magic').allTextContents();
+    for (const event of data.events.filter(item => item.id.startsWith('legacy-'))) assert.ok(stories.some(text => text.includes(event.message)), `Missing restored story: ${event.name}`);
     assert.equal(await page.locator('#journey-progress').textContent(), '100%');
     const done = await state(); await setTime(data.returnMinute + 2); const later = await state();
     assert.equal(done.km, later.km); assert.equal(done.presents, later.presents); assert.equal(await page.locator('#complete').isVisible(), true);

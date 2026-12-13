@@ -1,5 +1,5 @@
-import { createJourney, flag, normalise, searchPlaces, arrivalEstimate, localFormatter } from './santa-model.mjs?v=2026-2000';
-import { createScene, mountSleigh } from './santa-scenes.js?v=2026-2000';
+import { createJourney, flag, normalise, searchPlaces, arrivalEstimate, localFormatter } from './santa-model.mjs?v=2026-stories-1';
+import { createScene, mountSleigh } from './santa-scenes.js?v=2026-stories-1';
 
 const $ = id => document.getElementById(id);
 const testing = document.body.dataset.mode === 'test';
@@ -8,6 +8,21 @@ const gmt = time => new Date(time).toISOString().slice(11, 19);
 const fullGmt = time => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(time) + ' GMT';
 const number = n => Math.floor(n).toLocaleString('en-GB');
 const set = (id, value) => { const element = $(id); if (element && element.textContent !== String(value)) element.textContent = value; };
+const isLegacyStory = event => /^legacy-\d{3}$/.test(event?.id || '');
+const etaDifference = place => Number.isFinite(place?.scheduledMinute) ? place.minute - place.scheduledMinute : 0;
+function storyStatus(event, next) {
+  if (!isLegacyStory(event)) return '';
+  if (event.effect === 'hold') {
+    const duration = Number(event.durationMinutes);
+    return Number.isFinite(duration) && duration > 0 ? `Delayed (${Number(duration.toFixed(1))} min)` : 'Delayed';
+  }
+  if (event.effect === 'boost') return etaDifference(next) < -.5 ? 'Running early' : 'Making up time';
+  return '';
+}
+function storyMessage(event, next) {
+  const status = storyStatus(event, next);
+  return status ? `${status} · ${event.message}` : event.message;
+}
 const scene = createScene($('scene'));
 mountSleigh($('leg-sleigh'));
 mountSleigh($('warm-sleigh'));
@@ -21,6 +36,7 @@ const WARM_MESSAGES = [
 ];
 let journey, places = [], anchor = -1, anchorAt = performance.now(), speed = 0, real = !testing;
 let lastRows = '', lastHistory = '', lastScene = '', previewScene = '';
+const historicStoryMessages = new Map();
 let requestNumber = 0, searchController = null, searchTimer = null;
 const minute = () => !journey ? -1 : real ? (Date.now() - journey.start) / 60000 : anchor + (performance.now() - anchorAt) * speed / 60000;
 function setTime(m, rate = 0) {
@@ -40,8 +56,15 @@ function renderRows(state) {
   const fragment = document.createDocumentFragment();
   rows.forEach((p, i) => {
     const tr = document.createElement('tr');
-    const values = [gmt(journey.time(p.minute)), `${flag(p)} ${p.name}`.trim(), i === 0 && state.hold ? 'DIVERTING' : i === 0 ? 'IN FLIGHT' : p.minute - (p.scheduledMinute ?? p.minute) >= .5 ? 'UPDATED' : 'ON TIME'];
-    values.forEach((value, col) => { const td = document.createElement('td'); td.textContent = value; if (col === 1 && p.region) td.title = `${p.name}, ${p.region}, ${p.country}`; tr.append(td); });
+    const difference = etaDifference(p);
+    const status = i === 0 && state.hold ? (isLegacyStory(state.hold.event || state.activeEvent) ? 'DELAYED' : 'DIVERTING') : difference >= .5 ? 'DELAYED' : difference < -.5 ? 'EARLY' : i === 0 ? 'IN FLIGHT' : 'ON TIME';
+    const values = [gmt(journey.time(p.minute)), `${flag(p)} ${p.name}`.trim(), status];
+    values.forEach((value, col) => {
+      const td = document.createElement('td'); td.textContent = value;
+      if (col === 1 && p.region) td.title = `${p.name}, ${p.region}, ${p.country}`;
+      if (col === 2 && Math.abs(difference) >= .5) td.title = `${Number(Math.abs(difference).toFixed(1))} min ${difference > 0 ? 'later' : 'earlier'} than the published arrival`;
+      tr.append(td);
+    });
     fragment.append(tr);
   });
   $('stops').replaceChildren(fragment);
@@ -55,9 +78,14 @@ function renderHistory(state) {
   const fragment = document.createDocumentFragment();
   for (const entry of log) {
     const article = document.createElement('article'); article.className = entry.kind;
+    if (entry.kind === 'magic') { article.dataset.eventId = entry.id; article.dataset.effect = entry.effect || 'observation'; }
     const time = document.createElement('time'); time.dateTime = new Date(journey.time(entry.minute)).toISOString(); time.textContent = gmt(journey.time(entry.minute)); time.title = fullGmt(journey.time(entry.minute));
     const text = document.createElement('span');
-    text.textContent = `${entry.kind === 'destination' ? flag(entry) + ' ' : entry.type === 'diversion' ? '↪ ' : entry.kind === 'magic' ? '✦ ' : ''}${entry.message}`;
+    if (entry.kind === 'magic' && isLegacyStory(entry) && !historicStoryMessages.has(entry.id)) {
+      historicStoryMessages.set(entry.id, storyMessage(entry, entry.effect === 'boost' ? journey.state(entry.minute + .0001).next : undefined));
+    }
+    const message = historicStoryMessages.get(entry.id) || entry.message;
+    text.textContent = `${entry.kind === 'destination' ? flag(entry) + ' ' : entry.type === 'diversion' ? '↪ ' : entry.kind === 'magic' ? '✦ ' : ''}${message}`;
     article.append(time, text); fragment.append(article);
   }
   $('history').replaceChildren(fragment);
@@ -71,7 +99,7 @@ function renderUpdate(state) {
   } else if (state.phase === 'home') {
     set('update-time', gmt(journey.time(journey.end))); set('update-message', 'Santa and the reindeer are safely home. Merry Christmas, everyone!');
   } else if (state.activeEvent) {
-    set('update-time', gmt(journey.time(state.activeEvent.minute))); set('update-message', state.activeEvent.message);
+    set('update-time', gmt(journey.time(state.activeEvent.minute))); set('update-message', storyMessage(state.activeEvent, state.next));
   } else {
     set('update-time', gmt(journey.time(state.prev.minute)));
     set('update-message', state.phase === 'return' ? 'The last presents are delivered. Santa and the reindeer are heading home.' : state.count ? `Presents delivered in ${state.prev.name}. Next, ${state.next.name}!` : 'Santa has taken off from the North Pole. The first presents are still safely aboard.');
@@ -95,7 +123,8 @@ function render() {
     const p = s.next, inSpace = s.activeEvent?.scene === 'space', inAntarctica = s.activeEvent?.scene === 'antarctica';
     const country = p.countryCode === 'GB' ? 'United Kingdom' : p.country;
     set('heading', inSpace ? 'ABOVE THE EARTH' : inAntarctica ? '🇦🇶 ANTARCTICA' : s.phase === 'return' ? 'RETURNING HOME' : `${flag(p, true)} ${country.toUpperCase()}`.trim());
-    set('approach-label', inSpace ? 'SPECIAL DELIVERY' : s.hold ? 'A LITTLE DIVERSION' : 'APPROACHING');
+    const effectLabel = s.hold ? (isLegacyStory(s.hold.event || s.activeEvent) ? 'A LITTLE DELAY' : 'A LITTLE DIVERSION') : s.activeEvent?.effect === 'boost' ? (etaDifference(p) < -.5 ? 'RUNNING EARLY' : 'MAKING UP TIME') : 'APPROACHING';
+    set('approach-label', inSpace ? 'SPECIAL DELIVERY' : effectLabel);
     set('next', inSpace ? 'International Space Station' : inAntarctica ? s.activeEvent.name : p.name);
     set('region', inSpace ? 'Extra Christmas magic required' : inAntarctica ? 'A penguin welcome in the summer sunshine' : [p.region, p.countryCode === 'GB' && p.country !== country ? p.country : ''].filter((v, i, a) => v && a.indexOf(v) === i).join(' · '));
     set('from', s.prev.name); set('to', p.name);
@@ -183,15 +212,19 @@ $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent('Follow Santa�
 $('xshare').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(shareURL);
 $('share').onclick = async () => { try { if (navigator.share) await navigator.share({ url: shareURL, title: 'Santa Tracker · Destination Board' }); else { await navigator.clipboard.writeText(shareURL); set('share-status', 'Link copied'); } } catch (error) { if (error.name !== 'AbortError') set('share-status', shareURL); } };
 try {
-  const responses = await Promise.all(['santa-journey.json', 'santa-places.json'].map(file => fetch(new URL(file + '?v=2026-2000', import.meta.url), { cache: 'no-cache' })));
+  const responses = await Promise.all(['santa-journey.json', 'santa-places.json'].map(file => fetch(new URL(file + '?v=2026-stories-1', import.meta.url), { cache: 'no-cache' })));
   if (responses.some(response => !response.ok)) throw new Error('The Christmas route could not be loaded. Please refresh in a moment.');
   const [data, gazetteer] = await Promise.all(responses.map(response => response.json()));
   journey = createJourney(data); places = Array.isArray(gazetteer) ? gazetteer : gazetteer.places;
   if (testing) {
     $('scrub').max = String(journey.end + 1);
-    const stops = [{ name: 'One minute before take-off', minute: -1 }, { name: 'Take-off', minute: 0 }, { name: 'First delivery', minute: journey.route[0].minute }, ...journey.events.filter(e => e.affectsRoute || e.scene).map(e => ({ name: e.title || e.name || e.type || 'Magical event', minute: e.minute + .01 })), { name: 'Narberth', minute: journey.route.find(p => p.name === 'Narberth')?.minute }, { name: 'Return home', minute: journey.route.at(-1).minute }, { name: 'Safely home', minute: journey.end }].filter(p => Number.isFinite(p.minute));
+    const storyJumps = journey.events.filter(e => isLegacyStory(e) || e.affectsRoute || e.scene).map(e => ({
+      name: isLegacyStory(e) ? `${e.name}, ${e.country} · ${e.effect === 'hold' ? 'Delay' : e.effect === 'boost' ? 'Magic boost' : 'Story'}` : e.title || e.name || e.type || 'Magical event',
+      minute: e.minute + .01, eventId: e.id, effect: e.effect
+    }));
+    const stops = [{ name: 'One minute before take-off', minute: -1 }, { name: 'Take-off', minute: 0 }, { name: 'First delivery', minute: journey.route[0].minute }, ...storyJumps, { name: 'Narberth', minute: journey.route.find(p => p.name === 'Narberth')?.minute }, { name: 'Return home', minute: journey.route.at(-1).minute }, { name: 'Safely home', minute: journey.end }].filter(p => Number.isFinite(p.minute));
     $('jump').replaceChildren(); const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Jump to a moment…'; $('jump').append(placeholder);
-    for (const p of stops) { const option = document.createElement('option'); option.value = String(p.minute); option.textContent = p.name; $('jump').append(option); }
+    for (const p of stops) { const option = document.createElement('option'); option.value = String(p.minute); option.textContent = p.name; if (p.eventId) { option.dataset.eventId = p.eventId; option.dataset.effect = p.effect || 'observation'; } $('jump').append(option); }
     window.santaTest = { setTime, state: () => journey.state(minute()), journey };
   }
   render(); setInterval(render, 200); document.addEventListener('visibilitychange', render);

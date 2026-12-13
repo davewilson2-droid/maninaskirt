@@ -1,6 +1,12 @@
 {
   "destinations": 2000,
   "events": 96,
+  "originalStories": 55,
+  "originalDelayStories": 25,
+  "originalEarlyStories": 11,
+  "originalObservations": 19,
+  "addedDiversionsAndVisits": 6,
+  "additionalObservations": 35,
   "uniqueCountriesAndTerritories": 247,
   "countries": {
     "KI": 4,
@@ -739,13 +745,20 @@
     "valleys": 6
   },
   "firstStop": "Tabwakea Village",
-  "firstMinute": 33.75,
+  "firstMinute": 33.26785714285714,
   "lastStop": "Alofi",
-  "lastMinute": 1561.5,
+  "lastMinute": 1561.680790960452,
   "returnMinute": 1581.5,
+  "returnNominalMinute": 1572.5,
   "totalPresentWeight": 8300000000,
-  "pauseMinutes": 9.0,
-  "largestGapMinutes": 25.0,
+  "pauseMinutes": 57.0,
+  "boostMinutes": 24.54381400370005,
+  "timingSegments": 85,
+  "earlyStops": 704,
+  "delayedStops": 583,
+  "largestEarlyMinutes": 2.844488811188853,
+  "largestDelayMinutes": 6.753672316384609,
+  "largestGapMinutes": 24.774011299434733,
   "originalSelection": {
     "matchedOriginal": 586,
     "unmatchedOriginal": [

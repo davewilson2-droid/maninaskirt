@@ -21,11 +21,11 @@ test('take-off boundary and the whole outbound leg deliver no presents early',()
 });
 test('complete journey presents, distance and progress never go backwards or overflow',()=>{
  let last=j.state(-1);
- const moments=[0,...j.route.flatMap(p=>[p.minute-.00001,p.minute,p.minute+.00001]),...j.holds.flatMap(h=>[h.start,h.start+.01,h.end-.01,h.end]),j.end,j.end+10].sort((a,b)=>a-b);
- for(const minute of moments){const s=j.state(minute);assert.ok(s.presents>=last.presents,`presents at ${minute}`);assert.ok(s.km+1e-7>=last.km,`distance at ${minute}`);assert.ok(s.progress+1e-7>=last.progress,`progress at ${minute}`);assert.ok(s.presents<=j.population);assert.ok(s.progress<=100);last=s;}
+ const moments=[0,...j.route.flatMap(p=>[p.minute-.00001,p.minute,p.minute+.00001]),...j.holds.flatMap(h=>[h.start,h.start+.01,h.end-.01,h.end]),...j.timingSegments.flatMap(s=>[s.start-.00001,s.start,s.start+.00001,s.end-.00001,s.end,s.end+.00001]),j.end,j.end+10].sort((a,b)=>a-b);
+ for(const minute of moments){const s=j.state(minute);assert.ok(s.presents>=last.presents,`presents at ${minute}`);assert.ok(s.km+1e-7>=last.km,`distance at ${minute}`);assert.ok(s.progress+1e-7>=last.progress,`progress at ${minute}`);assert.ok(s.count>=last.count,`destinations at ${minute}`);assert.ok(s.presents<=j.population);assert.ok(s.progress<=100);last=s;}
 });
-test('all six diversions pause travel and deliveries without a hidden delivery',()=>{
- assert.equal(j.holds.length,6);
+test('all 25 restored delays and six new diversions pause travel without hidden deliveries',()=>{
+ assert.equal(j.holds.length,31);assert.equal(j.holds.filter(h=>!h.event.id.startsWith('legacy-')).length,6);
  for(const h of j.holds){const a=j.state(h.start+.0001),b=j.state(h.end-.0001);assert.equal(a.count,b.count);assert.equal(a.presents,b.presents);assert.ok(Math.abs(a.km-b.km)<1e-7);assert.equal(a.activeEvent.id,h.event.id);}
  const iss=j.events.find(e=>e.scene==='space');assert.equal(iss.minute,630);assert.equal(iss.durationMinutes,2);
  for(const text of ['holiday','sleepover','lost toy','tooth fairy'])assert.ok(j.events.some(e=>[e.title,e.message].join(' ').toLowerCase().includes(text)));

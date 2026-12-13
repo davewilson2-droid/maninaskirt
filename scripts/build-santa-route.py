@@ -304,7 +304,143 @@ MESSAGES = [
     'The North Pole has put the kettle on for Santa and the reindeer.',
 ]
 
-def build(snapshot):
+def restore_stories(route, fixed_holds, return_minute):
+    """Preserve the original stories and map the same route through real effects.
+
+    The pre-restoration 2,000-place timetable is the planned reference. A
+    continuous nominal route clock speeds up or pauses; it never jumps. Normal
+    cruise is allocated between the six fixed visits so their UTC times remain
+    unchanged. The builder supplies this mapping to every live/test consumer.
+    """
+    originals=json.loads((DATA/'santa-original-events.json').read_text())
+    assert len(originals)==55
+    for p in route:
+        p['nominalMinute']=p['scheduledMinute']
+        p['scheduledMinute']=p['minute']
+    home_nominal=return_minute-sum(h['durationMinutes'] for h in fixed_holds)
+    nation_codes={'England':'GB','Wales':'GB','Scotland':'GB','Northern Ireland':'GB','Palestine':'PS'}
+    def resolve(story):
+        candidates=[p for p in route if p['country']==story['country'] or p['countryCode']==nation_codes.get(story['country'])]
+        exact=[p for p in candidates if norm(p['name'])==norm(story['name'])]
+        aliases=[p for p in candidates if norm(story['name']) in {norm(a) for a in p['aliases']}]
+        matches=exact or aliases
+        assert matches,('Missing original story location',story)
+        return max(matches,key=lambda p:p['population'])
+    legacy=[];boosts=[];legacy_holds=[]
+    for i,story in enumerate(originals):
+        p=resolve(story);d=story['delay'];ident=f'legacy-{i+1:03d}'
+        e={**story,'id':ident,'origin':'original','placeId':p['id'],'targetNominalMinute':p['nominalMinute'],
+           'effect':'hold' if d>0 else 'boost' if d<0 else 'observation',
+           'type':'delay' if d>0 else 'early' if d<0 else 'observation',
+           'title':'A short delay' if d>0 else 'A little extra magic' if d<0 else 'North Pole update',
+           'affectsRoute':d!=0,'durationMinutes':d if d>0 else 0}
+        if d>0:
+            e['nominalMinute']=p['nominalMinute'];legacy_holds.append(e)
+        elif d<0:
+            # The story begins on the approach to its named place. Its finite
+            # boost interval can be interrupted by a hold and then resume.
+            e['nominalMinute']=max(0,p['nominalMinute']+d)
+            e['boostEndNominalMinute']=min(home_nominal,p['nominalMinute']-d)
+            e['speedMultiplier']=2;boosts.append(e)
+        else:e['nominalMinute']=p['nominalMinute']
+        legacy.append(e)
+    boosts.sort(key=lambda e:e['nominalMinute'])
+    assert all(a['boostEndNominalMinute']<=b['nominalMinute'] for a,b in zip(boosts,boosts[1:])), 'Overlapping boost windows require an explicit rule'
+    fixed=[];elapsed_holds=0
+    for i,h in enumerate(fixed_holds):
+        e={**h,'id':f'addition-{i+1:03d}','origin':'addition','effect':'hold','delay':h['durationMinutes'],
+           'nominalMinute':h['minute']-elapsed_holds}
+        elapsed_holds+=h['durationMinutes'];fixed.append(e)
+    segments=[]
+    def add_segment(start,end,low,high,kind,event=None,cruise_rate=None):
+        if end-start<1e-10:return
+        s=dict(start=start,end=end,**{'from':low,'to':high},rate=(high-low)/(end-start),kind=kind)
+        if event is not None:s['eventId']=event['id']
+        if cruise_rate is not None:s['cruiseRate']=cruise_rate
+        segments.append(s)
+    time_lo=0;nominal_lo=0
+    for anchor in [*fixed,dict(minute=return_minute,nominalMinute=home_nominal,durationMinutes=0)]:
+        time_hi=anchor['minute'];nominal_hi=anchor['nominalMinute']
+        effects=[e for e in legacy_holds if nominal_lo<=e['nominalMinute']<nominal_hi]
+        cuts={nominal_lo,nominal_hi,*[e['nominalMinute'] for e in effects]}
+        for e in boosts:
+            for point in (e['nominalMinute'],e['boostEndNominalMinute']):
+                if nominal_lo<point<nominal_hi:cuts.add(point)
+        cuts=sorted(cuts);intervals=[]
+        for low,high in zip(cuts,cuts[1:]):
+            mid=(low+high)/2
+            boost=next((e for e in boosts if e['nominalMinute']<=mid<e['boostEndNominalMinute']),None)
+            intervals.append((low,high,boost))
+        travel_budget=time_hi-time_lo-sum(e['durationMinutes'] for e in effects)
+        assert travel_budget>0,('No time to fly between fixed visits',anchor)
+        cruise_rate=sum((high-low)/(2 if boost else 1) for low,high,boost in intervals)/travel_budget
+        assert 0<cruise_rate<2,('Implausible ordinary cruise allocation',cruise_rate,anchor)
+        actual=time_lo
+        for j,(low,high,boost) in enumerate(intervals):
+            for e in effects:
+                if e['nominalMinute']==low:
+                    e['minute']=actual
+                    add_segment(actual,actual+e['durationMinutes'],low,low,'hold',e)
+                    actual+=e['durationMinutes']
+            rate=cruise_rate*(2 if boost else 1)
+            end=actual+(high-low)/rate
+            # Avoid accumulating floating-point seams at the fixed UTC anchors.
+            if j==len(intervals)-1:
+                assert abs(end-time_hi)<1e-7,(end,time_hi)
+                end=time_hi
+            add_segment(actual,end,low,high,'boost' if boost else 'cruise',boost,cruise_rate)
+            actual=end
+        assert abs(actual-time_hi)<1e-7
+        if anchor['durationMinutes']:
+            add_segment(time_hi,time_hi+anchor['durationMinutes'],nominal_hi,nominal_hi,'hold',anchor)
+        time_lo=time_hi+anchor['durationMinutes'];nominal_lo=nominal_hi
+    def arrival(nominal):
+        # First attainment of a coordinate is its arrival. A hold starts after
+        # that arrival, so no stop is invented halfway through a pause.
+        for s in segments:
+            if s['rate'] and s['from']-1e-9<=nominal<=s['to']+1e-9:
+                if abs(nominal-s['from'])<1e-9:return s['start']
+                if abs(nominal-s['to'])<1e-9:return s['end']
+                return s['start']+(nominal-s['from'])/s['rate']
+        raise ValueError(('Nominal coordinate outside timeline',nominal))
+    for p in route:p['minute']=arrival(p['nominalMinute'])
+    for e in legacy:
+        if e['effect']=='boost':
+            parts=[s for s in segments if s.get('eventId')==e['id']]
+            assert parts and all(s['kind']=='boost' for s in parts)
+            e['minute']=parts[0]['start'];e['endMinute']=parts[-1]['end']
+            e['durationMinutes']=e['endMinute']-e['minute']
+            e['activeBoostMinutes']=sum(s['end']-s['start'] for s in parts)
+        elif e['effect']=='observation':e['minute']=arrival(e['nominalMinute'])
+        assert 'minute' in e
+    # Keep the six added messages/names intact, including the two fixed specials.
+    events=[*legacy,*fixed]
+    filler_times=[]
+    for i in range(35):
+        occupied=sorted([*events,*[dict(minute=t,durationMinutes=1.5) for t in filler_times]],key=lambda e:e['minute'])
+        gaps=[];low=5
+        for e in occupied:
+            if e['minute']-low>3:gaps.append((low,e['minute']-1.5))
+            low=max(low,e['minute']+max(1.5,e['durationMinutes']))
+        if route[-1]['minute']-low>3:gaps.append((low,route[-1]['minute']))
+        assert gaps,'No room for additional observations'
+        a,b=max(gaps,key=lambda pair:pair[1]-pair[0]);filler_times.append((a+b)/2)
+    moments=[p['minute'] for p in route]
+    selected_messages=[MESSAGES[round(i*(len(MESSAGES)-1)/34)] for i in range(35)]
+    for i,(minute,message) in enumerate(zip(sorted(filler_times),selected_messages)):
+        p=route[min(len(route)-1,bisect.bisect_left(moments,minute))]
+        events.append(dict(id=f'observation-{i+1:03d}',origin='additional',minute=minute,name=p['name'],country=p['country'],placeId=p['id'],
+                           type='observation',effect='observation',title='North Pole update',message=message,durationMinutes=0,delay=0,affectsRoute=False))
+    events.sort(key=lambda e:(e['minute'],e['id']))
+    assert len(events)==96 and len(legacy)==55
+    assert segments[0]['start']==0 and segments[-1]['end']==return_minute
+    assert all(abs(a['end']-b['start'])<1e-8 and abs(a['to']-b['from'])<1e-8 for a,b in zip(segments,segments[1:]))
+    assert all(not(s['start']+1e-8<p['minute']<s['end']-1e-8) for p in route for s in segments if s['kind']=='hold')
+    assert any(p['minute']<p['scheduledMinute']-.5 for p in route), 'No genuine early phase'
+    assert any(p['minute']>p['scheduledMinute']+.5 for p in route), 'No genuine delayed phase'
+    return events,segments,home_nominal
+
+def build(snapshot, update_catalogue=False):
     places=snapshot['places'];countries=snapshot['countries']
     # Pauses have real effects. Their times are fixed in the actual UTC timeline.
     holds=[
@@ -369,31 +505,12 @@ def build(snapshot):
         p.pop('elevation',None);p.pop('featureCode',None)
     moments=[p['minute'] for p in route]
     def near(t):return route[min(len(route)-1,bisect.bisect_left(moments,t))]
-    events=[]
+    fixed_events=[]
     for h in holds:
-        e=h.copy();p=near(e['minute']);e.setdefault('name',p['name']);e.setdefault('country',p['country']);e['delay']=e['durationMinutes'];events.append(e)
-    # Ninety non-delay updates, approximately evenly spaced around the 6 special diversions.
-    extra=[
-        'An extra brush of magic is keeping all the labels facing the right way.',
-        'The reindeer have made space in their formation for a passing bird.',
-        'Santa has tucked a little note beside a particularly thoughtful present.',
-        'The elves are counting ribbons, checking names and keeping the cocoa warm.',
-        'A tiny rooftop garden has received a very careful landing.',
-        'Santa has spotted a handmade star shining in a window.',
-        'The map is glowing softly with the next part of the journey.',
-        'The last present in this batch is safely delivered. On to the next lights.',
-    ]
-    messages=MESSAGES+extra
-    assert len(messages)==90,len(messages)
-    for i,message in enumerate(messages):
-        minute=round(20+(route[-1]['minute']-30)*i/(len(messages)-1),5)
-        for h in holds:
-            if h['minute']-.15<=minute<h['minute']+h['durationMinutes']+.15:minute=h['minute']+h['durationMinutes']+.2
-        p=near(minute)
-        events.append(dict(minute=minute,name=p['name'],country=p['country'],type='observation',title='North Pole update',message=message,durationMinutes=0,delay=0,affectsRoute=False))
-    events.sort(key=lambda e:e['minute'])
-    for i,e in enumerate(events):e['id']='magic-'+str(i+1).zfill(3)
-    result=dict(version=2,departureUTC=START.isoformat().replace('+00:00','Z'),worldPopulation=WORLD_POPULATION,worldPopulationLabel='About 8.3 billion people — rounded 2026 estimate',returnMinute=round(route[-1]['minute']+20,5),route=route,events=events,origin=dict(name='North Pole',country='North Pole',lat=90,lon=0,tz='Etc/UTC'),timezoneDatabase=snapshot['timezoneDatabase'],timezoneOffsets=snapshot['timezoneOffsets'],timezoneOffsetsValidAt='2026-12-24T09:00:00Z',notes='A fictional festive journey through real places. Population-weighted presents model: country shares from the GeoNames snapshot scaled to a rounded 8.3 billion, distributed among representative places. Town times are approximate; no household or live sleigh tracking. Distance is the great-circle route estimate; the fictional ISS detour has no invented orbital position.',sources=[dict(name='GeoNames gazetteer',url='https://www.geonames.org/',license='CC BY 4.0',snapshotDate=snapshot['sourceDate']),dict(name='GeoNames bulk download documentation',url='https://download.geonames.org/export/dump/readme.txt'),dict(name='Timezone polygon validation — timezonefinder 9.2.0 / timezone-boundary-builder',url='https://github.com/evansiroky/timezone-boundary-builder',license='ODbL 1.0 / OpenStreetMap contributors'),dict(name='IANA timezone rules 2026f',url='https://www.iana.org/time-zones/releases/2026f'),dict(name='Neumayer III and nearby penguin observatory — AWI',url='https://www.awi.de/NM_WebCam/'),dict(name='Neumayer III UTC station time — Antarctic Treaty inspection',url='https://documents.ats.aq/ATCM41/att/ATCM41_att023_e.pdf')])
+        e=h.copy();p=near(e['minute']);e.setdefault('name',p['name']);e.setdefault('country',p['country']);e['placeId']=p['id'];fixed_events.append(e)
+    return_minute=round(route[-1]['minute']+20,5)
+    events,timing_segments,return_nominal=restore_stories(route,fixed_events,return_minute)
+    result=dict(version=3,departureUTC=START.isoformat().replace('+00:00','Z'),worldPopulation=WORLD_POPULATION,worldPopulationLabel='About 8.3 billion people — rounded 2026 estimate',returnMinute=return_minute,returnNominalMinute=return_nominal,route=route,events=events,timingSegments=timing_segments,scheduleReference='Published 2,000-place timetable before restoring the 55 original stories',origin=dict(name='North Pole',country='North Pole',lat=90,lon=0,tz='Etc/UTC'),timezoneDatabase=snapshot['timezoneDatabase'],timezoneOffsets=snapshot['timezoneOffsets'],timezoneOffsetsValidAt='2026-12-24T09:00:00Z',notes='A fictional festive journey through real places. Population-weighted presents model: country shares from the GeoNames snapshot scaled to a rounded 8.3 billion, distributed among representative places. Town times are approximate; no household or live sleigh tracking. Distance is the great-circle route estimate; the fictional ISS detour has no invented orbital position. The original 55 stories are retained verbatim. Timing segments provide continuous real holds and boosts; early/delayed status compares actual arrival with the planned reference, not historical story labels.',sources=[dict(name='GeoNames gazetteer',url='https://www.geonames.org/',license='CC BY 4.0',snapshotDate=snapshot['sourceDate']),dict(name='GeoNames bulk download documentation',url='https://download.geonames.org/export/dump/readme.txt'),dict(name='Timezone polygon validation — timezonefinder 9.2.0 / timezone-boundary-builder',url='https://github.com/evansiroky/timezone-boundary-builder',license='ODbL 1.0 / OpenStreetMap contributors'),dict(name='IANA timezone rules 2026f',url='https://www.iana.org/time-zones/releases/2026f'),dict(name='Neumayer III and nearby penguin observatory — AWI',url='https://www.awi.de/NM_WebCam/'),dict(name='Neumayer III UTC station time — Antarctic Treaty inspection',url='https://documents.ats.aq/ATCM41/att/ATCM41_att023_e.pdf')])
     assert len(route)==2000 and len(events)==96
     assert len({p['id'] for p in route})==2000
     assert all(a['minute']<b['minute'] for a,b in zip(route,route[1:]))
@@ -404,13 +521,16 @@ def build(snapshot):
     assert len({p['regionCode'] for p in route if p['countryCode']=='AU'})>=8
     assert len({p['regionCode'] for p in route if p['countryCode']=='CA'})==13
     (ROOT/'destination-board/santa-journey.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
-    search=[{k:v for k,v in p.items() if k not in {'minute','scheduledMinute','presentWeight','scene','villageStyle','capital','regionalCapital'}} for p in route]
-    (ROOT/'destination-board/santa-places.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':'))+'\n')
-    audit=dict(destinations=len(route),events=len(events),uniqueCountriesAndTerritories=len(by_country),countries=collections.Counter(p['countryCode'] for p in route),nationalCapitals=sum(p['capital'] for p in route),USStates=sorted({p['regionCode'] for p in route if p['countryCode']=='US'}),AustralianRegions=sorted({p['region'] for p in route if p['countryCode']=='AU'}),CanadianRegions=sorted({p['region'] for p in route if p['countryCode']=='CA'}),timeZones=sorted({p['tz'] for p in route}),scenes=collections.Counter(p['scene'] for p in route),firstStop=route[0]['name'],firstMinute=route[0]['minute'],lastStop=route[-1]['name'],lastMinute=route[-1]['minute'],returnMinute=result['returnMinute'],totalPresentWeight=sum(p['presentWeight'] for p in route),pauseMinutes=sum(h['durationMinutes'] for h in holds),largestGapMinutes=max(b['minute']-a['minute'] for a,b in zip(route,route[1:])),originalSelection=snapshot.get('selection'))
+    search=[{k:v for k,v in p.items() if k not in {'minute','scheduledMinute','nominalMinute','presentWeight','scene','villageStyle','capital','regionalCapital'}} for p in route]
+    search_text=json.dumps(search,ensure_ascii=False,separators=(',',':'))+'\n';search_path=ROOT/'destination-board/santa-places.json'
+    if search_path.exists() and not update_catalogue:
+        assert search_path.read_text()==search_text, 'A story rebuild must not change the shared search catalogue'
+    else:search_path.write_text(search_text)
+    audit=dict(destinations=len(route),events=len(events),originalStories=55,originalDelayStories=25,originalEarlyStories=11,originalObservations=19,addedDiversionsAndVisits=6,additionalObservations=35,uniqueCountriesAndTerritories=len(by_country),countries=collections.Counter(p['countryCode'] for p in route),nationalCapitals=sum(p['capital'] for p in route),USStates=sorted({p['regionCode'] for p in route if p['countryCode']=='US'}),AustralianRegions=sorted({p['region'] for p in route if p['countryCode']=='AU'}),CanadianRegions=sorted({p['region'] for p in route if p['countryCode']=='CA'}),timeZones=sorted({p['tz'] for p in route}),scenes=collections.Counter(p['scene'] for p in route),firstStop=route[0]['name'],firstMinute=route[0]['minute'],lastStop=route[-1]['name'],lastMinute=route[-1]['minute'],returnMinute=result['returnMinute'],returnNominalMinute=return_nominal,totalPresentWeight=sum(p['presentWeight'] for p in route),pauseMinutes=sum(s['end']-s['start'] for s in timing_segments if s['kind']=='hold'),boostMinutes=sum(s['end']-s['start'] for s in timing_segments if s['kind']=='boost'),timingSegments=len(timing_segments),earlyStops=sum(p['minute']<p['scheduledMinute']-.5 for p in route),delayedStops=sum(p['minute']>p['scheduledMinute']+.5 for p in route),largestEarlyMinutes=max(p['scheduledMinute']-p['minute'] for p in route),largestDelayMinutes=max(p['minute']-p['scheduledMinute'] for p in route),largestGapMinutes=max(b['minute']-a['minute'] for a,b in zip(route,route[1:])),originalSelection=snapshot.get('selection'))
     (DATA/'santa-audit.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in audit.items() if k not in {'countries','timeZones','originalSelection','USStates'}},ensure_ascii=False,indent=2))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--select-from',type=Path);args=ap.parse_args()
     snapshot=select(args.select_from) if args.select_from else json.loads((DATA/'santa-geography.json').read_text())
-    build(snapshot)
+    build(snapshot,update_catalogue=bool(args.select_from))
