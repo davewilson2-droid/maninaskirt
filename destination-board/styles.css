@@ -51,3 +51,18 @@ h1 em{color:#f0d77c}.button{background:#dce5d9;color:#172823;border-color:#dce5d
 @media(max-width:900px){.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.compact-home .hero{padding-block:30px}.compact-home .section{padding-block:30px}.country-grid{gap:20px 16px}.country-card h3{font-size:17px}.country-card li{font-size:12px;gap:6px}.country-card svg{width:22px;height:22px}.compact-geek h2{font-size:34px}.country-page .hero{padding-block:30px}.country-page .mode-grid{grid-template-columns:1fr}.country-page .country-preview{height:440px}}
 @media(prefers-color-scheme:dark){.country-card svg{color:#e8ca72}.compact-geek .platform-tags span{border-color:#617168}.compact-geek .fine{color:#c3cdc2}}
+
+/* Approved colour additions; preserve original mustard, cream and shelf. */
+:root{--transport-green:#287452;--transport-blue:#267995}
+.country-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:0 12px 14px;background:#f9f7ee}
+.country-art{display:block;margin:0 -12px 12px}.country-art svg{display:block;width:100%;height:auto}
+.country-card li svg{color:var(--transport-blue)}.country-card:first-child li:first-child svg{color:#76600b}
+.transport-landscape svg{display:block;width:100%;max-height:145px}
+.compact-coverage>.eyebrow{color:var(--ink);background:var(--amber);padding:12px 16px;margin-bottom:12px}
+.country-switch button[aria-pressed=true]{background:#f4d77c;border-color:#b99525;color:#172823}
+.board-switch button[aria-pressed=true]{background:#d1e4e9;color:#172823;border-color:#267995}
+.christmas-promo{margin-top:16px;background:#176044;color:#fff4df;border-radius:8px;padding:16px;display:grid;grid-template-columns:1fr 1.4fr;gap:12px;align-items:center;overflow:hidden}
+.christmas-promo[hidden]{display:none!important}.christmas-copy h2{color:#fff4df;font-size:clamp(29px,4vw,54px);margin:0;letter-spacing:-1px}.christmas-copy p{margin:6px 0;color:#f7e9d1}.christmas-scene img{width:100%;display:block}.christmas-cta{grid-column:1/-1;background:#efb72f;color:#172823;padding:12px 16px;font-weight:700;text-decoration:none;border-radius:3px;display:flex;justify-content:space-between}
+.slim-business{margin-top:8px;background:#dce9df;color:#172823;padding:0}.slim-business>.wrap{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;font-weight:650;text-decoration:none}
+@media(max-width:760px){.christmas-promo{grid-template-columns:1fr;gap:8px;padding:12px}.christmas-scene img{max-height:155px;object-fit:contain}.country-card{padding:0 9px 12px}.country-art{margin:0 -9px 10px}.country-card h3{font-size:16px}}
+@media(prefers-color-scheme:dark){.country-card{background:#29332d}.compact-coverage>.eyebrow{color:#172823}.slim-business{background:#304c40;color:#e5e8df}}
