@@ -4,6 +4,9 @@
   // Embedded sample boards are presentation only; the parent page handles consent.
   // Do not render consent controls or load advertising tags in an iframe.
   if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') return;
+  // Ignore duplicate script inclusion or execution.
+  if (window.__destinationBoardCampaignTrackingLoaded) return;
+  window.__destinationBoardCampaignTrackingLoaded = true;
   const key = 'destinationBoardCampaignConsent:v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const blocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
@@ -14,11 +17,17 @@
   function consent(...args) { window.dataLayer.push(args); }
   consent('consent', 'default', denied);
   consent('set', 'ads_data_redaction', true);
-  let choice = null;
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) || 'null');
-    if (saved && ['accepted','rejected'].includes(saved.value) && Number.isFinite(saved.savedAt) && Date.now() >= saved.savedAt && Date.now() - saved.savedAt < lifetime) choice = saved.value;
-  } catch (_) { /* Storage is optional; default to no tracking. */ }
+  // Session storage keeps the choice during this visit when persistent storage
+  // is unavailable. Prefer the newest valid record when the stores disagree.
+  let savedChoice = null;
+  for (const storageName of ['localStorage', 'sessionStorage']) {
+    try {
+      const saved = JSON.parse(window[storageName].getItem(key) || 'null');
+      if (!saved || !['accepted','rejected'].includes(saved.value) || !Number.isFinite(saved.savedAt) || Date.now() < saved.savedAt || Date.now() - saved.savedAt >= lifetime) continue;
+      if (!savedChoice || saved.savedAt > savedChoice.savedAt || (saved.savedAt === savedChoice.savedAt && saved.value === 'rejected')) savedChoice = saved;
+    } catch (_) { /* Storage is optional; default to no tracking. */ }
+  }
+  let choice = savedChoice ? savedChoice.value : null;
   if (blocked) choice = 'rejected';
   function load() {
     if (loaded || blocked) return;
@@ -35,10 +44,14 @@
     const domains = new Set(['', location.hostname, '.' + location.hostname]);
     const parts = location.hostname.split('.');
     if (parts.length > 2) domains.add('.' + parts.slice(-2).join('.'));
-    for (const pair of document.cookie.split(';')) {
+    let cookies = '';
+    try { cookies = document.cookie; } catch (_) { return; }
+    for (const pair of cookies.split(';')) {
       const name = pair.trim().split('=')[0];
       if (!/^_gc[la]/.test(name)) continue;
-      for (const domain of domains) document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + (domain ? '; Domain=' + domain : '');
+      for (const domain of domains) {
+        try { document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + (domain ? '; Domain=' + domain : ''); } catch (_) {}
+      }
     }
   }
   const style = document.createElement('style');
@@ -54,12 +67,13 @@
     banner.querySelector('[data-consent="accepted"]').hidden = true;
     banner.querySelector('[data-consent="rejected"]').textContent = 'Keep tracking off';
   }
-  document.body.prepend(banner);
+  if (choice === null) document.body.prepend(banner);
   const settings = document.createElement('button');
   settings.id = 'dbCampaignSettings';
   settings.type = 'button';
   settings.textContent = 'Cookie settings';
   settings.onclick = () => {
+    if (!banner.isConnected) document.body.prepend(banner);
     banner.hidden = false;
     banner.scrollIntoView({block:'start', behavior:'auto'});
     banner.querySelector('button').focus();
@@ -67,9 +81,19 @@
   document.body.append(settings);
   for (const button of banner.querySelectorAll('[data-consent]')) button.onclick = () => {
     const next = blocked ? 'rejected' : button.dataset.consent;
-    try { localStorage.setItem(key, JSON.stringify({value:next, savedAt:Date.now()})); } catch (_) {}
     choice = next;
+    // Dismiss independently of optional storage and advertising scripts. Removing
+    // the element also avoids older page styles overriding the hidden state.
     banner.hidden = true;
+    banner.remove();
+    const saved = JSON.stringify({value:next, savedAt:Date.now()});
+    for (const storageName of ['localStorage', 'sessionStorage']) {
+      try { window[storageName].setItem(key, saved); }
+      catch (_) {
+        // A quota/write failure must not leave an older acceptance behind.
+        try { window[storageName].removeItem(key); } catch (_) {}
+      }
+    }
     if (next === 'accepted') load();
     else {
       consent('consent', 'update', denied);
