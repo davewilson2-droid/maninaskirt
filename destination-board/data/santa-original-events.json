@@ -1,0 +1,387 @@
+[
+  {
+    "minute": 42.35,
+    "name": "Kiritimati",
+    "country": "Kiribati",
+    "delay": 2,
+    "message": "High winds. Stopping to top up the sleigh's magic."
+  },
+  {
+    "minute": 108.6,
+    "name": "Auckland",
+    "country": "New Zealand",
+    "delay": 1,
+    "message": "Dasher has stopped to ask a friendly kākāpō for directions."
+  },
+  {
+    "minute": 164.85,
+    "name": "Suva",
+    "country": "Fiji",
+    "delay": 0,
+    "message": "A pod of dolphins is following the sleigh's reflection."
+  },
+  {
+    "minute": 236.85,
+    "name": "Sydney",
+    "country": "Australia",
+    "delay": 2,
+    "message": "A curious kangaroo has hopped aboard the sleigh. Santa is finding somewhere safe for it to hop off."
+  },
+  {
+    "minute": 293.85,
+    "name": "Brisbane",
+    "country": "Australia",
+    "delay": -2,
+    "message": "A little cooling magic has given the reindeer an extra lift."
+  },
+  {
+    "minute": 346.993,
+    "name": "Sapporo",
+    "country": "Japan",
+    "delay": 2,
+    "message": "Snow is collecting on the sleigh's runners."
+  },
+  {
+    "minute": 355.564,
+    "name": "Tokyo",
+    "country": "Japan",
+    "delay": 0,
+    "message": "Mount Fuji has appeared through a gap in the clouds."
+  },
+  {
+    "minute": 372.70700000000005,
+    "name": "Seoul",
+    "country": "South Korea",
+    "delay": -2,
+    "message": "The elves have discovered a particularly magical cloud."
+  },
+  {
+    "minute": 398.94100000000003,
+    "name": "Manila",
+    "country": "Philippines",
+    "delay": 3,
+    "message": "Tropical thunderstorms. Santa is climbing above the clouds."
+  },
+  {
+    "minute": 444.39500000000004,
+    "name": "Singapore",
+    "country": "Singapore",
+    "delay": 0,
+    "message": "A curious little gecko has joined the elves."
+  },
+  {
+    "minute": 552.35,
+    "name": "Kathmandu",
+    "country": "Nepal",
+    "delay": 2,
+    "message": "Extra magic needed to reach a village high in the mountains."
+  },
+  {
+    "minute": 557.35,
+    "name": "Pokhara",
+    "country": "Nepal",
+    "delay": 0,
+    "message": "The snowy peaks of the Himalayas are visible ahead."
+  },
+  {
+    "minute": 575.85,
+    "name": "New Delhi",
+    "country": "India",
+    "delay": -3,
+    "message": "A magical wind is carrying the sleigh over the mountain passes."
+  },
+  {
+    "minute": 647.35,
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "delay": 2,
+    "message": "Desert winds. Stopping to replenish flying magic."
+  },
+  {
+    "minute": 652.35,
+    "name": "Muscat",
+    "country": "Oman",
+    "delay": -2,
+    "message": "A shooting star has shown Rudolph the way."
+  },
+  {
+    "minute": 706.034,
+    "name": "Mombasa",
+    "country": "Kenya",
+    "delay": 2,
+    "message": "The reindeer have stopped for a drink of water."
+  },
+  {
+    "minute": 707.2180000000001,
+    "name": "Nairobi",
+    "country": "Kenya",
+    "delay": 0,
+    "message": "A family of giraffes has spotted the sleigh."
+  },
+  {
+    "minute": 754.136,
+    "name": "Cape Town",
+    "country": "South Africa",
+    "delay": 0,
+    "message": "A penguin has spotted Santa flying over the coastline."
+  },
+  {
+    "minute": 783.0640000000001,
+    "name": "Bethlehem",
+    "country": "Palestine",
+    "delay": 0,
+    "message": "The elves have activated the sleigh's chimney-free delivery magic."
+  },
+  {
+    "minute": 802.35,
+    "name": "Oulu",
+    "country": "Finland",
+    "delay": 0,
+    "message": "The Northern Lights have appeared ahead of the sleigh."
+  },
+  {
+    "minute": 803.421,
+    "name": "Rovaniemi",
+    "country": "Finland",
+    "delay": 2,
+    "message": "Santa is giving his sleigh bells an extra ring for all the children visiting Lapland this Christmas."
+  },
+  {
+    "minute": 811.0500000000001,
+    "name": "Tromsø",
+    "country": "Norway",
+    "delay": 2,
+    "message": "Dasher and Dancer have stopped to watch the Northern Lights."
+  },
+  {
+    "minute": 814.0500000000001,
+    "name": "Bergen",
+    "country": "Norway",
+    "delay": 2,
+    "message": "Strong winds over the fjords. A little more magic required."
+  },
+  {
+    "minute": 815.25,
+    "name": "Oslo",
+    "country": "Norway",
+    "delay": -3,
+    "message": "The Northern Lights are guiding Rudolph onwards."
+  },
+  {
+    "minute": 833.25,
+    "name": "Innsbruck",
+    "country": "Austria",
+    "delay": 2,
+    "message": "Snow falling heavily over the Alps."
+  },
+  {
+    "minute": 846.45,
+    "name": "Bruges",
+    "country": "Belgium",
+    "delay": 1,
+    "message": "An elf has discovered a pocket full of chocolate coins."
+  },
+  {
+    "minute": 872.4970000000001,
+    "name": "Lisbon",
+    "country": "Portugal",
+    "delay": 0,
+    "message": "Christmas lights are sparkling along the Portuguese coast."
+  },
+  {
+    "minute": 878.674,
+    "name": "Accra",
+    "country": "Ghana",
+    "delay": -3,
+    "message": "A warm breeze is lifting the sleigh above the clouds."
+  },
+  {
+    "minute": 891.0260000000001,
+    "name": "Jamestown",
+    "country": "Saint Helena",
+    "delay": 2,
+    "message": "Extra magic needed for a delivery to a remote island."
+  },
+  {
+    "minute": 891.909,
+    "name": "Dover",
+    "country": "England",
+    "delay": 2,
+    "message": "High winds over the Channel. Topping up the sleigh's magic."
+  },
+  {
+    "minute": 892.791,
+    "name": "London",
+    "country": "England",
+    "delay": 1,
+    "message": "A particularly large mince pie."
+  },
+  {
+    "minute": 905.144,
+    "name": "Cardiff",
+    "country": "Wales",
+    "delay": 0,
+    "message": "Santa has spotted a little Christmas train."
+  },
+  {
+    "minute": 907.791,
+    "name": "Narberth",
+    "country": "Wales",
+    "delay": 0,
+    "message": "A little extra Christmas magic has been sprinkled over the rooftops of Pembrokeshire."
+  },
+  {
+    "minute": 913.085,
+    "name": "Inverness",
+    "country": "Scotland",
+    "delay": 2,
+    "message": "Snow falling heavily over the Scottish Highlands."
+  },
+  {
+    "minute": 919.2620000000001,
+    "name": "Galway",
+    "country": "Ireland",
+    "delay": -2,
+    "message": "Rudolph has found a shortcut through the clouds."
+  },
+  {
+    "minute": 928.085,
+    "name": "Reykjavík",
+    "country": "Iceland",
+    "delay": 0,
+    "message": "The sleigh is passing above Iceland's snowy mountains."
+  },
+  {
+    "minute": 1025.85,
+    "name": "Nuuk",
+    "country": "Greenland",
+    "delay": 2,
+    "message": "Extra magic required for the long ocean crossing."
+  },
+  {
+    "minute": 1051.725,
+    "name": "Recife",
+    "country": "Brazil",
+    "delay": 0,
+    "message": "A pod of whales has been spotted beneath the moonlight."
+  },
+  {
+    "minute": 1057.35,
+    "name": "São Paulo",
+    "country": "Brazil",
+    "delay": 2,
+    "message": "A curious capybara has caught the elves' attention."
+  },
+  {
+    "minute": 1171.615,
+    "name": "Cusco",
+    "country": "Peru",
+    "delay": 2,
+    "message": "Mountain winds over the Andes. Extra flying magic required."
+  },
+  {
+    "minute": 1180.4379999999999,
+    "name": "Quito",
+    "country": "Ecuador",
+    "delay": -2,
+    "message": "A Christmas star is guiding Santa towards his next destination."
+  },
+  {
+    "minute": 1191.0259999999998,
+    "name": "Kingston",
+    "country": "Jamaica",
+    "delay": 0,
+    "message": "Christmas lights are reflecting in the Caribbean Sea."
+  },
+  {
+    "minute": 1201.615,
+    "name": "Nassau",
+    "country": "Bahamas",
+    "delay": 2,
+    "message": "Tropical rain. The elves are keeping the presents dry."
+  },
+  {
+    "minute": 1210.4379999999999,
+    "name": "Toronto",
+    "country": "Canada",
+    "delay": 2,
+    "message": "Heavy snowfall. Rudolph's nose needs a little extra sparkle."
+  },
+  {
+    "minute": 1217.4969999999998,
+    "name": "New York",
+    "country": "United States",
+    "delay": 0,
+    "message": "Santa has spotted his reflection in the skyscrapers."
+  },
+  {
+    "minute": 1231.993,
+    "name": "Chicago",
+    "country": "United States",
+    "delay": -3,
+    "message": "The sleigh has caught a magical wind over the Great Lakes."
+  },
+  {
+    "minute": 1244.85,
+    "name": "Houston",
+    "country": "United States",
+    "delay": 1,
+    "message": "An exceptionally large plate of cookies."
+  },
+  {
+    "minute": 1318.0849999999998,
+    "name": "Grand Canyon Village",
+    "country": "United States",
+    "delay": 0,
+    "message": "The Grand Canyon is glowing in the moonlight."
+  },
+  {
+    "minute": 1328.674,
+    "name": "Banff",
+    "country": "Canada",
+    "delay": 3,
+    "message": "High winds over the Rocky Mountains. Replenishing flying magic."
+  },
+  {
+    "minute": 1365.85,
+    "name": "San Francisco",
+    "country": "United States",
+    "delay": -2,
+    "message": "Perfect flying conditions above California."
+  },
+  {
+    "minute": 1389.85,
+    "name": "Tofino",
+    "country": "Canada",
+    "delay": 0,
+    "message": "A sea otter has been spotted floating on its back."
+  },
+  {
+    "minute": 1426.725,
+    "name": "Anchorage",
+    "country": "United States",
+    "delay": 0,
+    "message": "The Northern Lights have appeared again."
+  },
+  {
+    "minute": 1499.85,
+    "name": "Honolulu",
+    "country": "United States",
+    "delay": 2,
+    "message": "The reindeer are enjoying a final drink of water."
+  },
+  {
+    "minute": 1522.35,
+    "name": "Avarua",
+    "country": "Cook Islands",
+    "delay": -1,
+    "message": "The last of the sleigh's Christmas magic is helping Santa along."
+  },
+  {
+    "minute": 1573.183,
+    "name": "Pago Pago",
+    "country": "American Samoa",
+    "delay": 0,
+    "message": "The final sack of presents is almost empty."
+  }
+]

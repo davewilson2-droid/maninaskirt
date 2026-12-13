@@ -38,10 +38,31 @@ export function createJourney(data) {
   if (Math.abs(weightSum - population) > 1) throw new Error('The present total does not match the journey population.');
   const end = Number(data.returnMinute || route.at(-1).minute + 20);
   if (!Number.isFinite(end) || end <= route.at(-1).minute) throw new Error('Invalid return-home time.');
-  const home = { ...pole, minute: end };
+  const home = { ...pole, minute: end, nominalMinute: Number(data.returnNominalMinute ?? end) };
   const totalKm = distance + distanceKm(route.at(-1), home);
   const events = [...(data.events || [])].sort((a, b) => a.minute - b.minute);
-  const holds = events.filter(e => e.affectsRoute && e.durationMinutes > 0).map(e => ({ start: e.minute, end: e.minute + e.durationMinutes, event: e }));
+  const timingSegments = data.timingSegments || [];
+  const eventById = new Map(events.map(e => [e.id, e]));
+  if (timingSegments.length) {
+    for (let i = 0; i < timingSegments.length; i++) {
+      const segment = timingSegments[i], prev = timingSegments[i - 1];
+      if (![segment.start, segment.end, segment.from, segment.to, segment.rate].every(Number.isFinite) || segment.end <= segment.start || segment.to < segment.from || segment.rate < 0) throw new Error('Invalid journey pace.');
+      if (Math.abs((segment.end - segment.start) * segment.rate - (segment.to - segment.from)) > .002) throw new Error('Inconsistent journey pace.');
+      if (prev && (Math.abs(prev.end - segment.start) > .00002 || Math.abs(prev.to - segment.from) > .00002)) throw new Error('The journey pace is discontinuous.');
+    }
+    if (Math.abs(timingSegments[0].start) > .00002 || Math.abs(timingSegments[0].from) > .00002 || Math.abs(timingSegments.at(-1).end - end) > .00002) throw new Error('The journey pace does not cover the flight.');
+    if (route.some((p, i) => !Number.isFinite(p.nominalMinute) || p.nominalMinute <= (i ? route[i - 1].nominalMinute : 0))) throw new Error('Invalid nominal route order.');
+  }
+  const starts = timingSegments.map(s => ({ minute: s.start }));
+  function segmentAt(minute) { return timingSegments[Math.max(0, upperBound(starts, minute) - 1)] || null; }
+  function nominalAt(minute) {
+    if (!timingSegments.length) return minute;
+    const s = segmentAt(minute);
+    return s.from + clamp(minute - s.start, 0, s.end - s.start) * s.rate;
+  }
+  const holds = timingSegments.length
+    ? timingSegments.filter(s => s.kind === 'hold' || s.rate === 0).map(s => ({ start: s.start, end: s.end, event: eventById.get(s.eventId) }))
+    : events.filter(e => e.affectsRoute && e.durationMinutes > 0 && e.effect !== 'boost').map(e => ({ start: e.minute, end: e.minute + e.durationMinutes, event: e }));
   for (let i = 0; i < holds.length; i++) {
     if (i && holds[i].start < holds[i - 1].end) throw new Error('Route pauses overlap.');
     if (route.some(p => p.minute > holds[i].start && p.minute < holds[i].end)) throw new Error('A delivery is scheduled during a diversion.');
@@ -62,17 +83,21 @@ export function createJourney(data) {
     const activeSpan = legSpan - blockedTime(prev.minute, next.minute);
     const elapsed = clamp(m, prev.minute, next.minute) - prev.minute;
     const flown = elapsed - blockedTime(prev.minute, clamp(m, prev.minute, next.minute));
-    const legProgress = before ? 0 : finished ? 1 : activeSpan > 0 ? clamp(flown / activeSpan) : 0;
+    const nominal = nominalAt(m), timingSegment = segmentAt(m);
+    const nominalPrev = prev.nominalMinute ?? 0, nominalNext = next.nominalMinute ?? next.minute;
+    const legProgress = before ? 0 : finished ? 1 : timingSegments.length ? clamp((nominal - nominalPrev) / (nominalNext - nominalPrev)) : activeSpan > 0 ? clamp(flown / activeSpan) : 0;
     const km = before ? 0 : finished ? totalKm : (prev.cumulativeKm || 0) + distanceKm(prev, next) * legProgress;
     // No delivery is counted before the first arrival. After that, interpolate
     // regional delivery weights, pausing during a diversion and freezing homeward.
     const presents = before || count === 0 ? 0 : count === route.length ? population : Math.min(population, Math.floor(prev.cumulativePresents + next.presentWeight * legProgress));
-    const activeEvent = [...events].reverse().find(e => e.minute <= m && m < e.minute + Number(e.durationMinutes || 1.5));
+    const hold = holds.find(h => h.start <= m && m < h.end) || null;
+    const paceEvent = timingSegment?.kind === 'boost' ? eventById.get(timingSegment.eventId) : null;
+    const activeEvent = hold?.event || paceEvent || [...events].reverse().find(e => e.minute <= m && m < (e.visibleUntil ?? e.minute + Number(e.durationMinutes || 1.5)));
     const latestEventIndex = upperBound(events, m) - 1;
     const phase = before ? 'warmup' : finished ? 'home' : count === route.length ? 'return' : 'flight';
-    return { minute: m, phase, count, prev, next, legProgress, km, presents, progress: before ? 0 : finished ? 100 : clamp(km / totalKm) * 100, activeEvent, latestEvent: events[latestEventIndex] || null, historyCount: upperBound(history, m), upcoming: route.slice(count, count + 4), hold: holds.find(h => h.start <= m && m < h.end) || null };
+    return { minute: m, nominalMinute: nominal, timingSegment, phase, count, prev, next, legProgress, km, presents, progress: before ? 0 : finished ? 100 : clamp(km / totalKm) * 100, activeEvent, latestEvent: events[latestEventIndex] || null, historyCount: upperBound(history, m), upcoming: route.slice(count, count + 4), hold };
   }
-  return { start, end, route, events, history, population, totalKm, holds, state, timezoneOffsets: data.timezoneOffsets || {}, time: minute => start + minute * 60000 };
+  return { start, end, route, events, history, population, totalKm, holds, timingSegments, nominalAt, state, timezoneOffsets: data.timezoneOffsets || {}, time: minute => start + minute * 60000 };
 }
 // Freeze the Christmas 2026 civil-time rules in the journey data. Older TVs and
 // browsers may not yet know about time-zone changes made during 2026.
