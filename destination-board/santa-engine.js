@@ -2,7 +2,6 @@ import { createJourney, flag, normalise, searchPlaces, arrivalEstimate, localFor
 import { createScene, mountSleigh } from './santa-scenes.js?v=2026-stories-1';
 
 const $ = id => document.getElementById(id);
-const testing = document.body.dataset.mode === 'test';
 const pad = n => String(n).padStart(2, '0');
 const gmt = time => new Date(time).toISOString().slice(11, 19);
 const fullGmt = time => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(time) + ' GMT';
@@ -34,20 +33,46 @@ const WARM_MESSAGES = [
   'Last-minute holiday and sleepover addresses are reaching the North Pole.',
   'The elves are loading the last sacks of presents. There is something for everyone.'
 ];
-let journey, places = [], anchor = -1, anchorAt = performance.now(), speed = 0, real = !testing;
-let lastRows = '', lastHistory = '', lastScene = '', previewScene = '';
+let journey, places = [];
+let lastRows = '', lastHistory = '', lastScene = '';
 const historicStoryMessages = new Map();
 let requestNumber = 0, searchController = null, searchTimer = null;
-const minute = () => !journey ? -1 : real ? (Date.now() - journey.start) / 60000 : anchor + (performance.now() - anchorAt) * speed / 60000;
-function setTime(m, rate = 0) {
-  if (!testing || !journey) return;
-  anchor = Math.max(-120, Math.min(journey.end + 1, Number(m))); anchorAt = performance.now(); speed = rate; real = false;
-  lastRows = ''; lastHistory = ''; render();
+// Use the HTTPS host's clock for the public launch, not a visitor's adjustable device clock.
+let clockAnchor = null, clockAt = 0, clockRequest = null;
+const publicNow = () => clockAnchor === null ? null : clockAnchor + (performance.now() - clockAt);
+const minute = () => {
+  if (!journey) return -1;
+  const now = publicNow();
+  // Until host time is confirmed, never cross the departure boundary.
+  return now === null ? Math.min(-1 / 60, (Date.now() - journey.start) / 60000) : (now - journey.start) / 60000;
+};
+async function syncClock() {
+  if (clockRequest) return clockRequest;
+  clockRequest = (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    try {
+      const url = new URL('santa.html', import.meta.url);
+      url.searchParams.set('clock', String(Date.now()) + '-' + String(performance.now()));
+      const response = await fetch(url, { method: 'HEAD', cache: 'no-store', credentials: 'omit', signal: controller.signal });
+      const stamp = Date.parse(response.headers.get('Date') || '');
+      const age = Math.max(0, Number(response.headers.get('Age') || '0') || 0);
+      if (!response.ok || !Number.isFinite(stamp)) throw new Error('Host clock unavailable');
+      const at = performance.now(), estimate = stamp + age * 1000;
+      // Do not move an already-running journey backwards on clock resync.
+      clockAnchor = Math.max(publicNow() ?? -Infinity, estimate);
+      clockAt = at;
+    } catch {
+      // Keep a previously verified monotonic clock; otherwise stay in warm-up and retry.
+    } finally { clearTimeout(timeout); }
+  })();
+  try { await clockRequest; } finally { clockRequest = null; }
+  render();
 }
 function chooseScene(name, info, flying) {
-  const chosen = previewScene || name;
+  const chosen = name;
   const key = chosen + '|' + (info?.countryCode || '') + '|' + (info?.region || '') + '|' + flying;
-  if (key !== lastScene) { scene.setScene(chosen, info || {}); scene.setFlying(previewScene ? chosen !== 'pole' : flying); lastScene = key; }
+  if (key !== lastScene) { scene.setScene(chosen, info || {}); scene.setFlying(flying); lastScene = key; }
 }
 function renderRows(state) {
   const key = `${state.count}|${state.activeEvent?.id || ''}|${state.phase}`;
@@ -107,14 +132,12 @@ function renderUpdate(state) {
 }
 function render() {
   if (!journey) return;
-  let m = minute();
-  if (testing && !real && m >= journey.end + 1 && speed) { anchor = journey.end + 1; speed = 0; m = anchor; }
+  const m = minute();
   const s = journey.state(m), now = journey.time(m);
   set('clock', gmt(now) + ' GMT');
   $('warm').hidden = s.phase !== 'warmup'; $('flight').hidden = s.phase === 'warmup' || s.phase === 'home'; $('complete').hidden = s.phase !== 'home';
   set('presents', number(s.presents)); set('distance', number(s.km) + ' km'); set('journey-progress', s.progress.toFixed(s.progress === 0 || s.progress === 100 ? 0 : 1) + '%');
   $('worldbar').value = s.progress; $('worldbar').setAttribute('aria-valuetext', `${s.progress.toFixed(1)} per cent of the journey`);
-  if (testing) { set('testclock', fullGmt(now) + (real ? ' · real date' : speed ? ` · ×${speed}` : ' · paused')); $('scrub').value = String(m); }
   if (s.phase === 'warmup' || s.phase === 'home') {
     set('heading', 'NORTH POLE'); chooseScene('pole', {}, false);
     let seconds = Math.max(0, Math.ceil(-m * 60));
@@ -194,13 +217,6 @@ function inputSearch() {
   }
   searchTimer = setTimeout(() => searchWorldwide(query), 450);
 }
-if (testing) {
-  $('play').onclick = () => setTime(minute(), 120); $('fast').onclick = () => journey && setTime(minute() >= journey.end ? -1 : minute(), 1500);
-  $('normal').onclick = () => setTime(minute(), 1); $('pause').onclick = () => setTime(minute());
-  $('scrub').oninput = event => setTime(event.target.value); $('realtime').onclick = () => { real = true; render(); };
-  $('jump').onchange = event => { if (event.target.value !== '') setTime(Number(event.target.value)); };
-  $('scene-preview').onchange = event => { previewScene = event.target.value; render(); };
-}
 $('theme').onclick = () => { const light = document.body.classList.toggle('lightboard'); set('theme', light ? 'Dark board' : 'Light board'); try { localStorage.setItem('santa-theme', light ? 'light' : 'dark'); } catch {} };
 try { if (localStorage.getItem('santa-theme') === 'light') { document.body.classList.add('lightboard'); set('theme', 'Dark board'); } } catch {}
 $('screen').onclick = () => { const enabled = document.body.classList.toggle('screen-mode'); set('screen', enabled ? 'Exit TV view' : 'TV view'); $('screen').setAttribute('aria-pressed', String(enabled)); };
@@ -216,16 +232,5 @@ try {
   if (responses.some(response => !response.ok)) throw new Error('The Christmas route could not be loaded. Please refresh in a moment.');
   const [data, gazetteer] = await Promise.all(responses.map(response => response.json()));
   journey = createJourney(data); places = Array.isArray(gazetteer) ? gazetteer : gazetteer.places;
-  if (testing) {
-    $('scrub').max = String(journey.end + 1);
-    const storyJumps = journey.events.filter(e => isLegacyStory(e) || e.affectsRoute || e.scene).map(e => ({
-      name: isLegacyStory(e) ? `${e.name}, ${e.country} · ${e.effect === 'hold' ? 'Delay' : e.effect === 'boost' ? 'Magic boost' : 'Story'}` : e.title || e.name || e.type || 'Magical event',
-      minute: e.minute + .01, eventId: e.id, effect: e.effect
-    }));
-    const stops = [{ name: 'One minute before take-off', minute: -1 }, { name: 'Take-off', minute: 0 }, { name: 'First delivery', minute: journey.route[0].minute }, ...storyJumps, { name: 'Narberth', minute: journey.route.find(p => p.name === 'Narberth')?.minute }, { name: 'Return home', minute: journey.route.at(-1).minute }, { name: 'Safely home', minute: journey.end }].filter(p => Number.isFinite(p.minute));
-    $('jump').replaceChildren(); const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Jump to a moment…'; $('jump').append(placeholder);
-    for (const p of stops) { const option = document.createElement('option'); option.value = String(p.minute); option.textContent = p.name; if (p.eventId) { option.dataset.eventId = p.eventId; option.dataset.effect = p.effect || 'observation'; } $('jump').append(option); }
-    window.santaTest = { setTime, state: () => journey.state(minute()), journey };
-  }
-  render(); setInterval(render, 200); document.addEventListener('visibilitychange', render);
+  render(); void syncClock(); setInterval(render, 200); setInterval(syncClock, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) void syncClock(); render(); });
 } catch (error) { $('error').hidden = false; $('error').textContent = error.message || 'The tracker could not load. Please refresh in a moment.'; }
