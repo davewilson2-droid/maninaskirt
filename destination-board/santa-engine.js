@@ -222,11 +222,6 @@ try { if (localStorage.getItem('santa-theme') === 'light') { document.body.class
 $('screen').onclick = () => { const enabled = document.body.classList.toggle('screen-mode'); set('screen', enabled ? 'Exit TV view' : 'TV view'); $('screen').setAttribute('aria-pressed', String(enabled)); };
 $('fullscreen').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch { set('share-status', 'Full screen is not available in this browser. TV view still works.'); } };
 $('town').addEventListener('input', inputSearch);
-const shareURL = 'https://destinationboard.co.uk/destination-board/santa.html';
-$('facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareURL);
-$('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent('Follow Santa’s Christmas journey! ' + shareURL);
-$('xshare').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(shareURL);
-$('share').onclick = async () => { try { if (navigator.share) await navigator.share({ url: shareURL, title: 'Santa Tracker · Destination Board' }); else { await navigator.clipboard.writeText(shareURL); set('share-status', 'Link copied'); } } catch (error) { if (error.name !== 'AbortError') set('share-status', shareURL); } };
 try {
   const responses = await Promise.all(['santa-journey.json', 'santa-places.json'].map(file => fetch(new URL(file + '?v=2026-stories-1', import.meta.url), { cache: 'no-cache' })));
   if (responses.some(response => !response.ok)) throw new Error('The Christmas route could not be loaded. Please refresh in a moment.');
