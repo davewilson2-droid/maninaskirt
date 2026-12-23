@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://destinationboard.co.uk/destination-board/santa.html">
 <link rel="stylesheet" href="/destination-board/santa-tracker.css?v=2026-stories-1">
 <script type="module" src="/destination-board/santa-engine.js?v=2026-public-2"></script>
-</head>
+<script defer src="/destination-board/christmas-offer.js?v=20261223"></script><script defer src="/destination-board/santa-analytics.js?v=20261223"></script></head>
 <body class="" data-mode="live">
 <main class="wrap">
 <header class="site-header">
@@ -60,8 +60,8 @@
 <details id="arrival" class="arrival"><summary>When will Santa reach me?</summary><div class="arrival-inner"><label for="town" class="search-label">Search for a town or village anywhere in the world</label><div class="search-box"><input id="town" type="search" placeholder="Town or village, country" autocomplete="off" spellcheck="false" aria-controls="town-results" aria-describedby="search-status"></div><div id="search-status" class="search-status" role="status">Enter at least 3 letters.</div><ul id="town-results" class="town-results" aria-label="Matching places"></ul><output id="eta" class="eta" aria-live="polite"></output><small id="eta-note" class="eta-note">Santa’s route gives an approximate arrival window. Your town’s time zone is used.</small><p class="place-credit">Place search: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p></div></details>
 <details id="log"><summary>Journey log</summary><div class="history" id="history" tabindex="0" aria-label="All past destinations and magical events"><p>The journey log will begin at takeoff.</p></div></details>
 <div class="share" aria-label="Share Santa Tracker"><a id="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdestinationboard.co.uk%2Fdestination-board%2Fsanta.html" aria-label="Share on Facebook">Facebook</a><a id="whatsapp" href="https://api.whatsapp.com/send?text=Follow%20Santa%E2%80%99s%20Christmas%20journey!%20https%3A%2F%2Fdestinationboard.co.uk%2Fdestination-board%2Fsanta.html">WhatsApp</a><a id="xshare" href="https://twitter.com/intent/tweet?text=Follow%20Santa%E2%80%99s%20Christmas%20journey!&amp;url=https%3A%2F%2Fdestinationboard.co.uk%2Fdestination-board%2Fsanta.html" aria-label="Share on X">𝕏</a><button id="share" type="button">Share / copy link</button><span id="share-status" role="status"></span><input id="share-link" type="url" aria-label="Santa tracker link to copy" value="https://destinationboard.co.uk/destination-board/santa.html" readonly hidden style="width:100%;max-width:420px"></div>
-<a class="signup" href="https://destinationboard.co.uk/signup">Create your own departure board ↗</a>
-<footer class="footer"><a href="https://destinationboard.co.uk/">Back to Destination Board</a><span class="screen-link">destinationboard.co.uk</span><span>Christmas 2026 · A little Christmas magic</span></footer>
+<a class="signup" data-christmas-signup href="https://destinationboard.co.uk/signup">Create your own departure board ↗</a>
+<details class="arrival" id="visitor-statistics"><summary>Visitor statistics &amp; privacy</summary><p style="padding:0 16px;line-height:1.6">We use TelemetryDeck to count visits, approximate countries, device types, traffic sources and time on this page. We count searches and button use without sending town names, search text, precise location or account details. Statistics use no tracking cookies or saved visitor ID. You can switch them off here.</p><button id="santa-statistics-toggle" type="button" style="margin:0 16px 16px;min-height:44px">Turn visitor statistics off</button><p id="santa-statistics-status" role="status" style="padding:0 16px"></p></details><footer class="footer"><a href="https://destinationboard.co.uk/">Back to Destination Board</a><span class="screen-link">destinationboard.co.uk</span><span>Christmas 2026 · A little Christmas magic</span></footer>
 </main>
 <script>
 (() => {
@@ -101,3 +101,4 @@
 </script>
 </body>
 </html>
+

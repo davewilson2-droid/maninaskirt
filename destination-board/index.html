@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/destination-board/styles.css">
 <link rel="stylesheet" href="/destination-board/business-banner.css">
 <script defer src="/destination-board/campaign-tracking.js?v=20261213-consent2"></script>
-</head>
+<link rel="stylesheet" href="/destination-board/christmas-offer.css?v=20261223"><script defer src="/destination-board/christmas-offer.js?v=20261223"></script></head>
 <body class="compact-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap">
@@ -31,6 +31,10 @@
 <nav aria-label="Main navigation"><a href="#boards" class="desktop-link">The boards</a><a href="#screens" class="desktop-link">Your screen</a><a href="#pricing" class="desktop-link">Pricing</a><a href="/destination-board/business.html" class="desktop-link">For business</a><a href="https://destinationboard.co.uk/login">Log in</a><a class="button small" href="https://destinationboard.co.uk/signup">Sign up <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
+<aside class="christmas-offer" id="christmas-offer" hidden aria-label="Christmas Full Access offer">
+<div class="offer-copy"><span class="offer-kicker">CHRISTMAS OFFER · FULL ACCESS</span><p><strong>£1.99</strong> for your first month <span class="offer-or">or</span> <strong>£17.99</strong> for your first year</p><small>Then £2.99/month or £24.99/year. Eligible new web subscribers · Ends 2 January.</small></div>
+<a class="offer-button" href="https://destinationboard.co.uk/signup">Get the offer <span aria-hidden="true">↗</span></a>
+</aside>
 <aside class="christmas-promo wrap" id="christmas-promo" aria-label="Christmas Edition"><div class="christmas-copy"><h2>Merry Christmas!</h2><p>Follow Santa's journey around the world.</p></div><div class="christmas-scene"><img src="/destination-board/christmas-banner.svg" alt="Santa and Rudolph flying above a snowy railway"></div><a class="christmas-cta" href="/destination-board/santa.html">Track Santa — Free for everyone <span aria-hidden="true">→</span></a></aside><aside class="business-banner slim-business" aria-label="Destination Board for business"><a class="wrap" href="/destination-board/business.html">Destination Board for Business <span aria-hidden="true">↗</span></a></aside>
 <section class="hero wrap">
 <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> NOW CROSS-PLATFORM · IN YOUR BROWSER</p><h1>A little station.<br>A lot of <em>you.</em></h1>
@@ -80,5 +84,6 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",(
 selectBoard(mode);
 </script>
 <script src="/destination-board/seasonal-logo.js"></script><script>(()=>{const d=new Date();document.getElementById('christmas-promo').hidden=!(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6));})();</script></body></html>
+
 
 
