@@ -1270,8 +1270,13 @@ body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,bod
 .demoNav>div{flex-wrap:wrap}body.embeddedDemo .demoNav{display:none}body.embeddedDemo main{height:100dvh;min-height:0;flex:1}body.embeddedDemo .nycDisplay,body.embeddedDemo .nordicDisplay{min-height:0}body.embeddedDemo .nycArrival,body.embeddedDemo .nordicRow{min-height:50px;padding-block:5px}body.embeddedDemo .nycAttribution,body.embeddedDemo .nordicCredit{padding-right:0}body.embeddedDemo .nycFooter,body.embeddedDemo .nordicFooter{padding-block:6px}body.embeddedDemo .nycDirections button{min-height:32px;padding:4px}body.embeddedDemo .nycStationSign,body.embeddedDemo .nordicHeader{padding:8px 12px}body.embeddedDemo .nordicBand{padding:6px 12px}body.embeddedDemo .nycColumns,body.embeddedDemo .nordicColumns{padding-block:5px}
 </style>
 <script defer src="/destination-board/campaign-tracking.js?v=20261213-consent2"></script>
-<link data-db-logo rel="icon" href="/destination-board/logo.svg" type="image/svg+xml"></head>
-<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">← Destination Board</a><div role="group" aria-label="Choose sample board"><button data-demo="rail" aria-pressed="true">Trains</button><button data-demo="bus" aria-pressed="false">London buses</button><button data-demo="tube" aria-pressed="false">Tube</button><button data-demo="japan" aria-pressed="false">Tokyo</button><button data-demo="nyc" aria-pressed="false">NYC Subway</button><button data-demo="ferry" aria-pressed="false">Norwegian ferries</button><button data-demo="norway" aria-pressed="false">Norway public transport</button></div><a href="https://destinationboard.co.uk/signup">Create your board ↗</a><label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
+<link data-db-logo rel="icon" href="/destination-board/logo.svg" type="image/svg+xml"><style>.demoNav select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:5px;padding:7px;max-width:100%}.demoNav label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#demoAirportPicker{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.demoNav [hidden],#demoAirportPicker[hidden]{display:none!important}</style></head>
+<body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">Destination Board</a>
+<label for="demoCountry">Country <select id="demoCountry"><option value="GB">🇬🇧 United Kingdom</option><option value="JP">🇯🇵 Japan</option><option value="US">🇺🇸 United States</option><option value="NO">🇳🇴 Norway</option></select></label>
+<div role="group" aria-label="Choose sample board"><button type="button" data-country="GB" data-demo="rail" aria-pressed="false">Trains</button><button type="button" data-country="GB" data-demo="bus" aria-pressed="false">London buses</button><button type="button" data-country="GB" data-demo="tube" aria-pressed="false">Tube</button><button type="button" data-country="JP" data-demo="japan" aria-pressed="false">Tokyo · Toei</button><button type="button" data-country="US" data-demo="nyc" aria-pressed="false">NYC Subway · Beta</button><button type="button" data-country="NO" data-demo="norway" aria-pressed="false">Combined transport</button><button type="button" data-country="NO" data-demo="norway-rail" aria-pressed="false">Trains</button><button type="button" data-country="NO" data-demo="norway-bus" aria-pressed="false">Buses</button><button type="button" data-country="NO" data-demo="norway-metro" aria-pressed="false">Metro</button><button type="button" data-country="NO" data-demo="norway-tram" aria-pressed="false">Trams</button><button type="button" data-country="NO" data-demo="ferry" aria-pressed="false">Ferries</button><button type="button" data-country="NO" data-demo="airports" aria-pressed="false">Airports · Free preview</button></div><a href="https://destinationboard.co.uk/signup">Create your board</a>
+<label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label>
+<div id="demoAirportPicker" hidden><label for="demoAirport">Airport <select id="demoAirport"><option value="BGO">Bergen (BGO)</option><option value="OSL">Oslo (OSL)</option><option value="TRD">Trondheim (TRD)</option></select></label><label for="demoFlightMode">Show <select id="demoFlightMode"><option value="departures">Departures</option><option value="arrivals">Arrivals</option></select></label></div>
+<small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>
   <header>
     <div class="titleStack">
@@ -2324,9 +2329,16 @@ function scheduleRefresh(delayMs = 120000) {
 
 const japanDemoStations = [{"code": "JP-TOEI-110", "name": "Shimbashi / 新橋 · Asakusa Line", "label": "Shimbashi / 新橋", "line": "Asakusa Line · A-10", "metadata": {"nameJa": "新橋", "nameEn": "Shimbashi", "code": "A-10", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-301", "name": "Shinjuku / 新宿 · Shinjuku Line", "label": "Shinjuku / 新宿", "line": "Shinjuku Line · S-01", "metadata": {"nameJa": "新宿", "nameEn": "Shinjuku", "code": "S-01", "lineJa": "新宿線", "lineEn": "Shinjuku Line", "lineColour": "9FB01C"}}, {"code": "JP-TOEI-118", "name": "Asakusa / 浅草 · Asakusa Line", "label": "Asakusa / 浅草", "line": "Asakusa Line · A-18", "metadata": {"nameJa": "浅草", "nameEn": "Asakusa", "code": "A-18", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-424", "name": "Roppongi / 六本木 · Oedo Line", "label": "Roppongi / 六本木", "line": "Oedo Line · E-23", "metadata": {"nameJa": "六本木", "nameEn": "Roppongi", "code": "E-23", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-410", "name": "Ueno-okachimachi / 上野御徒町 · Oedo Line", "label": "Ueno-okachimachi / 上野御徒町", "line": "Oedo Line · E-09", "metadata": {"nameJa": "上野御徒町", "nameEn": "Ueno-okachimachi", "code": "E-09", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-109", "name": "Daimon / 大門 · Asakusa Line", "label": "Daimon / 大門", "line": "Asakusa Line · A-09", "metadata": {"nameJa": "大門", "nameEn": "Daimon", "code": "A-09", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}];
 const demoParams=new URLSearchParams(location.search);
-const allowedModes=["rail","bus","tube","japan","nyc","norway","ferry"];
+const modeCountries={rail:"GB",bus:"GB",tube:"GB",japan:"JP",nyc:"US",norway:"NO","norway-rail":"NO","norway-bus":"NO","norway-metro":"NO","norway-tram":"NO",ferry:"NO",airports:"NO"};
+const allowedModes=Object.keys(modeCountries);
 let demoMode=allowedModes.includes(demoParams.get("board"))?demoParams.get("board"):"rail";
 if(demoParams.get("embed")==="1")document.body.classList.add("embeddedDemo");
+const airportPicker=document.getElementById("demoAirport"),flightModePicker=document.getElementById("demoFlightMode");
+if(["BGO","OSL","TRD"].includes(demoParams.get("airport")))airportPicker.value=demoParams.get("airport");
+if(demoParams.get("direction")==="arrivals")flightModePicker.value="arrivals";
+function saveDemoAirportChoice(){const url=new URL(location.href);url.searchParams.set("airport",airportPicker.value);url.searchParams.set("direction",flightModePicker.value);history.replaceState(null,"",url);load();}
+airportPicker.onchange=saveDemoAirportChoice;flightModePicker.onchange=saveDemoAirportChoice;
+document.getElementById("demoCountry").onchange=event=>selectDemoMode({GB:"rail",JP:"japan",US:"nyc",NO:"norway"}[event.target.value]);
 let demoJapanCode = japanDemoStations[0].code;
 const demoJapanSelect = document.getElementById("demoJapanStation");
 demoJapanSelect.innerHTML = japanDemoStations.map(station => `<option value="${escapeText(station.code)}">${escapeText(station.name)}</option>`).join("");
@@ -2345,10 +2357,24 @@ function load() {
   base.data={status:"demo",label:"Sample",note:"Illustrative services, not live travel information.",station:{name:base.title,line:"1 / 2 / 3",directions:{N:"Uptown",S:"Downtown"}}};
   base.services=[["1","Van Cortlandt Park – 242 St","N"],["2","Wakefield – 241 St","N"],["3","Harlem – 148 St","N"],["1","South Ferry","S"],["2","Flatbush Av","S"],["3","New Lots Av","S"]].map((r,i)=>({source:"nyc-subway",route:r[0],destination:r[1],direction:r[2],routeColour:"#EE352E",arrivalAt:now+(i%3+1)*180,feedTimestamp:now}));
  }
- if(demoMode === "norway" || demoMode === "ferry"){
+ if(demoMode.startsWith("norway") || demoMode === "ferry"){
   const now=Date.now()/1000; base.title="Oslo S / Jernbanetorget";base.timezone="Europe/Oslo";base.transportMode="all";base.boardType="norway";
   base.data={status:"demo",label:"Sample",lastSuccessAt:new Date().toISOString(),note:"Eksempelavganger · Sample services, not live.",station:{name:base.title}};
   base.services=[["L1","Lillestrøm","rail"],["4","Vestli","metro"],["12","Majorstuen","tram"],["31","Fornebu","bus"]].map((r,i)=>({route:r[0],destination:r[1],transportMode:r[2],eventAt:now+(i+1)*180,time:new Date((now+(i+1)*180)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
+ }
+ if(demoMode.startsWith("norway-")){
+  const mode=demoMode.slice(7),now=Date.now()/1000;
+  const choices={rail:[["L1","Lillestrøm"],["R10","Lillehammer"],["F1","Oslo lufthavn"]],bus:[["31","Fornebu"],["54","Kjelsås"],["37","Helsfyr"]],metro:[["4","Vestli"],["5","Sognsvann"],["1","Frognerseteren"]],tram:[["12","Majorstuen"],["13","Ljabru"],["17","Grefsen"]]};
+  base.title=mode==="rail"?"Oslo S":"Jernbanetorget";base.transportMode=mode;base.data.station.name=base.title;
+  base.services=choices[mode].map((r,i)=>({route:r[0],destination:r[1],transportMode:mode,eventAt:now+(i+1)*180,time:new Date((now+(i+1)*180)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
+ }
+ if(demoMode === "airports"){
+  const code=airportPicker.value,now=Date.now()/1000;
+  base.boardId="airport-demo-"+code;base.title={BGO:"Bergen",OSL:"Oslo",TRD:"Trondheim"}[code]+" ("+code+")";
+  base.boardType="norway";base.timezone="Europe/Oslo";base.mode=flightModePicker.value;
+  base.serviceModule={dataSourceId:"data.norway-airports"};
+  base.data={status:"demo",label:"Sample",lastSuccessAt:new Date().toISOString(),note:"Illustrative flight services only — not live airport information.",station:{name:base.title}};
+  base.services=["Copenhagen","London","Stockholm"].map((destination,i)=>({destination,eventAt:now+(i+1)*1800,time:new Date((now+(i+1)*1800)*1000).toLocaleTimeString("en-GB",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),flightNumber:"DEMO "+(101+i),operator:"Sample airline",status:"Sample",gate:String(11+i),baggageBelt:String(1+i)}));
  }
  if(demoMode === "japan") {
   const station = japanDemoStations.find(item => item.code === demoJapanCode) || japanDemoStations[0];
@@ -2362,10 +2388,14 @@ function load() {
   const now=Date.now()/1000; base.title="Aker brygge";base.transportMode="water";base.data.station={name:base.title};
   base.services=[["B1","Hovedøya"],["B2","Gressholmen"],["B10","Nesoddtangen"]].map((r,i)=>({route:r[0],destination:r[1],transportMode:"water",eventAt:now+(i+1)*600,time:new Date((now+(i+1)*600)*1000).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),status:"Sample",realtime:false,platform:"—"}));
  }
+ document.getElementById("demoCountry").value=modeCountries[demoMode];
+ document.querySelectorAll("[data-country]").forEach(button=>button.hidden=button.dataset.country!==modeCountries[demoMode]);
+ document.getElementById("demoAirportPicker").hidden=demoMode!=="airports";
  document.getElementById("demoJapanPicker").hidden = demoMode !== "japan";
  document.getElementById("demoHint").textContent = demoMode === "japan" ? "Japanese display example · Sample services, not live · Japan time (JST) · Toei lines only" : "Interactive demo · Sample services, not live · No sign-in needed";
  document.querySelectorAll("[data-demo]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.demo===demoMode)));
  render(base,false);
+ if(demoMode==="airports")document.getElementById("nordicCredit").textContent="Illustrative flight services · Demo only";
 }
 function selectDemoMode(mode) {
  if (!allowedModes.includes(mode)) return;
@@ -2435,3 +2465,4 @@ document.addEventListener("visibilitychange", () => {
 </script>
 <script src="/destination-board/seasonal-logo.js"></script></body>
 </html>
+
