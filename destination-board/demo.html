@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
 <link rel="apple-touch-icon" href="/assets/apps/destination-board.png">
-<title>Try Destination Board — interactive demo</title><meta name="robots" content="noindex">
+<title>Try Destination Board — interactive demo</title><meta name="robots" content="noindex"><!-- Renderer: Destination-Board da32b08d28f3a49a929ad266da00156c7bd33b9e -->
 <style>
 :root {
   color-scheme: dark;
@@ -825,10 +825,11 @@ body[data-density="ultra"] .calling {
   animation-iteration-count: infinite;
   animation-name: callingTicker;
   animation-timing-function: linear;
-  padding-left: 100%;
+  padding-left: 0;
+  animation-delay: var(--calling-scroll-delay, 0s);
 }
 @keyframes callingTicker {
-  0%, 7% { transform: translateX(0); }
+  0%, 8% { transform: translateX(0); }
   92%, 100% { transform: translateX(calc(-1 * var(--calling-scroll-distance, 100%))); }
 }
 .rotator {
@@ -877,6 +878,14 @@ body.flightBoard footer {
   background: #090909;
   color: #a8b0c2;
 }
+.service.railTravelMessage{grid-template-columns:minmax(0,1fr);gap:5px;align-content:center;border-top:1px solid var(--line);min-width:0}
+.railTravelLabel{color:var(--muted);font-size:clamp(12px,1.6vw,18px);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.railTravelContent{display:block}.railTravelText{color:var(--text);font-size:clamp(15px,2.3vw,29px);line-height:1.25;white-space:normal;overflow-wrap:anywhere;height:3.75em;overflow:hidden}
+.railTravelNext{justify-self:start;font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--line);padding:5px 8px;min-height:36px;cursor:pointer}
+body[data-motion="still"] .calling{overflow-x:auto}
+body[data-motion="still"] .railTravelText{overflow:auto}
+@media(prefers-reduced-motion:reduce){.calling{overflow-x:auto}.callingText.scroll{animation:none!important}.railTravelText{overflow:auto}}
+body main{height:100dvh;min-height:0}
 #message,
 #updated {
   min-width: 0;
@@ -1076,11 +1085,239 @@ body.platformFiltered .calling {
   body.flightBoard .service,
   body.flightBoard.platformFiltered .head,
   body.flightBoard.platformFiltered .service {
-    grid-template-columns: 62px minmax(0, 1.4fr) minmax(68px, .75fr) 34px;
+    grid-template-columns: 58px minmax(0, 1fr) 74px 48px;
+    column-gap: 6px;
   }
   footer { font-size: 11px; }
 }
-.demoNav{height:110px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#171c19;color:#fff;font:15px system-ui}.demoNav a{color:#ffe29a}.demoNav button{padding:8px 12px;background:#262f29;color:#fff;border:1px solid #778379;border-radius:5px;cursor:pointer}.demoNav button[aria-pressed=true]{background:#ffd26b;color:#111}.demoNav small{flex-basis:100%;text-align:center;color:#c6cfc8}body.browserDisplay{height:100dvh;display:flex;flex-direction:column}.demoNav{flex-shrink:0}body.browserDisplay main{height:calc(100dvh - 110px);min-height:0;flex:1}@media(max-width:600px){.demoNav{height:152px;font-size:13px;justify-content:center;padding:8px}.demoNav>div{order:2;width:100%;text-align:center}.demoNav small{order:3;font-size:11px}body.browserDisplay main{height:calc(100dvh - 152px)}}
+.sourceAttribution { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; color: #b8c0cc; padding-right:54px; }
+.sourceAttribution a { color: inherit; }
+.dataBadge.timetable { color: #f0cd85; }
+body.station-branded main>header{grid-template-columns:52px minmax(0,1fr) auto;align-items:center;background:var(--station-brand,#24394c);color:var(--station-ink,#fff);padding:20px 22px;border:0;border-bottom:5px solid var(--station-accent,#fff);font-family:Arial,Helvetica,sans-serif}
+.station-sign-icon{color:inherit;width:44px;height:44px;align-self:center}.station-sign-icon svg{width:100%;height:100%}
+body.station-branded header h1,body.station-branded #clock{color:var(--station-ink,#fff);font-family:Arial,Helvetica,sans-serif}body.station-branded header h1{font-size:clamp(28px,4.2vw,60px);font-weight:700;text-transform:none;line-height:1.08;letter-spacing:-.035em;white-space:normal;overflow:visible}body.station-branded header .displayLabel{font:700 clamp(15px,1.6vw,23px) Arial,sans-serif;color:inherit;text-transform:none;margin-top:9px}
+.station-manager{font:600 11px Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:inherit;opacity:.92;margin-bottom:8px}.station-welsh{font:400 clamp(17px,2vw,27px) Arial,sans-serif;margin-top:4px}.station-manager-wordmark{font-weight:800;letter-spacing:-.02em;font-size:16px;margin-right:10px}.station-manager span+span{border-left:1px solid #ffffff66;padding-left:10px}
+body.splitFlap.station-branded{padding:0!important}body.splitFlap.station-branded main>header{display:block;flex:none;background:none;padding:0;border:0}body.splitFlap.station-branded main>header>.station-sign-icon{display:none}.sf-display{background:#15191a!important;border:1px solid #51585a!important;border-radius:1px!important;box-shadow:none!important;margin-top:0!important}.sf-display:before,.sf-display:after{display:none!important}.sf-masthead{background:var(--station-brand,#24394c);color:var(--station-ink,#fff);margin:-40px -40px 0;padding:22px;border:0;border-bottom:5px solid var(--station-accent,#fff);align-items:center}.sf-masthead .station-sign-icon,.sf-masthead .station-manager{color:var(--station-ink,#fff)}.sf-sign-left{display:flex;align-items:center;gap:18px;min-width:0}.sf-sign-left>div:last-child{min-width:0}#sfStation{color:var(--station-ink,#fff);font-size:clamp(28px,4vw,56px);text-transform:none;letter-spacing:-.035em}.sf-eyebrow{color:var(--station-ink,#fff);opacity:.92;margin:0 0 8px;font:600 12px Arial,sans-serif;letter-spacing:.05em}.sf-clock{color:var(--station-ink,#fff);font:bold clamp(22px,3vw,40px) Arial,sans-serif}.sf-heading{color:#e0e0e0}.sf-info{border-color:#41484a;color:#cbd1d3}.sf-info button{background:#252d30;color:#fff;border-color:#67757c}.sf-calling .sf-word-field .sf-cell{background:linear-gradient(#161b1e 49.8%,#020303 50%,#111719 50.5%);border-color:#020303}.sf-platform-board .sf-info{margin-top:24px}.sf-display .sf-cell{background:linear-gradient(#151a1d 49.7%,#000 50%,#13191c 50.4%);border-color:#000;border-radius:1px;box-shadow:none}.sf-display .sf-cell::after{background:#000}
+body.station-branded.nordicBoard main>header .titleStack,body.station-branded.nordicBoard main>header #clock{display:block}body.station-branded.nordicBoard .nordicHeader{display:none}body.station-branded.nordicBoard main{height:calc(100dvh - var(--preview-toolbar,110px));min-height:650px}body.station-branded.nordicBoard main>header{display:grid;margin-bottom:10px}body.station-branded.nordicBoard main>header>.station-sign-icon{display:block}.preview-controls audio{display:none}
+@media(min-width:1000px){.sf-display{padding:40px}}
+@media(min-width:701px) and (max-width:999px){.sf-masthead{margin:-28px -28px 0}.sf-display{padding:28px}}
+@media(max-width:700px){.preview-toolbar{padding:10px;gap:9px}.preview-toolbar button,.preview-toolbar select,.preview-toolbar a{font-size:11px;min-height:36px;padding:8px}.preview-controls{gap:5px}body.station-branded main>header{padding:15px 12px;grid-template-columns:35px minmax(0,1fr) auto;gap:10px}.station-sign-icon{width:32px;height:32px}.station-manager{font-size:8px;letter-spacing:.03em}.station-manager-wordmark{font-size:12px}.station-manager span+span{padding-left:5px}.station-welsh{font-size:16px}.sf-masthead{margin:-20px -12px 0;padding:15px 12px}.sf-sign-left{gap:10px}.sf-clock{font-size:19px}#sfStation{font-size:27px}.sf-eyebrow{font-size:10px}.sf-display{padding:20px 12px}.sf-display main{height:auto}.preview-source{padding:10px}.sf-sign-left .station-manager-wordmark{display:none}body.station-branded header #clock{font-size:21px}.sf-platform-board .sf-calling{gap:8px}}
+
+.station-welsh,.destinationWelsh,.welshPlaceName,.sf-welsh-text,.sf-destination-welsh{color:#b3d9cb!important}
+.station-sign-icon{height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;align-self:center;flex-shrink:0}
+.station-sign-icon>svg{height:44px}.station-tfw-mark{display:block;width:31px;height:31px}.station-tfw-mark svg{width:100%;height:100%}
+.station-manager{margin:7px 0 0;font-size:10px;letter-spacing:.02em;text-transform:none;font-weight:400}
+.sf-sign-left{align-items:center}.sf-masthead{padding-top:15px;padding-bottom:15px}
+@media(max-width:700px){.station-sign-icon>svg{height:32px}.station-tfw-mark{width:25px;height:25px}.station-sign-icon{gap:8px}.station-manager{font-size:9px;line-height:1.3}.sf-masthead{padding-top:12px;padding-bottom:12px}}
+body.splitFlap main{height:calc(100dvh - var(--preview-toolbar,0px));min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.station-branded.nordicBoard main,body.station-branded:not(.splitFlap) main{height:calc(100dvh - var(--preview-toolbar,0px));min-height:0}
+
+body.station-branded{padding:0}body.station-branded main{height:100dvh;min-height:0;overflow:hidden}body.station-branded main>header{display:grid}body.station-branded .station-manager:empty{display:none}
+
+@media(max-width:700px){body.station-branded header #clock{align-self:start;margin-top:4px;font-size:20px;white-space:nowrap}body.station-branded header h1{font-size:28px}body.station-branded header .displayLabel{font-size:15px;margin-top:7px}}
+
+
+.serviceTimeButton{font:inherit;font-weight:inherit;color:inherit;background:transparent;border:0;padding:0;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:#ffffff44}
+.serviceTimeButton:focus-visible,.railTravelText:focus-visible{outline:2px solid #b3d9cb;outline-offset:3px}
+.railTravelText{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer}
+.railDetail{width:min(900px,calc(100vw - 48px));height:min(820px,calc(100dvh - 48px));max-width:none;max-height:none;padding:0;margin:auto;background:var(--bg,#0b0e10);color:var(--text,#fff);border:1px solid var(--line,#4d606a);border-radius:8px;box-shadow:0 18px 80px #000a;font-family:Arial,sans-serif;overflow:hidden}
+.railDetail[open]{display:flex;flex-direction:column}.railDetail::backdrop{background:#000b}
+.railDetailHeader{flex:none;background:#18394c;padding:20px 24px;border-bottom:4px solid var(--station-accent,#567c8e);display:flex;justify-content:space-between;gap:14px;align-items:start}
+.railDetailEyebrow{font:600 12px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4d2da;margin-bottom:8px}
+.railDetail h2{margin:0;font-size:clamp(24px,3.4vw,38px);line-height:1.12;color:#fff;overflow-wrap:anywhere}.railDetailWelsh{color:#b3d9cb;font-size:.62em;font-weight:400;display:block;margin-top:5px}
+.railDetailClose,.railDetail button.railDetailPageButton{flex:none;min-height:44px;padding:8px 13px;border:1px solid #98afb9;background:transparent;color:inherit;border-radius:4px;font:600 14px Arial,sans-serif;cursor:pointer}
+.railDetailClose:focus-visible,.railDetailPageButton:focus-visible{outline:3px solid #b3d9cb;outline-offset:3px}
+.railDetailBody{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 24px;gap:12px;overflow:hidden}
+.railDetailContext{margin:0;color:#c3cdd3;font-size:14px;line-height:1.4}.railDetailHealth{margin:0;color:#ffd480;font:13px/1.4 Arial,sans-serif}
+.railDetailFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid #46565d}.railDetailFacts dt{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#b5c1c7;margin-bottom:5px}.railDetailFacts dd{margin:0;font-size:clamp(17px,2.4vw,26px);font-weight:700;overflow-wrap:anywhere}
+.railDetailSectionTitle{font:600 12px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0;color:#c4d2da}
+.railDetailCalls{list-style:none;padding:0;margin:0;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.railDetailCalls li{flex:none;min-height:60px;padding:9px 0;border-bottom:1px solid #34454f;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;font-size:19px;line-height:1.2}
+.railDetailCalls li[hidden]{display:none!important}.railDetailCalls .railCallWelsh{display:block;color:#b3d9cb;font-size:14px;margin-top:3px}.railCallTime{font:600 18px 'Courier New',monospace;color:#e6ecef;white-space:nowrap}.railCallRequest{font-size:12px;color:#ffd480;margin-left:7px}
+.railDetailPagination{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#c3cdd3}.railDetailPagination button:disabled{opacity:.35;cursor:default}
+.railDetailLegend{font:12px/1.4 Arial,sans-serif;margin:0;color:#c3cdd3}.railDetailNoticeText{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;font:clamp(16px,2vw,20px)/1.55 Arial,sans-serif;overflow-wrap:anywhere;margin:0}.railDetailSource{color:#b3d9cb;font-size:14px;min-height:32px}
+@media(max-width:600px){.railDetail{width:calc(100vw - 16px);height:calc(100dvh - 16px);border-radius:5px}.railDetailHeader{padding:16px}.railDetailBody{padding:14px 16px;gap:10px}.railDetailClose{font-size:12px;padding:6px 10px}.railDetailFacts{gap:8px}.railDetailCalls li{font-size:17px;min-height:58px}.railDetailCalls .railCallWelsh{font-size:13px}.railDetailFacts dd{font-size:18px}}
+@media(max-height:600px){.railDetailHeader{padding:10px 16px}.railDetailBody{padding:10px 16px;gap:7px}.railDetail h2{font-size:23px}.railDetailFacts{padding-bottom:6px}.railDetailCalls li{min-height:48px;padding:5px 0}.railDetailEyebrow{margin-bottom:4px}}
+
+.service[data-rail-service]{cursor:pointer}.service[data-rail-service]:hover{background:#18394c44}.service[data-rail-service]:focus-visible{outline:2px solid #b3d9cb;outline-offset:-2px}
+.railServicePanel{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.railDetailTabs{display:flex;gap:4px;flex:none;border-bottom:1px solid #46565d}
+.railDetailTab{font:600 14px Arial,sans-serif;background:transparent;color:#b8c6ce;border:0;border-bottom:3px solid transparent;padding:10px 16px;min-height:44px;cursor:pointer}
+.railDetailTab[aria-selected="true"]{color:#fff;border-bottom-color:#b3d9cb}.railDetailTab:focus-visible{outline:2px solid #b3d9cb;outline-offset:-3px}
+.railDetailedColumns,.railDetailCalls.railDetailedCalls li{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,66px);gap:10px}
+.railDetailedColumns{font:11px Arial,sans-serif;color:#b8c6ce;align-items:center}.railDetailedColumns span:not(:first-child){text-align:right}
+.railDetailedCalls .railCallTime{text-align:right;font-size:16px}.railDetailedCalls li>div{overflow-wrap:anywhere}
+@media(max-width:600px){.railServicePanel{gap:9px}.railDetailTab{padding:8px 12px;font-size:13px}.railDetailedColumns,.railDetailCalls.railDetailedCalls li{grid-template-columns:minmax(0,1fr) repeat(3,46px);gap:5px}.railDetailedColumns{font-size:9px}.railDetailedCalls .railCallTime{font-size:13px}.railDetailCalls.railDetailedCalls li{font-size:15px}.railDetailedCalls .railCallWelsh{font-size:12px}}
+
+
+body.splitFlap {background:#121714;color:#eee9d9;font-family:Arial,sans-serif;padding:clamp(8px,2.5vw,36px);overflow:auto}
+body.splitFlap main {height:auto;min-height:calc(100dvh - 64px);max-width:1600px;margin:auto;display:block;background:none;border:0;box-shadow:none;padding:0}
+body.splitFlap main>header {display:block;min-height:0;height:auto;padding:0;border:0;background:transparent}
+body.splitFlap main>header .titleStack,body.splitFlap main>header #clock,body.splitFlap .head,body.splitFlap #services,body.splitFlap #rotator {display:none!important}
+body.splitFlap #serviceNotice:not([hidden]) {margin-bottom:14px}
+body.splitFlap main>footer {position:static;background:transparent;color:#b8bcb2;border:0;font:12px Arial,sans-serif;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+body.splitFlap #message {flex:1;min-width:180px}
+.sf-display {--sf-char:clamp(14px,2.3vw,34px);--sf-height:calc(var(--sf-char)*1.65);padding:clamp(15px,2.8vw,40px);background:linear-gradient(135deg,#353b35,#202721 75%);border:1px solid #555c50;border-radius:8px;box-shadow:0 16px 50px #0007,inset 0 1px #73796b;position:relative;color:#eee9d9}
+.sf-display::before,.sf-display::after {content:'⊕';position:absolute;color:#8a8d7b;top:10px;font-size:12px}.sf-display::before{left:10px}.sf-display::after{right:10px}
+.sf-masthead {display:flex;align-items:start;gap:20px;justify-content:space-between;padding:4px 0 25px;border-bottom:1px solid #71745c}
+.sf-eyebrow {font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#cebf89;margin-bottom:10px}
+#sfStation {font:bold clamp(25px,4vw,58px) Arial,sans-serif;letter-spacing:-.04em;line-height:1.05;margin:0;text-transform:uppercase;overflow-wrap:anywhere;color:#f3efdf}
+.sf-clock {font:clamp(20px,3vw,38px) 'Courier New',monospace;white-space:nowrap;color:#eee9d9}
+.sf-heading,.sf-row {display:grid;grid-template-columns:5.4fr 25fr 3.3fr 12fr;gap:clamp(6px,1.4vw,22px);align-items:center}
+.sf-heading {font:11px Arial,sans-serif;letter-spacing:.1em;padding:20px 0 12px;color:#d2c597;text-transform:uppercase}
+.sf-row {padding:12px 0;border-top:1px solid #ffffff0c;min-height:calc(var(--sf-height) + 25px)}
+.sf-field {display:flex;gap:2px;min-width:0;overflow:hidden;width:100%}
+.sf-cell {flex:1 1 0;min-width:0;position:relative;height:var(--sf-height);font:bold var(--sf-char)/var(--sf-height) Arial,Helvetica,sans-serif;text-align:center;color:#f3eedc;background:linear-gradient(#282b28 0%,#1e211f 49.5%,#070908 50%,#181c19 51%,#202520 100%);border:1px solid #080b08;border-radius:3px;box-shadow:0 2px 2px #0008,inset 0 1px #55594b;perspective:180px;overflow:hidden}
+.sf-cell::after {content:'';position:absolute;top:50%;height:1px;background:#000a;left:0;right:0;z-index:3;pointer-events:none}
+.sf-base {position:absolute;inset:0;display:block}
+.sf-base,.sf-leaf span {transform:scaleX(.8)}
+.sf-leaf {position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden;background:#232723;z-index:2;transform-style:preserve-3d}
+.sf-leaf span {position:absolute;left:0;right:0;height:var(--sf-height);line-height:var(--sf-height)}
+.sf-top {top:0;transform-origin:center bottom;background:linear-gradient(#282b28,#1e211f)}
+.sf-top span {top:0}
+.sf-bottom {bottom:0;transform-origin:center top;background:linear-gradient(#181c19,#202520)}
+.sf-bottom span {bottom:0}
+.sf-status .sf-cell {color:#ddc581;font-size:calc(var(--sf-char)*.66)}
+.sf-row[data-status='bad'] .sf-status .sf-cell {color:#ffb59e}
+.sf-row[data-status='warn'] .sf-status .sf-cell {color:#f1cd76}
+.sf-flight {display:none}
+.sf-airport .sf-heading,.sf-airport .sf-row {grid-template-columns:5.4fr 25fr 8fr 12fr 4fr}
+.sf-airport .sf-flight {display:flex;grid-column:3;grid-row:1}
+.sf-airport .sf-platform {grid-column:5;grid-row:1}
+.sf-airport .sf-status {grid-column:4;grid-row:1}
+.sf-airport .sf-time {grid-column:1;grid-row:1}
+.sf-airport .sf-place {grid-column:2;grid-row:1}
+.sf-flight-heading {display:none}
+.sf-airport .sf-flight-heading {display:block;grid-column:3;grid-row:1}
+.sf-airport .sf-status-heading {grid-column:4;grid-row:1}
+.sf-airport #sfPlatformHeading {grid-column:5;grid-row:1}
+.sf-info {font:13px/1.5 Arial,sans-serif;color:#c4c5b8;padding:15px 0 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #646951;margin-top:12px}
+.sf-info button {font:inherit;padding:9px 14px;border:1px solid #8a8e77;border-radius:4px;background:#303830;color:#eee9d9;min-height:44px;cursor:pointer}
+.sf-info button:focus-visible {outline:3px solid #eed285;outline-offset:3px}
+.sf-info button[aria-pressed='true'] {background:#e4d7a8;color:#1e251f}
+.sf-empty {padding:45px 0;font:18px/1.6 Arial,sans-serif;color:#eee9d9;text-align:center}
+@media(min-width:1000px) {.sf-display{--sf-char:clamp(24px,2.3vw,34px)}}
+@media(max-width:700px) {
+ .sf-display{--sf-char:clamp(16px,4.6vw,25px);padding:20px 12px}
+ .sf-heading,.sf-row,.sf-airport .sf-heading,.sf-airport .sf-row {grid-template-columns:5.5fr 12fr 3.3fr;gap:7px}
+ .sf-heading #sfPlaceHeading,.sf-airport .sf-flight-heading {display:none}
+ .sf-heading .sf-status-heading,.sf-airport .sf-status-heading{display:block;grid-column:2;grid-row:1}
+ .sf-platform,.sf-heading #sfPlatformHeading,.sf-airport .sf-platform,.sf-airport #sfPlatformHeading{grid-column:3;grid-row:1}
+ .sf-time,.sf-airport .sf-time{grid-column:1;grid-row:1}
+ .sf-row{padding:13px 0;row-gap:9px}
+ .sf-place,.sf-airport .sf-place{grid-column:1/-1;grid-row:2}
+ .sf-status,.sf-airport .sf-status{grid-column:2;grid-row:1;max-width:none}
+ .sf-airport .sf-flight{grid-column:1/3;grid-row:3;max-width:140px;--sf-char:14px;--sf-height:24px}
+ .sf-masthead{gap:10px;padding-bottom:18px}.sf-eyebrow{font-size:9px;letter-spacing:.12em}
+ .sf-clock{font-size:20px}.sf-heading{font-size:9px;letter-spacing:.04em}
+}
+
+.sf-platform-board .sf-heading{display:none}
+.sf-word-field .sf-cell{width:100%;text-align:left;--sf-height:60px;flex:1}
+.sf-word-field .sf-base,.sf-word-field .sf-leaf span{padding-left:15px;white-space:nowrap;transform:none;letter-spacing:.02em}
+.sf-journey{display:grid;grid-template-columns:160px minmax(0,1fr) 130px;gap:20px;align-items:center;padding:24px 0 12px}
+#sfJourneyMeta{font:15px Arial,sans-serif;color:#d2d5d1;padding-bottom:18px;border-bottom:1px solid #5b5f5b}
+#sfCallingHeading{font:13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:22px 0 12px;color:#ddd}
+.sf-calling{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-flow:row}
+.sf-calling .sf-empty{grid-column:1/-1}
+@media(max-width:700px){.sf-journey{grid-template-columns:95px minmax(0,1fr) 95px;gap:10px}.sf-calling{grid-template-columns:minmax(0,1fr)}.sf-word-field .sf-cell{--sf-height:48px}.sf-word-field .sf-base,.sf-word-field .sf-leaf span{padding-left:9px}}
+.sf-journey-block{min-width:0}.sf-panel-label{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d4dadd;padding-bottom:8px}.sf-journey-status-line{max-width:320px;margin:4px 0 12px}.sf-status.sf-word-field .sf-cell{--sf-height:calc(var(--sf-char)*1.65)}
+@media(max-width:700px){.sf-journey-block[data-field="sfJourneyDestination"]{grid-column:1/-1;grid-row:2}.sf-journey-block[data-field="sfJourneyPlatform"]{grid-column:3;grid-row:1}.sf-journey-status-line{max-width:210px}.sf-panel-label{font-size:10px}}
+.destinationWelsh{display:block;font:400 .55em/1.35 Arial,sans-serif;color:#d9e3e8;white-space:normal}.requestStopNote{display:block;font:600 13px/1.4 Arial,sans-serif;color:#ffd480;margin-top:5px}.requestStopBadge{display:inline-block;font:600 12px/1.4 Arial,sans-serif;background:#f2cd75;color:#171c1e;padding:4px 7px;margin-top:5px}.sf-callpoint{min-width:0;position:relative}.sf-bilingual .sf-cell{--sf-height:84px}.sf-bilingual .sf-base,.sf-bilingual .sf-leaf span{white-space:pre-line;line-height:36px;padding-top:6px}.sf-bilingual .sf-leaf span{height:var(--sf-height)}.sf-destination-welsh{grid-column:2;grid-row:2}.sf-destination-welsh .sf-cell{--sf-height:35px;font-size:clamp(12px,1.5vw,21px)!important}.sf-destination-welsh[hidden]{display:none!important}
+@media(max-width:700px){.sf-destination-welsh{grid-column:1/-1;grid-row:3}.sf-bilingual .sf-cell{--sf-height:72px}.sf-bilingual .sf-base,.sf-bilingual .sf-leaf span{line-height:30px;padding-top:6px}.sf-bilingual .sf-cell{font-size:clamp(12px,2.2vw,23px)!important}}
+.sf-welsh-text,.destinationWelsh,.welshPlaceName,.sf-destination-welsh{color:#b3d9cb}.requestStopBadge{background:transparent;color:#eee9d9;padding:0;font-size:15px;position:absolute;right:12px;top:14px;margin:0}.sf-callpoint:has(.requestStopBadge) .sf-base,.sf-callpoint:has(.requestStopBadge) .sf-leaf span{padding-right:42px}.sf-request-legend{font:13px/1.5 Arial,sans-serif;color:#cbd1d3;margin-top:18px}
+
+body.splitFlap{overflow:hidden;padding:0}
+body.splitFlap main{height:calc(100dvh - var(--preview-toolbar,0px));min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.sf-display:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+#sfRows{min-height:0;flex:1;overflow:hidden}
+.sf-platform-board #sfRows{display:flex;flex-direction:column}
+.sf-platform-board .sf-calling{flex:1;min-height:0;overflow:hidden;align-content:start}
+.sf-callpoint[hidden],#sfStopsControls[hidden],#sfStopsPage[hidden]{display:none!important}
+.sf-info{flex:none;gap:6px;padding-top:8px;margin-top:8px}.sf-info>div{display:flex;gap:5px;flex-wrap:wrap}
+.sf-platform-board .sf-journey{padding:12px 0 8px;gap:10px}
+.sf-platform-board #sfJourneyMeta{padding-bottom:8px;font-size:13px}
+.sf-platform-board #sfCallingHeading{margin:10px 0 8px}
+.sf-request-legend{margin:5px 0;font-size:11px}
+@media(max-width:700px){
+ .sf-platform-board .sf-journey{padding:8px 0 4px;gap:5px}
+ .sf-platform-board .sf-panel-label{padding-bottom:3px;font-size:9px}
+ .sf-platform-board .sf-word-field .sf-cell{--sf-height:36px;font-size:clamp(16px,2.4vw,26px)!important}
+ .sf-platform-board .sf-bilingual .sf-cell{--sf-height:48px;font-size:clamp(14px,2vw,19px)!important}
+ .sf-platform-board .sf-bilingual .sf-base,.sf-platform-board .sf-bilingual .sf-leaf span{line-height:21px;padding-top:3px}
+ .sf-platform-board .sf-journey-status-line{margin:4px 0;max-width:180px}
+ .sf-platform-board #sfJourneyMeta{font-size:12px;padding-bottom:5px}
+ .sf-platform-board #sfCallingHeading{font-size:10px;margin:6px 0}
+ .sf-info{font-size:10px}.sf-info button{font-size:10px;min-height:32px;padding:5px 7px}
+ body.splitFlap main>footer{font-size:10px;padding:5px 0;min-height:22px}
+}
+
+
+@media(max-height:850px){
+ .sf-platform-board{padding:16px!important}
+ .sf-platform-board .sf-masthead{margin:-16px -16px 0!important;padding:12px 16px!important}
+ .sf-platform-board #sfStation{font-size:30px!important}
+ .sf-platform-board .station-welsh{font-size:17px}
+ .sf-platform-board .sf-eyebrow{font-size:10px;margin-bottom:5px}
+ .sf-platform-board .sf-word-field .sf-cell{--sf-height:36px;font-size:clamp(16px,2.4vw,26px)!important}
+ .sf-platform-board .sf-bilingual .sf-cell{--sf-height:48px;font-size:clamp(14px,2vw,19px)!important}
+ .sf-platform-board .sf-bilingual .sf-base,.sf-platform-board .sf-bilingual .sf-leaf span{line-height:21px;padding-top:3px}
+ .sf-platform-board .sf-journey{padding:8px 0 4px;gap:6px}
+ .sf-platform-board .sf-panel-label{font-size:9px;padding-bottom:3px}
+ .sf-platform-board .sf-journey-status-line{max-width:210px;margin:4px 0}
+ .sf-platform-board #sfJourneyMeta{font-size:12px;padding-bottom:5px}
+ .sf-platform-board #sfCallingHeading{margin:6px 0;font-size:10px}
+ .sf-platform-board .sf-info{margin-top:6px;padding-top:6px;font-size:10px}
+ .sf-platform-board .sf-info button{font-size:10px;min-height:32px;padding:5px 7px}
+}
+
+@media(prefers-reduced-motion:reduce){.sf-leaf{display:none!important}}
+
+
+body.nordicBoard{background:#090e14;color:#f5f7fa;font-family:Arial,Helvetica,sans-serif}
+body.nordicBoard main{display:flex;flex-direction:column;gap:0;width:100%;max-width:none;height:100dvh;min-height:430px;margin:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}
+body.nordicBoard main>header{display:block;flex-shrink:0;min-height:0;height:auto;margin:0;padding:0;border:0}
+body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,body.nordicBoard main>.head,body.nordicBoard #services,body.nordicBoard main>.rotator,body.nordicBoard main>footer{display:none}
+.nordicDisplay[hidden]{display:none!important}.nordicDisplay{--mode-colour:#1d8794;display:flex;flex:1;flex-direction:column;min-height:0;background:#111a25;border:1px solid #38495a;overflow:hidden}
+.nordicHeader{display:block;padding:18px 22px 16px;border-top:6px solid var(--mode-colour);background:#eaf0f5;color:#102334;flex-shrink:0}
+.nordicTop{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#405466;font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px}.nordicClock{font:600 23px/1.3 ui-monospace,monospace;letter-spacing:0;white-space:nowrap}
+.nordicStation{display:flex;gap:16px;align-items:center;margin-top:14px;min-width:0}.nordicSymbol{width:46px;height:46px;flex:0 0 46px;color:var(--mode-colour)}.nordicSymbol svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nordicTitle{min-width:0}.nordicTitle h2{margin:0;color:#102334;font:700 clamp(27px,4vw,46px)/1.12 Arial,sans-serif;overflow-wrap:anywhere;letter-spacing:-1px}.nordicTitle p{margin:7px 0 0;font:14px/1.4 Arial,sans-serif;color:#405466}
+.nordicBand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid #3f5367;flex-shrink:0;background:#1c2b3c}.nordicBand strong{font:700 20px/1.3 Arial,sans-serif}.nordicBand small{font:12px/1.4 Arial,sans-serif;color:#b8c8d5}.nordicBadge{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.3px;border:1px solid #69859a;border-radius:4px;padding:6px 8px;text-align:right;color:#d7e9ed;max-width:45%}
+.nordicColumns,.nordicRow{display:grid;grid-template-columns:64px minmax(0,1fr) 106px 56px;gap:18px;padding:12px 22px;align-items:center}.nordicColumns{font:11px/1.5 Arial,sans-serif;letter-spacing:1px;color:#afc0cf;border-bottom:2px solid #52677b;flex-shrink:0}.nordicColumns>span:nth-last-child(-n+2){text-align:right}
+.nordicRows{display:flex;flex-direction:column;flex:1;min-height:84px;overflow:hidden}.nordicRow{flex:1;max-height:140px;min-height:84px;box-sizing:border-box;border-bottom:1px solid #35495b}.nordicRow:nth-child(even){background:#172230}.nordicRoute{display:inline-flex;justify-content:center;align-items:center;min-width:42px;max-width:70px;min-height:42px;padding:3px 7px;background:var(--route-colour,#245777);border:1px solid #ffffff50;border-radius:5px;font:700 23px/1.25 Arial,sans-serif;overflow-wrap:anywhere;box-sizing:border-box;color:white}
+.nordicDestination{min-width:0;align-self:center}.nordicDestination strong{display:block;font:600 clamp(19px,2.9vw,30px)/1.25 Arial,sans-serif;color:#f2f5f8;overflow-wrap:anywhere}.nordicDestination small{display:block;color:#b4c7d7;font:12px/1.5 Arial,sans-serif;margin-top:7px;overflow-wrap:anywhere}.nordicWhen{text-align:right;font:600 clamp(22px,3.2vw,34px)/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}.nordicWhen small{display:block;font:12px/1.5 Arial,sans-serif;color:#b4c7d7;white-space:normal}.nordicPlace{text-align:right;font:600 22px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}.nordicCancelled strong,.nordicCancelled .nordicWhen{color:#ffb0b0}.nordicCancelled .nordicWhen{font:700 14px/1.4 Arial,sans-serif;white-space:normal}
+.nordicFooter{display:block;flex-shrink:0;background:#172333;padding:12px 22px;color:#c0ccd7;font:12px/1.5 Arial,sans-serif}.nordicFooterTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nordicNext{min-height:44px;padding:8px 13px;border:1px solid #7891a6;border-radius:4px;color:#f5f7fa;background:#23364a;font:600 13px Arial,sans-serif;touch-action:manipulation}.nordicNext[hidden]{display:none}.nordicNext:focus-visible{outline:3px solid #ffdb65;outline-offset:2px}.nordicNote{margin-top:5px}.nordicNote[data-warning=true]{color:#ffd07d}.nordicCredit{margin-top:7px;padding-right:56px;font:11px/1.5 Arial,sans-serif}.nordicCredit a{color:inherit;text-decoration:underline}.nordicEmpty{padding:24px;font:18px/1.6 Arial,sans-serif;color:#d1dce5}
+.nordicAirport{--mode-colour:#f2c94c;background:#080e16}.nordicAirport .nordicHeader{background:#102237;color:#fff}.nordicAirport .nordicTop,.nordicAirport .nordicTitle p{color:#b6c8d9}.nordicAirport .nordicTitle h2{color:#fff}.nordicAirport .nordicSymbol{color:#f2c94c}.nordicAirport .nordicBand{background:#f2c94c;color:#112237}.nordicAirport .nordicBand small{color:#283c4a}.nordicAirport .nordicBadge{color:#162c3f;border-color:#78651b}.nordicAirport .nordicColumns,.nordicAirport .nordicRow{grid-template-columns:86px minmax(0,1fr) 110px 155px 64px}.nordicAirport .nordicColumns>span:nth-last-child(3){text-align:left}.nordicAirport .nordicWhen{text-align:left;color:#f4d876;font-size:27px}.nordicAirport .nordicFlight{font:600 21px/1.4 ui-monospace,monospace;color:#f4d876;overflow-wrap:anywhere}.nordicFlight small{display:block;color:#b4c7d7;font:12px/1.4 Arial,sans-serif;margin-top:5px}.nordicFlightStatus{font:600 17px/1.4 Arial,sans-serif;text-align:right;overflow-wrap:anywhere}.nordicFlightStatus[data-tone=bad]{color:#ffb0b0}.nordicFlightStatus[data-tone=warn]{color:#f4d876}.nordicFlightStatus[data-tone=muted]{color:#bbc8d3}
+@media(max-width:600px){.nordicHeader{display:block;padding:12px}.nordicTop{font-size:10px;letter-spacing:.4px}.nordicClock{font-size:20px}.nordicStation{gap:10px;margin-top:10px}.nordicSymbol{width:34px;height:34px;flex-basis:34px}.nordicTitle h2{font-size:29px}.nordicTitle p{font-size:12px;margin-top:5px}.nordicBand{padding:10px 12px}.nordicBand strong{font-size:17px}.nordicBadge{font-size:10px;padding:5px}.nordicColumns,.nordicRow{grid-template-columns:48px minmax(0,1fr) 73px 37px;gap:9px;padding:12px}.nordicColumns{font-size:10px;letter-spacing:0}.nordicRoute{font-size:19px;min-width:38px;min-height:38px;padding:3px 5px}.nordicDestination strong{font-size:19px}.nordicDestination small{font-size:11px;margin-top:6px}.nordicWhen{font-size:24px}.nordicWhen small{font-size:11px}.nordicPlace{font-size:20px}.nordicFooter{padding:10px 12px;font-size:11px}.nordicAirport .nordicColumns{grid-template-columns:58px minmax(0,1fr) 74px 44px}.nordicAirport .nordicColumns .nordicStatusHead{display:none}.nordicAirport .nordicRow{grid-template-columns:58px minmax(0,1fr) 74px 44px;row-gap:6px;min-height:100px}.nordicAirport .nordicWhen{font-size:19px}.nordicAirport .nordicFlight{font-size:17px}.nordicAirport .nordicDestination strong{font-size:19px}.nordicAirport .nordicFlightStatus{grid-column:2/5;text-align:left;font-size:13px}.nordicAirport .nordicPlace{grid-column:4;grid-row:1;font-size:19px}.nordicAirport .nordicRow .nordicDestination{grid-column:2;grid-row:1}.nordicAirport .nordicFlight{grid-column:3;grid-row:1}.nordicAirport .nordicRow .nordicWhen{grid-column:1;grid-row:1}}
+@media(max-width:360px){.nordicColumns,.nordicRow{grid-template-columns:42px minmax(0,1fr) 62px 30px;gap:7px;padding:10px}.nordicDestination strong{font-size:17px}.nordicWhen{font-size:21px}.nordicPlace{font-size:18px}.nordicAirport .nordicColumns,.nordicAirport .nordicRow{grid-template-columns:51px minmax(0,1fr) 66px 37px;gap:7px}.nordicAirport .nordicDestination strong{font-size:17px}.nordicAirport .nordicFlight{font-size:15px}.nordicTitle h2{font-size:26px}}
+@media(max-height:550px){.nordicHeader{display:block;padding:8px 12px}.nordicStation{margin-top:4px}.nordicTitle h2{font-size:25px}.nordicTitle p{display:none}.nordicSymbol{width:30px;height:30px;flex-basis:30px}.nordicBand{padding:7px 12px}.nordicColumns{padding-block:7px}.nordicFooter{padding:7px 12px}.nordicCredit{font-size:10px;margin-top:4px}.nordicNote{font-size:11px}}
+
+
+body.nycBoard{background:#080a09;color:#f4f4ee;font-family:Arial,Helvetica,sans-serif}
+body.nycBoard main{height:100dvh;min-height:440px;max-width:none;width:100%;margin:0;padding:6px;display:flex;flex-direction:column;gap:0;box-sizing:border-box}
+body.nycBoard main>header{display:block;flex-shrink:0;height:auto;min-height:0;margin:0;padding:0;border:0}
+body.nycBoard main>header .titleStack,body.nycBoard main>header #clock,body.nycBoard main>.head,body.nycBoard #services,body.nycBoard main>.rotator,body.nycBoard main>footer{display:none}
+.nycDisplay[hidden]{display:none!important}.nycDisplay{display:flex;flex:1;flex-direction:column;min-height:0;border:5px solid #303532;background:#101112;color:#f4f4ee;overflow:hidden}
+.nycStationSign{padding:16px 22px;border-bottom:5px solid #f3f3ee;background:#070809;flex-shrink:0}
+.nycSignTop{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid #f3f3ee;padding-top:9px;font:12px/1.4 Arial,sans-serif;letter-spacing:.8px}
+#nycClock{font:500 20px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#nycStationName{margin:12px 0 7px;font:700 clamp(27px,4vw,50px)/1.08 Arial,sans-serif;letter-spacing:-1.5px;overflow-wrap:anywhere}
+#nycStationLine{font:14px/1.5 Arial,sans-serif;color:#c3c9c4}
+.nycDirections{display:flex;gap:9px;padding:12px 20px;background:#171b19;border-bottom:1px solid #3b403d;flex-shrink:0}
+.nycDirections button{flex:1;min-width:0;min-height:46px;white-space:normal;border:1px solid #7e8b81;border-radius:3px;padding:10px;color:#f0f3ed;background:#171b19;font:600 15px/1.4 Arial,sans-serif;touch-action:manipulation}
+.nycDirections button[aria-pressed=true]{background:#eef1e8;color:#17251c;border-color:#eef1e8}.nycDirections button:focus-visible,#nycNextPage:focus-visible{outline:3px solid #ffcf63;outline-offset:2px}
+.nycColumns,.nycArrival{display:grid;grid-template-columns:50px minmax(0,1fr) 95px;gap:16px;padding:12px 22px;align-items:center}
+.nycColumns{color:#aeb8af;border-bottom:1px solid #373e38;font:11px/1.5 ui-monospace,monospace;flex-shrink:0}.nycColumns>span:last-child{text-align:right}
+.nycRows{flex:1;min-height:80px;overflow:hidden;display:flex;flex-direction:column}.nycArrival{flex:1;min-height:72px;border-bottom:1px solid #353d35;box-sizing:border-box}
+.nycRoute{display:flex;align-items:center;gap:8px;justify-content:center;font:700 26px/1.2 Arial,sans-serif;color:#f7f5ee}.nycLineDot{display:block;flex:0 0 9px;width:9px;height:9px;border-radius:50%}
+.nycDestination{color:#ffd17b;font:500 clamp(17px,2.8vw,27px)/1.35 Arial,sans-serif;min-width:0;overflow-wrap:anywhere}.nycDestination small{display:block;font:12px/1.5 Arial,sans-serif;color:#bbc6b7;margin-top:5px}
+.nycCountdown{color:#ffd17b;text-align:right;white-space:nowrap;font:500 clamp(24px,3.2vw,34px)/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums}.nycCountdown small{font:13px/1.3 Arial,sans-serif}
+.nycFooter{background:#171d19;flex-shrink:0;padding:12px 20px;color:#bcc7bc;font:12px/1.6 Arial,sans-serif}.nycFooterTop{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.nycFooter a{color:inherit}
+#nycNextPage{min-height:44px;padding:8px 13px;background:transparent;color:#eef1e8;border:1px solid #788675;border-radius:3px;font:13px Arial,sans-serif}#nycNextPage[hidden]{display:none}
+#nycDataNote{margin-top:5px}#nycDataNote[data-warning=true]{color:#ffcf63}.nycAttribution{font-size:11px;margin-top:5px;padding-right:54px}.nycEmpty{padding:22px;color:#d5ddcf;font:18px/1.6 Arial,sans-serif}
+@media(max-width:480px){.nycStationSign{padding:14px}.nycSignTop{font-size:11px}#nycStationName{font-size:32px}#nycStationLine{font-size:12px}.nycDirections{padding:10px 12px}.nycDirections button{font-size:13px}.nycColumns,.nycArrival{grid-template-columns:35px minmax(0,1fr) 63px;gap:9px;padding:12px}.nycRoute{font-size:23px;gap:6px}.nycDestination{font-size:18px}.nycDestination small{font-size:11px}.nycCountdown{font-size:25px}.nycCountdown small{font-size:11px}.nycFooter{padding:10px 12px}.nycAttribution{font-size:11px}}
+@media(max-height:550px){.nycStationSign{padding:8px 15px}.nycSignTop{padding-top:4px}#nycStationName{font-size:28px;margin:5px 0}#nycStationLine{display:none}.nycDirections{padding:6px 12px}.nycColumns{padding-block:7px}.nycFooter{padding:6px 12px}.nycAttribution{font-size:10px}}
+
 body.japanBoard { --jp-line: #ff535f; background: #080b10; color: #f3f5f5; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
 body.japanBoard main { display: flex; flex-direction: column; height: 100dvh; min-height: 0; gap: 0; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
 body.japanBoard main > header { display: block; border: 0; padding: 0; }
@@ -1213,70 +1450,27 @@ body.japanBoard.browserDisplay .jp-credit { padding-right: calc(64px + env(safe-
 @media(max-width:760px) and (max-height:620px){.jp-header{grid-template-columns:46px minmax(0,1fr) auto}.jp-line{padding-left:8px}}
 
 
-
-/* Keep the demo toolbar outside the app display's measured flex area. */
-body.browserDisplay { overflow: auto; }
-.demoNav { height: auto; min-height: 110px; flex-shrink: 0; }
-body.browserDisplay main, body.japanBoard main { height: auto; min-height: 420px; flex: 1; }
-#demoJapanPicker { display: flex; align-items: center; justify-content: center; gap: 10px; flex-basis: 100%; }
-#demoJapanPicker[hidden] { display: none; }
-#demoJapanStation { max-width: 100%; font: inherit; color: #fff; background: #262f29; border: 1px solid #778379; border-radius: 5px; padding: 8px; }
-.demoNav small { line-height: 1.5; }
-@media(max-width:600px) { .demoNav { min-height: 132px; } #demoJapanPicker { order: 3; flex-wrap: wrap; } .demoNav small { order: 4; } .demoNav>div { display:flex;justify-content:center;gap:5px; } .demoNav button { padding:8px 9px; } }
-
-body.nycBoard{background:#080a09;color:#f4f4ee;font-family:Arial,Helvetica,sans-serif}
-body.nycBoard main{height:100dvh;min-height:440px;max-width:none;width:100%;margin:0;padding:6px;display:flex;flex-direction:column;gap:0;box-sizing:border-box}
-body.nycBoard main>header{display:block;flex-shrink:0;height:auto;min-height:0;margin:0;padding:0;border:0}
-body.nycBoard main>header .titleStack,body.nycBoard main>header #clock,body.nycBoard main>.head,body.nycBoard #services,body.nycBoard main>.rotator,body.nycBoard main>footer{display:none}
-.nycDisplay[hidden]{display:none!important}.nycDisplay{display:flex;flex:1;flex-direction:column;min-height:0;border:5px solid #303532;background:#101112;color:#f4f4ee;overflow:hidden}
-.nycStationSign{padding:16px 22px;border-bottom:5px solid #f3f3ee;background:#070809;flex-shrink:0}
-.nycSignTop{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid #f3f3ee;padding-top:9px;font:12px/1.4 Arial,sans-serif;letter-spacing:.8px}
-#nycClock{font:500 20px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
-#nycStationName{margin:12px 0 7px;font:700 clamp(27px,4vw,50px)/1.08 Arial,sans-serif;letter-spacing:-1.5px;overflow-wrap:anywhere}
-#nycStationLine{font:14px/1.5 Arial,sans-serif;color:#c3c9c4}
-.nycDirections{display:flex;gap:9px;padding:12px 20px;background:#171b19;border-bottom:1px solid #3b403d;flex-shrink:0}
-.nycDirections button{flex:1;min-width:0;min-height:46px;white-space:normal;border:1px solid #7e8b81;border-radius:3px;padding:10px;color:#f0f3ed;background:#171b19;font:600 15px/1.4 Arial,sans-serif;touch-action:manipulation}
-.nycDirections button[aria-pressed=true]{background:#eef1e8;color:#17251c;border-color:#eef1e8}.nycDirections button:focus-visible,#nycNextPage:focus-visible{outline:3px solid #ffcf63;outline-offset:2px}
-.nycColumns,.nycArrival{display:grid;grid-template-columns:50px minmax(0,1fr) 95px;gap:16px;padding:12px 22px;align-items:center}
-.nycColumns{color:#aeb8af;border-bottom:1px solid #373e38;font:11px/1.5 ui-monospace,monospace;flex-shrink:0}.nycColumns>span:last-child{text-align:right}
-.nycRows{flex:1;min-height:80px;overflow:hidden;display:flex;flex-direction:column}.nycArrival{flex:1;min-height:72px;border-bottom:1px solid #353d35;box-sizing:border-box}
-.nycRoute{display:flex;align-items:center;gap:8px;justify-content:center;font:700 26px/1.2 Arial,sans-serif;color:#f7f5ee}.nycLineDot{display:block;flex:0 0 9px;width:9px;height:9px;border-radius:50%}
-.nycDestination{color:#ffd17b;font:500 clamp(17px,2.8vw,27px)/1.35 Arial,sans-serif;min-width:0;overflow-wrap:anywhere}.nycDestination small{display:block;font:12px/1.5 Arial,sans-serif;color:#bbc6b7;margin-top:5px}
-.nycCountdown{color:#ffd17b;text-align:right;white-space:nowrap;font:500 clamp(24px,3.2vw,34px)/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums}.nycCountdown small{font:13px/1.3 Arial,sans-serif}
-.nycFooter{background:#171d19;flex-shrink:0;padding:12px 20px;color:#bcc7bc;font:12px/1.6 Arial,sans-serif}.nycFooterTop{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.nycFooter a{color:inherit}
-#nycNextPage{min-height:44px;padding:8px 13px;background:transparent;color:#eef1e8;border:1px solid #788675;border-radius:3px;font:13px Arial,sans-serif}#nycNextPage[hidden]{display:none}
-#nycDataNote{margin-top:5px}#nycDataNote[data-warning=true]{color:#ffcf63}.nycAttribution{font-size:11px;margin-top:5px;padding-right:54px}.nycEmpty{padding:22px;color:#d5ddcf;font:18px/1.6 Arial,sans-serif}
-@media(max-width:480px){.nycStationSign{padding:14px}.nycSignTop{font-size:11px}#nycStationName{font-size:32px}#nycStationLine{font-size:12px}.nycDirections{padding:10px 12px}.nycDirections button{font-size:13px}.nycColumns,.nycArrival{grid-template-columns:35px minmax(0,1fr) 63px;gap:9px;padding:12px}.nycRoute{font-size:23px;gap:6px}.nycDestination{font-size:18px}.nycDestination small{font-size:11px}.nycCountdown{font-size:25px}.nycCountdown small{font-size:11px}.nycFooter{padding:10px 12px}.nycAttribution{font-size:11px}}
-@media(max-height:550px){.nycStationSign{padding:8px 15px}.nycSignTop{padding-top:4px}#nycStationName{font-size:28px;margin:5px 0}#nycStationLine{display:none}.nycDirections{padding:6px 12px}.nycColumns{padding-block:7px}.nycFooter{padding:6px 12px}.nycAttribution{font-size:10px}}
-
-body.nordicBoard{background:#090e14;color:#f5f7fa;font-family:Arial,Helvetica,sans-serif}
-body.nordicBoard main{display:flex;flex-direction:column;gap:0;width:100%;max-width:none;height:100dvh;min-height:430px;margin:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}
-body.nordicBoard main>header{display:block;flex-shrink:0;min-height:0;height:auto;margin:0;padding:0;border:0}
-body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,body.nordicBoard main>.head,body.nordicBoard #services,body.nordicBoard main>.rotator,body.nordicBoard main>footer{display:none}
-.nordicDisplay[hidden]{display:none!important}.nordicDisplay{--mode-colour:#1d8794;display:flex;flex:1;flex-direction:column;min-height:0;background:#111a25;border:1px solid #38495a;overflow:hidden}
-.nordicHeader{display:block;padding:18px 22px 16px;border-top:6px solid var(--mode-colour);background:#eaf0f5;color:#102334;flex-shrink:0}
-.nordicTop{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#405466;font:700 11px/1.4 Arial,sans-serif;letter-spacing:1px}.nordicClock{font:600 23px/1.3 ui-monospace,monospace;letter-spacing:0;white-space:nowrap}
-.nordicStation{display:flex;gap:16px;align-items:center;margin-top:14px;min-width:0}.nordicSymbol{width:46px;height:46px;flex:0 0 46px;color:var(--mode-colour)}.nordicSymbol svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nordicTitle{min-width:0}.nordicTitle h2{margin:0;color:#102334;font:700 clamp(27px,4vw,46px)/1.12 Arial,sans-serif;overflow-wrap:anywhere;letter-spacing:-1px}.nordicTitle p{margin:7px 0 0;font:14px/1.4 Arial,sans-serif;color:#405466}
-.nordicBand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid #3f5367;flex-shrink:0;background:#1c2b3c}.nordicBand strong{font:700 20px/1.3 Arial,sans-serif}.nordicBand small{font:12px/1.4 Arial,sans-serif;color:#b8c8d5}.nordicBadge{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.3px;border:1px solid #69859a;border-radius:4px;padding:6px 8px;text-align:right;color:#d7e9ed;max-width:45%}
-.nordicColumns,.nordicRow{display:grid;grid-template-columns:64px minmax(0,1fr) 106px 56px;gap:18px;padding:12px 22px;align-items:center}.nordicColumns{font:11px/1.5 Arial,sans-serif;letter-spacing:1px;color:#afc0cf;border-bottom:2px solid #52677b;flex-shrink:0}.nordicColumns>span:nth-last-child(-n+2){text-align:right}
-.nordicRows{display:flex;flex-direction:column;flex:1;min-height:84px;overflow:hidden}.nordicRow{flex:1;max-height:140px;min-height:84px;box-sizing:border-box;border-bottom:1px solid #35495b}.nordicRow:nth-child(even){background:#172230}.nordicRoute{display:inline-flex;justify-content:center;align-items:center;min-width:42px;max-width:70px;min-height:42px;padding:3px 7px;background:var(--route-colour,#245777);border:1px solid #ffffff50;border-radius:5px;font:700 23px/1.25 Arial,sans-serif;overflow-wrap:anywhere;box-sizing:border-box;color:white}
-.nordicDestination{min-width:0;align-self:center}.nordicDestination strong{display:block;font:600 clamp(19px,2.9vw,30px)/1.25 Arial,sans-serif;color:#f2f5f8;overflow-wrap:anywhere}.nordicDestination small{display:block;color:#b4c7d7;font:12px/1.5 Arial,sans-serif;margin-top:7px;overflow-wrap:anywhere}.nordicWhen{text-align:right;font:600 clamp(22px,3.2vw,34px)/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}.nordicWhen small{display:block;font:12px/1.5 Arial,sans-serif;color:#b4c7d7;white-space:normal}.nordicPlace{text-align:right;font:600 22px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}.nordicCancelled strong,.nordicCancelled .nordicWhen{color:#ffb0b0}.nordicCancelled .nordicWhen{font:700 14px/1.4 Arial,sans-serif;white-space:normal}
-.nordicFooter{display:block;flex-shrink:0;background:#172333;padding:12px 22px;color:#c0ccd7;font:12px/1.5 Arial,sans-serif}.nordicFooterTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.nordicNext{min-height:44px;padding:8px 13px;border:1px solid #7891a6;border-radius:4px;color:#f5f7fa;background:#23364a;font:600 13px Arial,sans-serif;touch-action:manipulation}.nordicNext[hidden]{display:none}.nordicNext:focus-visible{outline:3px solid #ffdb65;outline-offset:2px}.nordicNote{margin-top:5px}.nordicNote[data-warning=true]{color:#ffd07d}.nordicCredit{margin-top:7px;padding-right:56px;font:11px/1.5 Arial,sans-serif}.nordicCredit a{color:inherit;text-decoration:underline}.nordicEmpty{padding:24px;font:18px/1.6 Arial,sans-serif;color:#d1dce5}
-.nordicAirport{--mode-colour:#f2c94c;background:#080e16}.nordicAirport .nordicHeader{background:#102237;color:#fff}.nordicAirport .nordicTop,.nordicAirport .nordicTitle p{color:#b6c8d9}.nordicAirport .nordicTitle h2{color:#fff}.nordicAirport .nordicSymbol{color:#f2c94c}.nordicAirport .nordicBand{background:#f2c94c;color:#112237}.nordicAirport .nordicBand small{color:#283c4a}.nordicAirport .nordicBadge{color:#162c3f;border-color:#78651b}.nordicAirport .nordicColumns,.nordicAirport .nordicRow{grid-template-columns:86px minmax(0,1fr) 110px 155px 64px}.nordicAirport .nordicColumns>span:nth-last-child(3){text-align:left}.nordicAirport .nordicWhen{text-align:left;color:#f4d876;font-size:27px}.nordicAirport .nordicFlight{font:600 21px/1.4 ui-monospace,monospace;color:#f4d876;overflow-wrap:anywhere}.nordicFlight small{display:block;color:#b4c7d7;font:12px/1.4 Arial,sans-serif;margin-top:5px}.nordicFlightStatus{font:600 17px/1.4 Arial,sans-serif;text-align:right;overflow-wrap:anywhere}.nordicFlightStatus[data-tone=bad]{color:#ffb0b0}.nordicFlightStatus[data-tone=warn]{color:#f4d876}.nordicFlightStatus[data-tone=muted]{color:#bbc8d3}
-@media(max-width:600px){.nordicHeader{display:block;padding:12px}.nordicTop{font-size:10px;letter-spacing:.4px}.nordicClock{font-size:20px}.nordicStation{gap:10px;margin-top:10px}.nordicSymbol{width:34px;height:34px;flex-basis:34px}.nordicTitle h2{font-size:29px}.nordicTitle p{font-size:12px;margin-top:5px}.nordicBand{padding:10px 12px}.nordicBand strong{font-size:17px}.nordicBadge{font-size:10px;padding:5px}.nordicColumns,.nordicRow{grid-template-columns:48px minmax(0,1fr) 73px 37px;gap:9px;padding:12px}.nordicColumns{font-size:10px;letter-spacing:0}.nordicRoute{font-size:19px;min-width:38px;min-height:38px;padding:3px 5px}.nordicDestination strong{font-size:19px}.nordicDestination small{font-size:11px;margin-top:6px}.nordicWhen{font-size:24px}.nordicWhen small{font-size:11px}.nordicPlace{font-size:20px}.nordicFooter{padding:10px 12px;font-size:11px}.nordicAirport .nordicColumns{grid-template-columns:58px minmax(0,1fr) 74px 44px}.nordicAirport .nordicColumns .nordicStatusHead{display:none}.nordicAirport .nordicRow{grid-template-columns:58px minmax(0,1fr) 74px 44px;row-gap:6px;min-height:100px}.nordicAirport .nordicWhen{font-size:19px}.nordicAirport .nordicFlight{font-size:17px}.nordicAirport .nordicDestination strong{font-size:19px}.nordicAirport .nordicFlightStatus{grid-column:2/5;text-align:left;font-size:13px}.nordicAirport .nordicPlace{grid-column:4;grid-row:1;font-size:19px}.nordicAirport .nordicRow .nordicDestination{grid-column:2;grid-row:1}.nordicAirport .nordicFlight{grid-column:3;grid-row:1}.nordicAirport .nordicRow .nordicWhen{grid-column:1;grid-row:1}}
-@media(max-width:360px){.nordicColumns,.nordicRow{grid-template-columns:42px minmax(0,1fr) 62px 30px;gap:7px;padding:10px}.nordicDestination strong{font-size:17px}.nordicWhen{font-size:21px}.nordicPlace{font-size:18px}.nordicAirport .nordicColumns,.nordicAirport .nordicRow{grid-template-columns:51px minmax(0,1fr) 66px 37px;gap:7px}.nordicAirport .nordicDestination strong{font-size:17px}.nordicAirport .nordicFlight{font-size:15px}.nordicTitle h2{font-size:26px}}
-@media(max-height:550px){.nordicHeader{display:block;padding:8px 12px}.nordicStation{margin-top:4px}.nordicTitle h2{font-size:25px}.nordicTitle p{display:none}.nordicSymbol{width:30px;height:30px;flex-basis:30px}.nordicBand{padding:7px 12px}.nordicColumns{padding-block:7px}.nordicFooter{padding:7px 12px}.nordicCredit{font-size:10px;margin-top:4px}.nordicNote{font-size:11px}}
-
-.demoNav>div{flex-wrap:wrap}body.embeddedDemo .demoNav{display:none}body.embeddedDemo main{height:100dvh;min-height:0;flex:1}body.embeddedDemo .nycDisplay,body.embeddedDemo .nordicDisplay{min-height:0}body.embeddedDemo .nycArrival,body.embeddedDemo .nordicRow{min-height:50px;padding-block:5px}body.embeddedDemo .nycAttribution,body.embeddedDemo .nordicCredit{padding-right:0}body.embeddedDemo .nycFooter,body.embeddedDemo .nordicFooter{padding-block:6px}body.embeddedDemo .nycDirections button{min-height:32px;padding:4px}body.embeddedDemo .nycStationSign,body.embeddedDemo .nordicHeader{padding:8px 12px}body.embeddedDemo .nordicBand{padding:6px 12px}body.embeddedDemo .nycColumns,body.embeddedDemo .nordicColumns{padding-block:5px}
 </style>
-<script defer src="/destination-board/campaign-tracking.js?v=20261213-consent2"></script>
-<link data-db-logo rel="icon" href="/destination-board/logo.svg" type="image/svg+xml"><style>.demoNav select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:5px;padding:7px;max-width:100%}.demoNav label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#demoAirportPicker{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.demoNav [hidden],#demoAirportPicker[hidden]{display:none!important}</style></head>
+<script defer src="/destination-board/campaign-tracking.js?v=20261213-consent2"></script><link data-db-logo rel="icon" href="/destination-board/logo.svg" type="image/svg+xml"><style>
+:root{--demo-nav-height:0px}body.browserDisplay{height:100dvh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.demoNav{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#171c19;color:#fff;font:14px system-ui;flex:none}
+body #dbCampaignSettings{position:fixed;right:8px;bottom:8px;z-index:1001;margin:0;min-height:32px;padding:6px 9px;font:11px system-ui;background:#171c19;color:#fff}#dbCampaignConsent{flex:none;max-height:60dvh;overflow:auto}
+.demoNav a{color:#ffe29a}.demoNav button,.demoNav select{font:inherit;padding:8px 10px;background:#262f29;color:#fff;border:1px solid #778379;border-radius:5px;min-height:40px;cursor:pointer}
+.demoNav button[aria-pressed=true]{background:#ffd26b;color:#111}.demoNav small{flex-basis:100%;text-align:center;color:#c6cfc8;font-size:12px}
+.demoNav label,.demoNav>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.demoNav select{max-width:100%}.demoNav [hidden]{display:none!important}
+body.browserDisplay main,body.station-branded main,body.japanBoard main,body.nordicBoard main,body.splitFlap main{height:calc(100dvh - var(--demo-nav-height));min-height:0;max-width:none;width:100%;margin:0;flex:1;overflow:hidden}
+body.embeddedDemo .demoNav{display:none}body.embeddedDemo main{height:100dvh}
+body.embeddedDemo .nycAttribution,body.embeddedDemo .nordicCredit{padding-right:0}
+body.embeddedDemo .nycStationSign,body.embeddedDemo .nordicHeader{padding:8px 12px}
+body.embeddedDemo .nycFooter,body.embeddedDemo .nordicFooter{padding:6px 12px}
+@media(max-width:600px){.demoNav{padding:8px;gap:7px;font-size:12px;justify-content:center}.demoNav>div{justify-content:center}.demoNav small{font-size:10px}.demoNav button,.demoNav select{padding:6px 8px;min-height:36px}body.embeddedDemo.station-branded header h1{font-size:25px}body.embeddedDemo.station-branded .station-manager{font-size:8px}}
+</style></head>
 <body><nav class="demoNav" aria-label="Demo controls"><a href="https://destinationboard.co.uk/">Destination Board</a>
 <label for="demoCountry">Country <select id="demoCountry"><option value="GB">🇬🇧 United Kingdom</option><option value="JP">🇯🇵 Japan</option><option value="US">🇺🇸 United States</option><option value="NO">🇳🇴 Norway</option></select></label>
 <div role="group" aria-label="Choose sample board"><button type="button" data-country="GB" data-demo="rail" aria-pressed="false">Trains</button><button type="button" data-country="GB" data-demo="bus" aria-pressed="false">London buses</button><button type="button" data-country="GB" data-demo="tube" aria-pressed="false">Tube</button><button type="button" data-country="JP" data-demo="japan" aria-pressed="false">Tokyo · Toei</button><button type="button" data-country="US" data-demo="nyc" aria-pressed="false">NYC Subway · Beta</button><button type="button" data-country="NO" data-demo="norway" aria-pressed="false">Combined transport</button><button type="button" data-country="NO" data-demo="norway-rail" aria-pressed="false">Trains</button><button type="button" data-country="NO" data-demo="norway-bus" aria-pressed="false">Buses</button><button type="button" data-country="NO" data-demo="norway-metro" aria-pressed="false">Metro</button><button type="button" data-country="NO" data-demo="norway-tram" aria-pressed="false">Trams</button><button type="button" data-country="NO" data-demo="ferry" aria-pressed="false">Ferries</button><button type="button" data-country="NO" data-demo="airports" aria-pressed="false">Airports · Free preview</button></div><a href="https://destinationboard.co.uk/signup">Create your board</a>
 <label id="demoJapanPicker" for="demoJapanStation" hidden>Try a Tokyo station <select id="demoJapanStation"></select></label>
 <div id="demoAirportPicker" hidden><label for="demoAirport">Airport <select id="demoAirport"><option value="BGO">Bergen (BGO)</option><option value="OSL">Oslo (OSL)</option><option value="TRD">Trondheim (TRD)</option></select></label><label for="demoFlightMode">Show <select id="demoFlightMode"><option value="departures">Departures</option><option value="arrivals">Arrivals</option></select></label></div>
-<small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
+<label id="demoStylePicker" for="demoStyle">Display style <select id="demoStyle"><option value="classic">Classic</option><option value="split-flap">Split-flap overview</option><option value="split-flap-platform">Single train · whole-station flaps</option></select></label><label id="demoNoticePicker" for="demoNotice"><input id="demoNotice" type="checkbox"> Show sample notice</label><small id="demoHint">Interactive demo · Sample services, not live · No sign-in needed</small></nav>
 <main>
   <header>
     <div class="titleStack">
@@ -1299,21 +1493,31 @@ body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,bod
     <div id="rotatorService"></div>
   </section>
   
-<section id="nycDisplay" class="nycDisplay" aria-label="New York Subway beta arrivals" hidden>
- <div class="nycStationSign"><div class="nycSignTop"><span>NEW YORK SUBWAY · BETA</span><time id="nycClock">--:--</time></div><h2 id="nycStationName">New York Subway</h2><div id="nycStationLine"></div></div>
- <div class="nycDirections" role="group" aria-label="Subway direction"><button type="button" data-nyc-direction="N" aria-pressed="true">Uptown</button><button type="button" data-nyc-direction="S" aria-pressed="false">Downtown</button></div>
- <div class="nycColumns" aria-hidden="true"><span>LINE</span><span>DESTINATION</span><span>ARRIVAL</span></div>
- <div id="nycRows" class="nycRows"></div>
- <div class="nycFooter"><div class="nycFooterTop"><span id="nycPageLabel">Destination Board · Beta</span><button type="button" id="nycNextPage" hidden>Later trains</button></div><div id="nycDataNote" role="status"></div><div class="nycAttribution">MTA data downloaded and served by Destination Board. Independent service; not affiliated with MTA. <a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">Source</a></div></div>
+<section id="splitFlapDisplay" class="sf-display" aria-label="Split-flap departure board" hidden>
+ <div class="sf-masthead"><div><div class="sf-eyebrow" id="sfMode">Departures · Split-flap</div><h2 id="sfStation">Destination Board</h2></div><time class="sf-clock" id="sfClock">--:--</time></div>
+ <div class="sf-heading" aria-hidden="true"><span>Time</span><span id="sfPlaceHeading">Destination</span><span id="sfPlatformHeading">Plat</span><span class="sf-status-heading">Status</span><span class="sf-flight-heading">Flight</span></div>
+ <div id="sfRows"></div>
+ <div class="sf-info"><span id="sfStopsPage" hidden></span><div id="sfStopsControls" hidden><button id="sfStopsPrev" type="button">← Earlier stops</button><button id="sfStopsNext" type="button">More stops →</button></div><span id="sfPage">Next departures</span><div><button type="button" id="sfPrev" hidden>← Earlier services</button><button type="button" id="sfNext" hidden>Later services →</button><button type="button" id="sfSound" aria-pressed="false">Enable flap sound</button></div></div>
 </section>
 
+  
 <section id="nordicDisplay" class="nordicDisplay" aria-label="Norwegian transport information" hidden>
  <header class="nordicHeader"><div class="nordicTop"><span id="nordicIdentity">NORWAY · BETA</span><time id="nordicClock" class="nordicClock">--:--</time></div><div class="nordicStation"><span id="nordicSymbol" class="nordicSymbol" aria-hidden="true"></span><div class="nordicTitle"><h2 id="nordicStationName">Norway</h2><p id="nordicStationDetail"></p></div></div></header>
  <div class="nordicBand"><div><strong id="nordicHeading">Avganger</strong><small id="nordicHeadingEn"> · Departures</small></div><span id="nordicDataBadge" class="nordicBadge"></span></div>
  <div id="nordicColumns" class="nordicColumns" aria-hidden="true"></div><div id="nordicRows" class="nordicRows"></div>
  <footer class="nordicFooter"><div class="nordicFooterTop"><span id="nordicPageLabel">Destination Board · Beta</span><button type="button" id="nordicNext" class="nordicNext" hidden>Later services →</button></div><div id="nordicNote" class="nordicNote" role="status"></div><div id="nordicCredit" class="nordicCredit"></div></footer>
 </section>
-<section id="japanDisplay" class="japanDisplay" aria-label="Japanese railway departures" hidden>
+
+  
+<section id="nycDisplay" class="nycDisplay" aria-label="New York Subway beta arrivals" hidden>
+ <div class="nycStationSign"><div class="nycSignTop"><span>NEW YORK SUBWAY · BETA</span><time id="nycClock">--:--</time></div><h2 id="nycStationName">New York Subway</h2><div id="nycStationLine"></div></div>
+ <div class="nycDirections" role="group" aria-label="Subway direction"><button type="button" data-nyc-direction="N" aria-pressed="true">Uptown</button><button type="button" data-nyc-direction="S" aria-pressed="false">Downtown</button></div>
+ <div class="nycColumns" aria-hidden="true"><span>LINE</span><span>DESTINATION</span><span>ARRIVAL</span></div>
+ <div id="nycRows" class="nycRows"></div>
+ <div class="nycFooter"><div class="nycFooterTop"><span id="nycPageLabel">Destination Board · Beta</span><button type="button" id="nycNextPage" hidden>Later trains</button></div><div id="nycDataNote" role="status"></div><div class="nycAttribution">Illustrative sample arrivals — not live travel information. Independent service; not affiliated with MTA. <a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">Source</a></div></div>
+</section>
+
+  <section id="japanDisplay" class="japanDisplay" aria-label="Japanese railway departures" hidden>
     <div class="jp-header">
       <div class="jp-station-code" id="japanStationCode">A<span>10</span></div>
       <div class="jp-station"><div id="japanStationJa" lang="ja">新橋</div><div id="japanStationEn">Shimbashi</div></div>
@@ -1360,13 +1564,20 @@ body.nordicBoard main>header .titleStack,body.nordicBoard main>header #clock,bod
     <div class="dataBadge" id="dataBadge">Connecting</div>
     <div id="message">Connecting</div>
     <div id="updated">--</div>
+    <div id="sourceAttribution" class="sourceAttribution" hidden></div>
   </footer>
 </main>
+
+<dialog class="railDetail" id="railDetailDialog" aria-labelledby="railDetailTitle">
+ <div class="railDetailHeader"><div><div class="railDetailEyebrow" id="railDetailKind">Train service</div><h2 id="railDetailTitle"></h2></div><button class="railDetailClose" id="railDetailClose" type="button" aria-label="Close details and return to board">Close ×</button></div>
+ <div class="railDetailBody" id="railDetailBody"></div>
+</dialog>
+
 <script>
 const params = new URLSearchParams();
 const isNativeDisplay = false;
 document.body.classList.add("browserDisplay");
-let boardId = "", appSessionToken = "", token = "", displayUserId = "public-demo";
+let boardId = "public-demo", appSessionToken = "", token = "", displayUserId = "public-demo";
 const themeStorageKey = "public-demo-theme", compactStorageKey = "public-demo-compact";
 const titleEl = document.getElementById("title");
 const displayLabelEl = document.getElementById("displayLabel");
@@ -1555,7 +1766,7 @@ function showTubeMessage(message, urgent = false) {
   tubeMessageUrgent = urgent;
   revealTubeMessage(message);
   requestAnimationFrame(() => positionTubeMessage(urgent));
-  systemFooterRestoreTimer = setTimeout(restoreTubeRows, 6000);
+  systemFooterRestoreTimer = setTimeout(restoreTubeRows, Math.max(6000, String(message).split(/\s+/).length * 300 + 4000));
 }
 
 function showNextTubeMessage() {
@@ -1628,37 +1839,13 @@ function scheduleSystemFooterRotation(kind, baseText, customMessage = "", state 
     const message = messages[systemFooterIndex % messages.length];
     systemFooterIndex += 1;
     target.textContent = message;
-    systemFooterRestoreTimer = setTimeout(restore, 6000);
+    systemFooterRestoreTimer = setTimeout(restore, Math.max(6000, message.split(/\s+/).length * 300 + 2500));
   };
   target.textContent = baseText;
   systemFooterTimer = setTimeout(showSystemMessage, firstMessageDelay);
 }
 
-function showDisplayLinkEnded(message = "This screen link has ended.") {
-  localStorage.removeItem("trainboardDeviceToken");
-  localStorage.removeItem(tokenStorageKey);
-  token = "";
-  pairingCode = "";
-  pairingSecret = "";
-  boardTimezone = "";
-  clearTubePageRotation();
-  clearSystemFooterRotation();
-  document.body.classList.remove("tubeBoard");
-  document.body.classList.remove("busBoard");
-  tubeDisplayEl.hidden = true;
-  busDisplayEl.hidden = true;
-  titleEl.textContent = "LINK ENDED";
-  displayLabelEl.textContent = "";
-  placeHeadEl.textContent = "Destination";
-  servicesEl.innerHTML = `<div class="empty">${escapeText(message)}</div>`;
-  rotatorEl.hidden = true;
-  rotatorServiceEl.innerHTML = "";
-  dataBadgeEl.textContent = "Disconnected";
-  dataBadgeEl.className = "dataBadge fallback";
-  messageEl.textContent = "Create a new screen link from the app or portal.";
-  updatedEl.textContent = "";
-  scheduleRefresh(30000);
-}
+function showDisplayLinkEnded(message){servicesEl.textContent=message;}
 
 function escapeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1787,11 +1974,139 @@ function fittedServiceCount(services) {
   return Math.max(1, count);
 }
 
+function railIsBilingual(state = lastRenderedState) {
+  return (state?.displayLanguages || []).includes("cy");
+}
+function railCallingDetails(service) {
+  if (Array.isArray(service.callingPointDetails)) return service.callingPointDetails;
+  return (service.callingPoints || []).map(point => typeof point === "string" ? {name:point} : point);
+}
+function railPointText(point, bilingual) {
+  const name = String(point.name || "");
+  const welsh = bilingual && point.welshName && point.welshName !== name ? " / " + point.welshName : "";
+  const time = point.time ? " (" + point.time + ")" : "";
+  const request = point.requestStop === true ? " [X]" : "";
+  return name + welsh + time + request;
+}
+
+
+function applyStationBranding(state){
+ const source=state.serviceModule?.dataSourceId,airport=['data.airports','data.norway-airports'].includes(source),rail=['data.uk-rail','data.manual-services'].includes(source),active=!state.error&&(rail||airport);
+ document.body.classList.toggle('station-branded',active);
+ if(!active)return;
+ const brand=state.stationBrand||{},symbol=airport?"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M26 5l3 15 15 9v5l-15-5-1 11 6 4v3l-10-3-10 3v-3l6-4-1-11-15 5v-5l15-9 3-15z\" fill=\"currentColor\"/></svg>":"<svg viewBox=\"0 0 36 36\" aria-hidden=\"true\"><path d=\"M3 11h30L23 4M33 11l-10 7M33 25H3l10-7M3 25l10 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>";
+ document.body.style.setProperty('--station-brand',airport?'#ffd342':'#18394c');document.body.style.setProperty('--station-ink',airport?'#111':'#fff');document.body.style.setProperty('--station-accent',airport?'#111':brand.accent||'#577589');
+ const header=document.querySelector('main>header'),stack=header.querySelector('.titleStack');
+ let icon=header.querySelector('.station-sign-icon');if(!icon){icon=document.createElement('span');icon.className='station-sign-icon';header.prepend(icon);}icon.innerHTML=symbol;
+ let welsh=stack.querySelector('.station-welsh');if(!welsh){welsh=document.createElement('div');welsh.className='station-welsh';welsh.lang='cy';stack.querySelector('#title').after(welsh);}welsh.textContent=state.stationWelshName||'';welsh.hidden=!welsh.textContent;
+ let manager=stack.querySelector('.station-manager');if(!manager){manager=document.createElement('div');manager.className='station-manager';}welsh.after(manager);manager.textContent=brand.manager?(airport?'Airport operated by ':'Station managed by ')+brand.manager:'';
+ const mast=document.querySelector('.sf-masthead');let left=mast.querySelector('.sf-sign-left');if(!left){left=document.createElement('div');left.className='sf-sign-left';const emblem=document.createElement('span');emblem.className='station-sign-icon';const original=mast.firstElementChild;mast.prepend(left);left.append(emblem,original);}mast.querySelector('.station-sign-icon').innerHTML=symbol;
+ let cy=document.getElementById('sfWelshStation');if(!cy){cy=document.createElement('div');cy.id='sfWelshStation';cy.className='station-welsh';cy.lang='cy';document.getElementById('sfStation').after(cy);}cy.textContent=state.stationWelshName||'';cy.hidden=!cy.textContent;
+ let note=document.getElementById('sfBrandManager');if(!note){note=document.createElement('div');note.id='sfBrandManager';note.className='station-manager';}cy.after(note);note.textContent=manager.textContent;
+}
+
+
+function railServiceKey(service){return String(service.id||service.rid||[service.time,service.destination,service.operator].join('|'));}
+const railDetailDialog=document.getElementById('railDetailDialog');
+let railDetailSelection=null,railDetailPage=0,railDetailLastButton=null,railDetailTab='service';
+function closeRailDetail(){railDetailDialog.close();}
+document.getElementById('railDetailClose').onclick=closeRailDetail;
+railDetailDialog.addEventListener('close',()=>{const key=railDetailSelection?.key;const button=railDetailLastButton?.isConnected?railDetailLastButton:Array.from(document.querySelectorAll('[data-rail-service]')).find(el=>el.dataset.railService===key);railDetailSelection=null;railDetailPage=0;button?.focus?.({preventScroll:true});});
+railDetailDialog.addEventListener('click',event=>{if(event.target!==railDetailDialog)return;const r=railDetailDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeRailDetail();});
+function railDetailElement(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+function railServiceDialogContent(service,state,missing=false){
+ const outer=document.getElementById('railDetailBody');outer.replaceChildren();
+ const tabs=railDetailElement('div','railDetailTabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Service information');
+ for(const [key,label]of [['service','Service'],['details','Train details']]){
+  const tab=railDetailElement('button','railDetailTab',label);tab.type='button';tab.id='railTab-'+key;tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String(railDetailTab===key));tab.setAttribute('aria-controls','railServicePanel');tab.tabIndex=railDetailTab===key?0:-1;
+  const select=()=>{railDetailTab=key;railDetailPage=0;railServiceDialogContent(service,state,missing);document.getElementById('railTab-'+key).focus();};tab.onclick=select;
+  tab.onkeydown=event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?'service':event.key==='End'?'details':key==='service'?'details':'service';railDetailTab=next;railDetailPage=0;railServiceDialogContent(service,state,missing);document.getElementById('railTab-'+next).focus();}};tabs.append(tab);
+ }
+ outer.append(tabs);
+ const body=railDetailElement('section','railServicePanel');body.id='railServicePanel';body.setAttribute('role','tabpanel');body.setAttribute('aria-labelledby','railTab-'+railDetailTab);outer.append(body);
+ const detailed=railDetailTab==='details';
+ document.getElementById('railDetailKind').textContent='Train service';
+ const title=document.getElementById('railDetailTitle');title.textContent=`${service.time||'—'} ${state.mode==='arrivals'?'from':'to'} ${service.destination||'Destination unavailable'}`;
+ if(railIsBilingual(state)&&service.destinationWelsh&&service.destinationWelsh!==service.destination){const cy=railDetailElement('span','railDetailWelsh',service.destinationWelsh);cy.lang='cy';title.append(cy);}
+ const isSample=['demo','sample'].includes(state.data?.status)||/sample|preview/i.test(state.data?.label||'');
+ const place=state.title||'this station';
+ const context=[service.operator,state.mode==='arrivals'?`Arriving at ${place}`:`Departing from ${place}`,service.carriages?`${service.carriages} carriages`:''].filter(Boolean).join(' · ');
+ body.append(railDetailElement('p','railDetailContext',context));
+ if(isSample)body.append(railDetailElement('p','railDetailHealth','Sample service — not live travel information.'));
+ if(missing||state.error||state.data?.status==='unavailable')body.append(railDetailElement('p','railDetailHealth',missing?'This train is no longer in the station’s current results. Showing its last received details.':'Updates are unavailable. Showing the last received details.'));
+ const facts=railDetailElement('dl','railDetailFacts');
+ const factRows=detailed?[['Train number',service.trainNumber||'Not supplied'],['Schedule UID',service.scheduleUid||'Not supplied'],['Carriages',service.carriages||'Not supplied']]:[['Expected',service.expected||'Not supplied'],['Platform',service.platform||'Not announced'],['Status',service.status||'Not supplied']];
+ for(const [label,value]of factRows){const pair=document.createElement('div');pair.append(railDetailElement('dt','',label),railDetailElement('dd','',value));facts.append(pair);}body.append(facts);
+ body.append(railDetailElement('h3','railDetailSectionTitle',detailed&&service.detailsScope==='full-schedule'?'Full service route':state.mode==='arrivals'?`Calling points before ${place}`:`Calling points from ${place}`));
+ if(detailed){body.append(railDetailElement('p','railDetailLegend',service.detailsStatus==='loading'?'Loading detailed running information…':service.detailsScope==='full-schedule'?'Only locations supplied by National Rail are shown. Pass marks a non-stopping point; its scheduled time is a working pass time.':service.detailsNote||'Showing the calling points supplied by the station feed. Additional running information is not connected yet.'));const columns=railDetailElement('div','railDetailedColumns');for(const heading of ['Calling point','Scheduled','Expected','Actual'])columns.append(railDetailElement('span','',heading));body.append(columns);}
+ const calls=railDetailElement('ol','railDetailCalls'+(detailed?' railDetailedCalls':''));body.append(calls);
+ const points=detailed&&Array.isArray(service.detailedCallingPoints)?service.detailedCallingPoints:railCallingDetails(service);
+ if(!points.length){calls.append(railDetailElement('li','','Calling points have not been supplied for this service.'));return;}
+ if(points.some(point=>point.requestStop===true))body.append(railDetailElement('p','railDetailLegend','[X] Denotes a request stop — please speak to train staff.'));
+ const pagination=railDetailElement('div','railDetailPagination'),prev=railDetailElement('button','railDetailPageButton','← Earlier'),label=railDetailElement('span'),next=railDetailElement('button','railDetailPageButton','More stops →');prev.type=next.type='button';pagination.append(prev,label,next);body.append(pagination);
+ const paint=()=>{
+   const available=calls.clientHeight;
+   // Measure real row height, including bilingual labels, before slicing pages.
+   calls.replaceChildren(...points.map(point=>{
+    const row=document.createElement('li'),name=railDetailElement('div','',point.name||'Unnamed calling point');
+    if(detailed&&point.isPass)name.append(railDetailElement('span','railCallRequest','Pass'));
+    if(detailed&&point.isCancelled)name.append(railDetailElement('span','railCallRequest','Cancelled'));
+    if(point.requestStop===true)name.append(railDetailElement('span','railCallRequest','[X]'));
+    if(railIsBilingual(state)&&point.welshName&&point.welshName!==point.name){const cy=railDetailElement('span','railCallWelsh',point.welshName);cy.lang='cy';name.append(cy);}
+    row.append(name);if(detailed){for(const value of [point.scheduled,point.expected,point.actual])row.append(railDetailElement('span','railCallTime',value||'—'));}else row.append(railDetailElement('span','railCallTime',point.time||'—'));return row;
+   }));
+   const rowHeight=Math.max(...Array.from(calls.children).map(row=>row.getBoundingClientRect().height),1);
+   const count=Math.max(1,Math.floor(available/rowHeight)),pages=Math.ceil(points.length/count);railDetailPage=Math.min(railDetailPage,pages-1);
+   Array.from(calls.children).forEach((row,index)=>row.hidden=index<railDetailPage*count||index>=(railDetailPage+1)*count);
+   label.textContent=`${railDetailPage*count+1}–${Math.min(points.length,(railDetailPage+1)*count)} of ${points.length}`;prev.disabled=railDetailPage===0;next.disabled=railDetailPage===pages-1;
+ };
+ prev.onclick=()=>{railDetailPage=Math.max(0,railDetailPage-1);paint()};next.onclick=()=>{railDetailPage++;paint()};requestAnimationFrame(paint);
+}
+function openRailService(service,state,button){
+ railDetailTab='service';
+ railDetailSelection={kind:'service',key:railServiceKey(service),board:String(state.boardId||state.title),service:structuredClone(service),state:structuredClone(state)};railDetailPage=0;railDetailLastButton=button;
+ if(!railDetailDialog.open)railDetailDialog.showModal();railServiceDialogContent(service,state);document.getElementById('railDetailClose').focus();loadRailDetailedService(railDetailSelection);
+}
+async function loadRailDetailedService(selection){selection.detailsFetchedAt=performance.now();}
+function openRailNotice(text,state,button){
+ railDetailSelection={kind:'notice',text,state:structuredClone(state)};railDetailPage=0;railDetailLastButton=button;
+ if(!railDetailDialog.open)railDetailDialog.showModal();renderRailNoticeDetail(text,state);document.getElementById('railDetailClose').focus();
+}
+function renderRailNoticeDetail(text,state,missing=false){
+ document.getElementById('railDetailKind').textContent='Travel information';
+ const detail=(state.data?.travelNoticeDetails||[]).find(record=>record.text===text);
+ document.getElementById('railDetailTitle').textContent=detail?.summary||'Service notice';
+ const body=document.getElementById('railDetailBody');body.replaceChildren();
+ body.append(railDetailElement('p','railDetailContext',state.title||'National Rail'));
+ if(/sample notice/i.test(text))body.append(railDetailElement('p','railDetailHealth','Illustrative notice — not live travel information.'));
+ if(missing)body.append(railDetailElement('p','railDetailHealth','This notice is no longer in the current board results. Showing its last received details.'));
+ body.append(railDetailElement('p','railDetailNoticeText',detail?.description||text));
+ if(detail?.url){try{const url=new URL(detail.url);if(url.protocol==='https:'&&(url.hostname==='nationalrail.co.uk'||url.hostname.endsWith('.nationalrail.co.uk'))){const link=railDetailElement('a','railDetailSource','Read the National Rail notice ↗');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';body.append(link);}}catch(_){}}
+}
+function syncRailDetail(state){
+ if(!railDetailDialog.open||!railDetailSelection)return;
+ const selected=railDetailSelection;
+ if(selected.kind==='service'){
+  const service=String(state.boardId||state.title)===selected.board?(state.services||[]).find(item=>railServiceKey(item)===selected.key):null;
+  if(service){const details=Object.fromEntries(['detailedCallingPoints','detailsStatus','detailsScope','detailsNote'].filter(key=>key in selected.service).map(key=>[key,selected.service[key]]));for(const field of ['trainNumber','scheduleUid'])if(!service[field]&&selected.service[field])details[field]=selected.service[field];selected.service={...structuredClone(service),...details};selected.state=structuredClone(state);railServiceDialogContent(selected.service,state);if(!selected.detailsLoading&&performance.now()-(selected.detailsFetchedAt||0)>30000)loadRailDetailedService(selected);}
+  else railServiceDialogContent(selected.service,selected.state,true);
+ }else{
+  const present=[...(state.data?.travelNotices||[]),...(state.data?.notices||[])].includes(selected.text);
+  renderRailNoticeDetail(selected.text,present?state:selected.state,!present);
+ }
+}
+document.addEventListener('click',event=>{if(window.getSelection?.().toString())return;const button=event.target.closest?.('[data-rail-service]');if(!button||!lastRenderedState)return;const service=(lastRenderedState.services||[]).find(item=>railServiceKey(item)===button.dataset.railService);if(service)openRailService(service,lastRenderedState,button);});
+document.addEventListener('keydown',event=>{const row=event.target.closest?.('article[data-rail-service]');if(row&&event.target===row&&['Enter',' '].includes(event.key)){event.preventDefault();row.click();}});
+window.addEventListener('resize',()=>{if(railDetailDialog.open&&railDetailSelection?.kind==='service')railServiceDialogContent(railDetailSelection.service,railDetailSelection.state);});
+
 function serviceHtml(service, options = {}) {
   if (service.serviceType === "flight") {
+    const flightStatus = String(service.status || "").trim();
+    const mobileFlightStatus = flightStatus && flightStatus.toLowerCase() !== "on time"
+      ? `<span class="mobileStatus ${statusClass(flightStatus)}">${escapeText(flightStatus)}</span>` : "";
     return `<article class="service flightService">
       <div class="time">${escapeText(service.time)}</div>
-      <div class="dest">${escapeText(service.destination || "Unknown")}</div>
+      <div class="dest">${escapeText(service.destination || "Unknown")}${mobileFlightStatus}</div>
       ${flightNumberHtml(service)}
       <div class="status ${statusClass(service.status)}">${escapeText(service.status)}</div>
       <div class="plat">${escapeText(service.gate || "-")}</div>
@@ -1809,7 +2124,7 @@ function serviceHtml(service, options = {}) {
     const count = String(service.carriages);
     details.push(`${count} carriage${count === "1" ? "" : "s"}`);
   }
-  const callingPoints = service.callingPoints || [];
+  const callingPoints = railCallingDetails(service).map(point => railPointText(point, railIsBilingual()));
   const callingParts = [];
   if (callingPoints.length) {
     callingParts.push(`Calling at ${callingPoints.join(", ")}`);
@@ -1817,44 +2132,49 @@ function serviceHtml(service, options = {}) {
   if (details.length) {
     callingParts.push(details.join(" · "));
   }
+  const requestLegend = railCallingDetails(service).some(point => point.requestStop === true)
+    ? "[X] Denotes a request stop — please speak to train staff." : "";
+  if (requestLegend) callingParts.push(requestLegend);
   const calling = callingParts.join(". ");
-  return `<article class="service">
+  const callingHtml = callingParts.map((part,index) => index === 0 && callingPoints.length
+    ? "Calling at " + railCallingDetails(service).map(point => {
+      const name = escapeText(point.name || "");
+      const welsh = railIsBilingual() && point.welshName && point.welshName !== point.name
+        ? ` / <span class="welshPlaceName" lang="cy">${escapeText(point.welshName)}</span>` : "";
+      return name + welsh + (point.time ? " (" + escapeText(point.time) + ")" : "") + (point.requestStop === true ? " [X]" : "");
+    }).join(", ") : escapeText(part)).join(". ");
+  const destinationWelsh = railIsBilingual() && service.destinationWelsh
+    ? `<span class="destinationWelsh" lang="cy">${escapeText(service.destinationWelsh)}</span>` : "";
+  return `<article class="service" data-rail-service="${escapeText(railServiceKey(service))}" tabindex="0" role="button" aria-label="${escapeText(`View ${service.time || 'train'} service to ${service.destination || 'destination'}`)}">
     <div class="time">${escapeText(service.time)}</div>
-    <div class="dest">${escapeText(service.destination || "Unknown")}${mobileStatus}</div>
+    <div class="dest">${escapeText(service.destination || "Unknown")}${destinationWelsh}${mobileStatus}</div>
     <div class="status ${statusKind}">${escapeText(service.status)}</div>
     <div class="plat">${escapeText(service.platform)}</div>
-    ${includeCalling && calling ? `<div class="calling"><span class="callingText">${escapeText(calling)}</span></div>` : ""}
+    ${includeCalling && calling ? `<div class="calling"><span class="callingText">${callingHtml}</span></div>` : ""}
   </article>`;
 }
 
+const callingScrollStarts = new Map();
 function syncCallingScroll() {
-  document.querySelectorAll(".callingText.scroll").forEach(item => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = Array.from(servicesEl.querySelectorAll(".callingText"));
+  items.forEach(item => {
     item.classList.remove("scroll");
-    item.style.removeProperty("--calling-scroll-distance");
-    item.style.removeProperty("--calling-scroll-duration");
-  });
-  if (motionPreference === "still") return;
-  const callingItems = Array.from(servicesEl.querySelectorAll(".callingText"));
-  let maxTextWidth = 0;
-  let maxParentWidth = 0;
-  callingItems.forEach(item => {
-    item.classList.remove("scroll");
-    item.style.removeProperty("--calling-scroll-distance");
-    item.style.removeProperty("--calling-scroll-duration");
-    const parentWidth = item.parentElement?.clientWidth || 0;
-    maxParentWidth = Math.max(maxParentWidth, parentWidth);
-    maxTextWidth = Math.max(maxTextWidth, item.scrollWidth);
-  });
-  const maxDistance = maxTextWidth + maxParentWidth;
-  if (maxTextWidth <= maxParentWidth + 4) return;
-  const duration = Math.max(24, Math.min(110, Math.ceil(maxDistance / 28) + 10));
-  callingItems.forEach(item => {
-    const parentWidth = item.parentElement?.clientWidth || 0;
-    if (item.scrollWidth <= parentWidth + 4) return;
-    item.style.setProperty("--calling-scroll-distance", `${maxDistance}px`);
+    const width = item.parentElement?.clientWidth || 0;
+    const distance = Math.max(0, item.scrollWidth - width);
+    if (motionPreference === "still" || reduced || distance <= 4) return;
+    // Each line runs at the same readable speed; short lines need not travel
+    // the distance of the longest one. Refreshes preserve an unchanged cycle.
+    const duration = Math.max(12, distance / (28 * .84));
+    const key = `${boardId}|${width}|${item.textContent}`;
+    if (!callingScrollStarts.has(key)) callingScrollStarts.set(key, performance.now());
+    const elapsed = (performance.now() - callingScrollStarts.get(key)) / 1000;
+    item.style.setProperty("--calling-scroll-distance", `${distance}px`);
     item.style.setProperty("--calling-scroll-duration", `${duration}s`);
+    item.style.setProperty("--calling-scroll-delay", `${-(elapsed % duration)}s`);
     item.classList.add("scroll");
   });
+  while (callingScrollStarts.size > 128) callingScrollStarts.delete(callingScrollStarts.keys().next().value);
 }
 
 function renderRotator() {
@@ -2018,6 +2338,11 @@ let displayLoading = false;
 let displayRetryDelay = 5000;
 let displayReconnecting = false;
 function showDisplayReconnecting() {
+  if (lastRenderedState?.boardType === "japan-rail") {
+    document.getElementById("japanConnection").hidden = false;
+    document.getElementById("japanConnection").textContent = "更新できません · Out of date — reconnecting";
+    document.getElementById("japanDataStatus").textContent = "更新できません · Out of date";
+  }
   if (typeof clearSystemFooterRotation === "function") clearSystemFooterRotation();
   dataBadgeEl.textContent = lastRenderedState ? "Out of date" : "Connecting";
   dataBadgeEl.className = "dataBadge fallback";
@@ -2050,49 +2375,294 @@ function renderBusDisplayState(state) {
   renderBusBoard(state);
 }
 
-function renderStandardDisplayState(state, data, isFlightBoard = false) {
-  const services = state.services || [];
-  placeHeadEl.textContent = state.mode === "arrivals" ? "Origin" : "Destination";
-  document.querySelector(".platformHead").textContent = isFlightBoard ? "Gate" : "Plat";
-  rotatorLabelEl.textContent = isFlightBoard
-    ? (state.mode === "arrivals" ? "Further arrivals" : "Further departures")
-    : ((state.platformFilter || []).length ? "More from this platform" : "More services");
-  // Measure against this viewport, without a rotator left over from the last render.
-  if (!isNativeDisplay) {
-    overflowServices = [];
-    renderRotator();
+
+const splitFlap = (() => {
+ const panel=document.getElementById('splitFlapDisplay'), rows=document.getElementById('sfRows');
+ const soundButton=document.getElementById('sfSound'), nextButton=document.getElementById('sfNext');
+ const alphabet=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-';
+ let stopPage=0,overviewCapacity=0;
+ let active=false, state=null, page=0, boardKey='', timer=null, wave=0, audio=null, sound=false, audioClip=null, audioWave=-1, audioSource=null;
+ const pending=new Set();
+ const reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ const moving=()=>motionPreference!=='still'&&!reduced?.matches&&!document.hidden;
+ function later(fn,delay){const id=setTimeout(()=>{pending.delete(id);fn()},delay);pending.add(id);return id;}
+ function cancel(){wave++;if(audioSource)try{audioSource.stop()}catch(_){};for(const id of pending)clearTimeout(id);pending.clear();for(const a of panel.getAnimations?.({subtree:true})||[])a.cancel();panel.querySelectorAll('.sf-leaf').forEach(n=>n.remove());}
+ function clock(){try{document.getElementById('sfClock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',...(state?.timezone?{timeZone:state.timezone}:{})});}catch(_){}}
+ function soundUi(){soundButton.setAttribute('aria-pressed',String(sound));soundButton.textContent=sound?'Flap sound on · mute':'Enable flap sound';}
+ function clickSound(){
+  if(!sound||!active||document.hidden||!moving()||!audioClip||!audio||audio.state!=='running'||audioWave===wave)return;
+  audioWave=wave;
+  if(audioSource)try{audioSource.stop()}catch(_){}
+  const source=audio.createBufferSource(),gain=audio.createGain();source.buffer=audioClip;gain.gain.value=.3;
+  source.connect(gain);gain.connect(audio.destination);audioSource=source;source.start();
+  source.onended=()=>{source.disconnect();gain.disconnect();if(audioSource===source)audioSource=null;};
+ }
+ soundButton.addEventListener('click',async()=>{
+  if(sound){sound=false;if(audioSource)try{audioSource.stop()}catch(_){};if(audio?.state==='running')audio.suspend().catch(()=>{});soundUi();return;}
+  try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Audio unavailable');audio=audio||new Audio();await audio.resume();if(!audioClip){const response=await fetch('/destination-board/flap-clatter.mp3');if(!response.ok)throw Error('Sound unavailable');audioClip=await audio.decodeAudioData(await response.arrayBuffer());}sound=audio.state==='running';audioWave=-1;soundUi();if(sound)clickSound();}
+  catch(_){sound=false;soundButton.textContent='Sound unavailable on this device';soundButton.setAttribute('aria-pressed','false');}
+ });
+ function field(name,count){const el=document.createElement('div');el.className='sf-field sf-'+name;el.dataset.count=String(count);el.setAttribute('role','img');return el;}
+ function cell(){const el=document.createElement('span');el.className='sf-cell';el.setAttribute('aria-hidden','true');const base=document.createElement('span');base.className='sf-base';base.textContent=' ';el.append(base);return el;}
+ function flapText(el,value){
+  const lines=String(value).split('\n');el.replaceChildren(document.createTextNode(lines[0]));
+  if(lines.length>1){const welsh=document.createElement('em');welsh.className='sf-welsh-text';welsh.lang='cy';welsh.style.fontStyle='normal';welsh.textContent=lines.slice(1).join('\n');el.append(document.createTextNode('\n'),welsh);}
+ }
+ function turn(el,value){
+  const base=el.firstChild,old=base.textContent;if(old===value)return;
+  el.querySelectorAll('.sf-leaf').forEach(n=>n.remove());flapText(base,value);
+  if(!moving()||!el.animate)return;
+  const top=document.createElement('span'),bottom=document.createElement('span');top.className='sf-leaf sf-top';bottom.className='sf-leaf sf-bottom';
+  const oldText=document.createElement('span'),newText=document.createElement('span');flapText(oldText,old);flapText(newText,value);top.append(oldText);bottom.append(newText);el.append(top,bottom);
+  const a=top.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:62,fill:'forwards',easing:'ease-in'});
+  const b=bottom.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:62,delay:62,fill:'both',easing:'ease-out'});
+  Promise.all([a.finished,b.finished]).catch(()=>{}).then(()=>{top.remove();bottom.remove();});clickSound();
+ }
+ function update(el,text,count,offset){
+  const full=String(text??'').normalize('NFC').toUpperCase();el.setAttribute('aria-label',full.trim()||'Not announced');el.title=full;
+  while(el.children.length<count)el.append(cell());while(el.children.length>count)el.lastChild.remove();
+  const chars=Array.from(full).slice(0,count);while(chars.length<count)chars.push(' ');
+  Array.from(el.children).forEach((tile,index)=>{
+   const end=chars[index];if(tile.firstChild.textContent===end)return;
+   if(!moving()){tile.firstChild.textContent=end;return;}
+   const generation=wave,start=alphabet.indexOf(tile.firstChild.textContent),cycles=end===' '?1:3+(index%3);
+   for(let step=0;step<cycles;step++)later(()=>{if(generation!==wave||!active)return;turn(tile,step===cycles-1?end:alphabet[(Math.max(0,start)+step+1)%alphabet.length]);},offset+index*12+step*135);
+  });
+ }
+
+ function word(el,text,offset,pool){
+  const full=String(text||'').normalize('NFC').toUpperCase();el.className='sf-field sf-word-field';el.setAttribute('role','img');el.setAttribute('aria-label',full);el.title=full;
+  if(el.children.length!==1){el.replaceChildren(cell());}const tile=el.firstChild;
+  if(tile.firstChild.textContent===full)return;
+  const labelSize=full.length>27?'clamp(16px,2.2vw,28px)':full.length>20?'clamp(18px,2.6vw,34px)':'clamp(20px,3vw,40px)';tile.style.fontSize=labelSize;
+  if(!moving()){flapText(tile.firstChild,full);return;}
+  const generation=wave,words=[...new Set(pool.map(x=>String(x).toUpperCase()).filter(x=>x&&x!==full))].slice(0,3);
+  words.push(full);words.forEach((value,index)=>later(()=>{if(generation===wave&&active)turn(tile,value)},offset+index*180));
+ }
+ function fitStops(){
+  if(!active)return;
+  const platform=state?.styleId==='style.split-flap-platform';
+  const controls=document.getElementById('sfStopsControls'), label=document.getElementById('sfStopsPage');
+  controls.hidden=!platform;label.hidden=!platform;
+  if(!platform){
+   const entries=Array.from(rows.querySelectorAll('.sf-row'));
+   if(entries.length){const height=Math.max(...entries.map(e=>e.getBoundingClientRect().height));const capacity=Math.max(1,Math.min(7,Math.floor(rows.clientHeight/height)));if(capacity!==overviewCapacity){overviewCapacity=capacity;redraw();}}
+   return;
   }
-  let mainCount = fittedServiceCount(services);
-  if (!isNativeDisplay && mainCount < services.length && motionPreference !== "still") {
-    // Reserve the overflow row before deciding how many full rows fit above it.
-    overflowServices = services.slice(mainCount, mainCount + 4);
-    overflowIndex = 0;
-    renderRotator();
-    mainCount = fittedServiceCount(services);
+  const stops=document.getElementById('sfCalling');if(!stops)return;
+  const entries=Array.from(stops.children).filter(e=>e.classList.contains('sf-callpoint'));
+  if(!entries.length){controls.hidden=true;label.hidden=true;return;}
+  const columns=innerWidth<=700?1:2;
+  const tallest=Math.max(...entries.map(e=>{e.hidden=false;return e.getBoundingClientRect().height}));
+  const gap=parseFloat(getComputedStyle(stops).rowGap)||0;
+  const count=Math.max(1,Math.floor((stops.clientHeight+gap)/(tallest+gap)))*columns;
+  const pages=Math.max(1,Math.ceil(entries.length/count));stopPage=Math.min(stopPage,pages-1);
+  entries.forEach((entry,index)=>entry.hidden=index<stopPage*count||index>=(stopPage+1)*count);
+  label.textContent=`Calling points ${stopPage*count+1}–${Math.min(entries.length,(stopPage+1)*count)} / ${entries.length}`;
+  controls.hidden=pages<=1;label.hidden=pages<=1;
+  document.getElementById('sfStopsPrev').disabled=stopPage===0;
+  document.getElementById('sfStopsNext').disabled=stopPage>=pages-1;
+ }
+ document.getElementById('sfStopsPrev').onclick=()=>{stopPage=Math.max(0,stopPage-1);fitStops()};
+ document.getElementById('sfStopsNext').onclick=()=>{stopPage++;fitStops()};
+ function platformRedraw(){
+  panel.classList.add('sf-platform-board');panel.classList.remove('sf-airport');
+  const services=state.services||[];page=services.length?page%services.length:0;
+  const train=services[page];document.getElementById('sfStation').textContent=state.title||'Station';
+  document.getElementById('sfMode').textContent='Platform '+(train?.platform||'—')+' · '+(state.mode==='arrivals'?'Arrivals':'Departures');
+  if(!train){rows.replaceChildren();const empty=document.createElement('p');empty.className='sf-empty';empty.textContent=state.data?.emptyMessage||'No services to display';rows.append(empty);}
+  else {
+   if(!rows.querySelector('.sf-journey')){
+    rows.replaceChildren();const summary=document.createElement('section');summary.className='sf-journey';
+    for(const [id,label] of [['sfJourneyTime','Time'],['sfJourneyDestination','Destination'],['sfJourneyPlatform','Platform']]){
+     const block=document.createElement('div');block.className='sf-journey-block';block.dataset.field=id;
+     const caption=document.createElement('div');caption.className='sf-panel-label';caption.textContent=label;block.append(caption);
+     const value=document.createElement('div');value.id=id;value.className='sf-field';block.append(value);summary.append(block);
+    }
+    rows.append(summary);
+    const statusLine=document.createElement('div');statusLine.className='sf-journey-status-line';
+    const statusLabel=document.createElement('div');statusLabel.className='sf-panel-label';statusLabel.textContent='Status';statusLine.append(statusLabel);
+    const status=document.createElement('div');status.id='sfJourneyStatus';statusLine.append(status);rows.append(statusLine);
+    const meta=document.createElement('div');meta.id='sfJourneyMeta';rows.append(meta);
+    const heading=document.createElement('h3');heading.id='sfCallingHeading';heading.textContent='Calling at';rows.append(heading);
+    const stops=document.createElement('div');stops.id='sfCalling';stops.className='sf-calling';rows.append(stops);
+   }
+   update(document.getElementById('sfJourneyTime'),train.time||'--:--',5,0);
+   const pointDetails=railCallingDetails(train);const bilingual=railIsBilingual(state);
+   const points=pointDetails.map(point=>String(point.name||''));
+   const pool=[...points,...services.map(s=>s.destination).filter(Boolean)];
+   const destWelsh=bilingual&&train.destinationWelsh&&train.destinationWelsh!==train.destination?train.destinationWelsh:'';
+   word(document.getElementById('sfJourneyDestination'),train.destination+(destWelsh?'\n'+destWelsh:''),30,pool);document.getElementById('sfJourneyDestination').classList.toggle('sf-bilingual',!!destWelsh);
+   word(document.getElementById('sfJourneyPlatform'),train.platform||'—',20,['1','2','3','4','5','6']);
+   word(document.getElementById('sfJourneyStatus'),train.status||'Not available',40,['On time','Delayed','Cancelled']);
+   document.getElementById('sfJourneyMeta').textContent=train.operator||'';
+   document.getElementById('sfCallingHeading').textContent=state.mode==='arrivals'?'Previously called at':'Calling at';
+   const stops=document.getElementById('sfCalling');stops.querySelector('.sf-empty')?.remove();
+   while(stops.children.length>points.length)stops.lastChild.remove();
+   pointDetails.forEach((point,index)=>{
+    let item=stops.children[index];if(!item){item=document.createElement('article');item.className='sf-callpoint';const flap=document.createElement('div');flap.className='sf-callpoint-flap';item.append(flap);stops.append(item);}
+    const flap=item.firstChild,translation=bilingual&&point.welshName&&point.welshName!==point.name?point.welshName:'';
+    word(flap,point.name+(translation?'\n'+translation:''),90+index*80,pool);flap.classList.add('sf-callpoint-flap');flap.classList.toggle('sf-bilingual',!!translation);
+    let badge=item.querySelector('.requestStopBadge');if(point.requestStop===true){if(!badge){badge=document.createElement('span');badge.className='requestStopBadge';item.append(badge);}badge.textContent='[X]';badge.setAttribute('aria-label',bilingual?'Request stop / Ar gais':'Request stop');}else badge?.remove();
+   });
+   let legend=document.getElementById('sfRequestLegend');
+   if(pointDetails.some(point=>point.requestStop===true)){if(!legend){legend=document.createElement('p');legend.id='sfRequestLegend';legend.className='sf-request-legend';stops.after(legend);}legend.textContent='[X] Denotes a request stop — please speak to train staff.';}else legend?.remove();
+   if(!points.length){const empty=document.createElement('p');empty.className='sf-empty';empty.textContent='Calling points are not available for this service.';stops.append(empty);}
   }
-  const visibleServices = services.slice(0, mainCount);
-  servicesEl.innerHTML = visibleServices.map(serviceHtml).join("") || '<div class="empty">No services</div>';
-  overflowServices = services.slice(mainCount, mainCount + 4);
-  overflowIndex = 0;
-  renderRotator();
-  rotateFlightNumbers(false);
-  requestAnimationFrame(syncCallingScroll);
-  const firstMessage = (state.messages || [])[0];
-  const customMessage = typeof firstMessage === "string" ? firstMessage : (firstMessage?.text || "");
-  const baseMessage = customMessage || state.subtitle || "";
-  messageEl.textContent = baseMessage;
-  if (typeof scheduleSystemFooterRotation === "function") {
-    scheduleSystemFooterRotation(isFlightBoard ? "flight" : "rail", baseMessage, customMessage, state);
+  nextButton.hidden=services.length<=1;document.getElementById('sfPrev').hidden=services.length<=1;
+  nextButton.textContent='Next train →';document.getElementById('sfPrev').textContent='← Previous train';
+  document.getElementById('sfPage').textContent=train?`Train ${page+1} of ${services.length} · Manual selection`:'No services';soundUi();
+ }
+ function redraw(){
+  if(!active||!state)return;
+  cancel();clearTimeout(timer);clock();
+  if(state.styleId==='style.split-flap-platform'){platformRedraw();return;}
+  panel.classList.remove('sf-platform-board');nextButton.textContent='Later services →';document.getElementById('sfPrev').textContent='← Earlier services';
+  const small=window.innerWidth<=700,flight=state.serviceModule?.boardType==='flight'||state.boardType==='flight';
+  panel.classList.toggle('sf-airport',flight);
+  const pageSize=overviewCapacity||Math.max(1,Math.min(7,Math.floor((window.innerHeight-270)/(small?(flight?128:104):84))));
+  const services=state.services||[],pages=Math.max(1,Math.ceil(services.length/pageSize));page%=pages;
+  const visible=services.slice(page*pageSize,(page+1)*pageSize);
+  document.getElementById('sfStation').textContent=state.title||'Destination Board';
+  document.getElementById('sfMode').textContent=(state.mode==='arrivals'?'Arrivals':'Departures')+' · Split-flap';
+  document.getElementById('sfPlaceHeading').textContent=state.mode==='arrivals'?'Origin':'Destination';
+  document.getElementById('sfPlatformHeading').textContent=flight?(state.mode==='arrivals'?'Belt':'Gate'):'Plat';
+  panel.setAttribute('aria-label','Split-flap '+(state.mode==='arrivals'?'arrivals':'departures')+' at '+(state.title||'station'));
+  if(!visible.length){rows.replaceChildren();const empty=document.createElement('div');empty.className='sf-empty';empty.setAttribute('role','status');empty.textContent=state.data?.emptyMessage||'No services to display';rows.append(empty);}
+  else {
+   rows.querySelector('.sf-empty')?.remove();while(rows.children.length>visible.length)rows.lastChild.remove();
+   visible.forEach((service,index)=>{
+    let row=rows.children[index];if(!row){row=document.createElement('article');row.className='sf-row';for(const [name,count]of [['time',5],['place',small?22:25],['platform',3],['status',12],['flight',8]])row.append(field(name,count));rows.append(row);}
+    row.classList.toggle('sf-row-flight',flight);
+    const status=String(service.status||''),place=service.destination||service.destinationEn||service.origin||'';
+    row.dataset.status=statusClass(status);
+    row.setAttribute('aria-label',[service.time,place,flight?'Gate':'Platform',service.platform||'not announced',service.flightNumber,status].filter(Boolean).join(' · '));
+    update(row.children[0],service.time||'--:--',5,index*55);
+    update(row.children[1],place,small?22:25,index*55);
+    let translation=row.querySelector('.sf-destination-welsh');const cy=railIsBilingual(state)&&service.destinationWelsh&&service.destinationWelsh!==place?service.destinationWelsh:'';
+    if(cy){if(!translation){translation=document.createElement('div');row.append(translation);}word(translation,cy,index*55,[]);translation.classList.add('sf-destination-welsh');translation.lang='cy';translation.hidden=false;row.classList.add('sf-has-welsh');}else{if(translation)translation.hidden=true;row.classList.remove('sf-has-welsh');}
+
+    update(row.children[2],flight?(state.mode==='arrivals'?service.baggageBelt:service.gate)||service.platform||'':service.platform||'',flight?4:3,index*55);
+    word(row.children[3],status,index*55,['On time','Delayed','Cancelled']);row.children[3].classList.add('sf-status');row.children[3].firstChild.style.fontSize='clamp(12px,1.8vw,24px)';
+    update(row.children[4],service.flightNumber||'',8,index*55);
+   });
   }
-  const updatedText = state.updatedAt ? `Updated ${new Date(state.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "";
-  updatedEl.textContent = [updatedText, data.note].filter(Boolean).join(" · ");
-  if (displayReconnecting) showDisplayReconnecting();
+  nextButton.hidden=pages<=1;document.getElementById('sfPrev').hidden=pages<=1;
+  document.getElementById('sfPage').textContent=services.length?`${page*pageSize+1}–${Math.min((page+1)*pageSize,services.length)} of ${services.length} services`:'Waiting for services';
+  soundUi();// Page changes are manual; provider refreshes never advance the page.
+ }
+ nextButton.addEventListener('click',()=>{page++;stopPage=0;redraw()});
+ document.getElementById('sfPrev').addEventListener('click',()=>{page=Math.max(0,page-1);stopPage=0;redraw()});
+ function show(next,data){
+  const key=(next.boardId||next.id||'')+'|'+(next.serviceModule?.dataSourceId||'')+'|'+next.title+'|'+next.mode+'|'+next.styleId;
+  if(key!==boardKey){page=0;stopPage=0;overviewCapacity=0;boardKey=key;rows.replaceChildren();}
+  state=next;active=true;panel.hidden=false;redraw();requestAnimationFrame(fitStops);
+  const custom=(next.messages||[])[0];messageEl.textContent=[typeof custom==='string'?custom:custom?.text,data.note].filter(Boolean).join(' · ')||next.subtitle||'';
+  const updated=data.lastSuccessAt||next.updatedAt;updatedEl.textContent=updated?'Updated '+new Date(updated).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'';
+ }
+ function hide(){if(!active)return;active=false;clearTimeout(timer);cancel();panel.hidden=true;state=null;}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();clearTimeout(timer);if(audio?.state==='running')audio.suspend().catch(()=>{});}else if(active){if(sound)audio?.resume().catch(()=>{});redraw();}});
+ reduced?.addEventListener?.('change',()=>{if(active)redraw()});
+ return {show,hide,clock,fit:fitStops};
+})();
+
+
+let nordicPage = 0, nordicKey = '';
+const nordicModeInfo = {
+ all:['Kollektivtransport','Public transport','#245777'],rail:['Tog','Trains','#ae3d48'],bus:['Buss','Buses','#287e47'],
+ metro:['T-bane','Metro','#bd6515'],tram:['Trikk','Trams','#176aa8'],water:['Båt','Ferries','#137d88']
+};
+function nordicIcon(mode) {
+ const paths = mode==='airport' ? '<path d="M3 21l12 1 6 14 3-1-2-13 12-2c4-1 4-5 0-5l-12 1-8-12-3 1 5 12-12 2z"/>' : mode==='water' ? '<path d="M7 22l13-5 13 5-4 10H11zM13 19V9h14v10M17 9V5h6v4M5 36q4-5 8 0t8 0t8 0t8 0"/>' : '<rect x="9" y="9" width="22" height="24" rx="5"/><path d="M9 24h22M14 33l-4 5m16-5 4 5M16 14h8M13 29h2m10 0h2"/>'+ (mode==='tram' ? '<path d="M16 9l4-5 5 5"/>' : '');
+ return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg>';
 }
+function renderNorwayBoard(state,data) {
+ const airport=state.serviceModule?.dataSourceId==='data.norway-airports';
+ const arrivals=airport&&state.mode==='arrivals';
+ const mode=airport?'airport':state.transportMode||data.transportMode||'all';
+ const info=nordicModeInfo[mode]||nordicModeInfo.all;
+ const key=[state.boardId,state.mode,mode].join(':');if(key!==nordicKey){nordicKey=key;nordicPage=0;}
+ const display=document.getElementById('nordicDisplay');display.classList.toggle('nordicAirport',airport);display.style.setProperty('--mode-colour',airport?'#f2c94c':info[2]);
+ document.getElementById('nordicIdentity').textContent=(airport?'FLYPLASS · AIRPORT':'NORGE · NORWAY')+' · BETA';
+ document.getElementById('nordicClock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ document.getElementById('nordicSymbol').innerHTML=nordicIcon(airport?'airport':mode);
+ document.getElementById('nordicStationName').textContent=data.station?.name||state.title||'Norway';
+ document.getElementById('nordicStationDetail').textContent=airport?'Airport information · Norway local time':info[0]+' · '+info[1]+' · Norway local time';
+ document.getElementById('nordicHeading').textContent=arrivals?'Ankomster':'Avganger';
+ document.getElementById('nordicHeadingEn').textContent=arrivals?' · Arrivals':' · Departures';
+ const now=Date.now()/1000,age=now-Date.parse(data.lastSuccessAt||state.updatedAt||'')/1000;
+ const stale=displayReconnecting||age>(airport?360:90);
+ document.getElementById('nordicDataBadge').textContent=data.status==='demo'?'Sample services':data.status==='unavailable'?'Unavailable':stale?'Out of date':airport?'Flight updates':data.status==='schedule'?'Timetable':data.status==='mixed'?'Live + timetable':'Live predictions';
+ document.getElementById('nordicColumns').innerHTML=airport?'<span>TIME</span><span>'+(arrivals?'FROM':'DESTINATION')+'</span><span>FLIGHT</span><span class="nordicStatusHead">STATUS</span><span>'+(arrivals?'BELT':'GATE')+'</span>':'<span>LINE</span><span>DESTINATION</span><span>'+(mode==='water'?'DEPARTURE':'NEXT')+'</span><span>'+(mode==='water'?'QUAY':'STOP')+'</span>';
+ const services=data.status==='unavailable'?[]:(state.services||[]).filter(s=>{const event=Number(s.eventAt);return Number.isFinite(event)&&event>=now-(airport&&arrivals?1800:airport?120:15);});
+ const rows=document.getElementById('nordicRows');
+ const rowHeight=airport?(innerWidth<=600?112:100):(innerWidth<=600?108:94);
+ const count=Math.max(1,Math.min(10,Math.floor(rows.clientHeight/rowHeight)));
+ const pages=Math.max(1,Math.ceil(services.length/count));nordicPage%=pages;const start=nordicPage*count,visible=services.slice(start,start+count);
+ rows.innerHTML=visible.map(s=>{
+  const cancelled=/cancelled/i.test(s.status||'');const tone=cancelled?'bad':/^exp|delayed/i.test(s.status||'')?'warn':'muted';
+  if(airport)return `<article class="nordicRow ${cancelled?'nordicCancelled':''}"><time class="nordicWhen">${escapeText(s.time)}</time><div class="nordicDestination"><strong>${escapeText(s.destination)}</strong></div><div class="nordicFlight">${escapeText(s.flightNumber||'—')}<small>${escapeText(s.operator||'')}</small></div><div class="nordicFlightStatus" data-tone="${tone}">${escapeText(String(s.status||'Scheduled').replace(/^Exp /,'Expected '))}</div><div class="nordicPlace">${escapeText((arrivals?s.baggageBelt:s.gate)||'—')}</div></article>`;
+  const rowInfo=nordicModeInfo[s.transportMode]||nordicModeInfo.all;
+  const live=s.realtime&&!stale;const seconds=Number(s.eventAt)-now;
+  const due=cancelled?'Cancelled':live&&s.transportMode!=='water'?(seconds<=30?'Now':Math.ceil(seconds/60)+' min'):(s.expected||s.time||'—');
+  const status=cancelled?'Cancelled':!s.realtime?'Scheduled':stale?'Out of date':s.status||'Predicted';
+  return `<article class="nordicRow ${cancelled?'nordicCancelled':''}"><span class="nordicRoute" style="--route-colour:${rowInfo[2]}">${escapeText(s.route||'—')}</span><div class="nordicDestination"><strong>${escapeText(s.destination)}</strong><small>${escapeText([rowInfo[1],s.operatorName,status].filter(Boolean).join(' · '))}</small></div><div class="nordicWhen">${escapeText(due)}${live&&s.transportMode!=='water'&&!cancelled?'<small>'+escapeText(s.expected||s.time)+'</small>':''}</div><div class="nordicPlace">${escapeText(s.platform||'—')}</div></article>`;
+ }).join('')||'<div class="nordicEmpty">'+escapeText(data.status==='unavailable'?(data.emptyMessage||'Information unavailable. Retrying automatically.'):data.emptyMessage||'No services reported for this period.')+'</div>';
+ document.getElementById('nordicPageLabel').textContent='Destination Board · Beta'+(services.length?' · '+(start+1)+'–'+(start+visible.length)+' / '+services.length:'');
+ document.getElementById('nordicNext').hidden=pages<=1;
+ const note=document.getElementById('nordicNote');note.dataset.warning=String(stale||data.status==='unavailable');
+ note.textContent=stale?'Out of date · Connection interrupted or update overdue. Retrying automatically.':data.note||'Service information may change.';
+ document.getElementById('nordicCredit').innerHTML=airport?'<a href="https://www.avinor.no/" target="_blank" rel="noreferrer">Illustrative sample flights — not live</a>':'Illustrative sample services — not live · <a href="https://data.norge.no/nlod/en/2.0" target="_blank" rel="noreferrer">NLOD licence</a>';
+}
+document.getElementById('nordicNext').addEventListener('click',()=>{nordicPage++;if(lastRenderedState)renderNorwayBoard(lastRenderedState,lastRenderedState.data||{});});
+
+
+let nycDirection = 'N', nycPage = 0, nycKey = '';
+function renderNycBoard(state, data) {
+  const key = state.boardId || state.title;
+  if (key !== nycKey) { nycKey = key; nycPage = 0; nycDirection = 'N'; }
+  document.getElementById('nycClock').textContent = new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('nycStationName').textContent = data.station?.name || state.title || 'New York Subway';
+  document.getElementById('nycStationLine').textContent = data.station?.line || (data.station?.routes || []).join(' / ');
+  document.querySelectorAll('[data-nyc-direction]').forEach(button => {
+    button.textContent = data.station?.directions?.[button.dataset.nycDirection] || (button.dataset.nycDirection === 'N' ? 'Direction N' : 'Direction S');
+    button.setAttribute('aria-pressed', String(button.dataset.nycDirection === nycDirection));
+  });
+  const now = Date.now()/1000;
+  const all = (state.services || []).filter(service => service.source === 'nyc-subway' && service.direction === nycDirection);
+  const services = data.status === 'unavailable' ? [] : all.filter(service => Number(service.arrivalAt) >= now && now-Number(service.feedTimestamp) <= 180);
+  const delayed = all.some(service => now-Number(service.feedTimestamp)>60);
+  const note = document.getElementById('nycDataNote');
+  note.dataset.warning = String(displayReconnecting || delayed || data.status !== 'live');
+  note.textContent = displayReconnecting ? 'Out of date · Connection interrupted. Retrying automatically.' : delayed ? 'Out of date · Predictions may not be real time. Retrying automatically.' : data.note || 'NYC Subway beta · Predicted arrivals may change.';
+  const rows = document.getElementById('nycRows');
+  const count = Math.max(1,Math.min(8,Math.floor(rows.clientHeight/(innerWidth < 480 ? 94 : 76))));
+  const pages = Math.max(1,Math.ceil(services.length/count));
+  nycPage %= pages;
+  const start = nycPage*count;
+  const visible = services.slice(start,start+count);
+  rows.innerHTML = visible.map(service => {
+    const colour = /^#[0-9a-f]{6}$/i.test(service.routeColour || '') ? service.routeColour : '#bfc6bd';
+    const seconds = Math.max(0,Number(service.arrivalAt)-now);
+    const due = seconds <= 30 ? 'Due' : `${Math.ceil(seconds/60)}<small> min</small>`;
+    return `<article class="nycArrival"><span class="nycRoute"><span class="nycLineDot" style="background:${colour}" aria-hidden="true"></span>${escapeText(service.route)}</span><div class="nycDestination">${escapeText(service.destination)}<small>${escapeText(data.station?.directions?.[nycDirection] || nycDirection)}</small></div><span class="nycCountdown">${due}</span></article>`;
+  }).join('') || `<div class="nycEmpty">${escapeText(data.status==='unavailable' ? data.emptyMessage || 'Live NYC Subway predictions are unavailable. Retrying automatically.' : all.length && delayed ? 'Predictions are out of date. Waiting for an update.' : 'No predicted arrivals for this direction in the current feed.')}</div>`;
+  document.getElementById('nycPageLabel').textContent = `Destination Board · Beta${services.length ? ' · '+(start+1)+'–'+(start+visible.length)+' / '+services.length : ''}`;
+  document.getElementById('nycNextPage').hidden = pages <= 1;
+}
+document.querySelectorAll('[data-nyc-direction]').forEach(button => button.addEventListener('click',()=>{
+  nycDirection=button.dataset.nycDirection;nycPage=0;
+  if(lastRenderedState)renderNycBoard(lastRenderedState,lastRenderedState.data || {});
+}));
+document.getElementById('nycNextPage').addEventListener('click',()=>{
+  nycPage++;
+  if(lastRenderedState)renderNycBoard(lastRenderedState,lastRenderedState.data || {});
+});
 
 let japanPageIndex = 0;
 let japanBoardKey = "";
 function renderJapanBoard(state, data) {
-  if (typeof clearSystemFooterRotation === "function") clearSystemFooterRotation();
+  clearSystemFooterRotation();
   const station = data.station || {};
   const japaneseDisplay = document.getElementById("japanDisplay");
   const colour = /^[0-9a-f]{6}$/i.test(station.lineColour || "") ? `#${station.lineColour}` : "#5fb88b";
@@ -2104,7 +2674,7 @@ function renderJapanBoard(state, data) {
   document.getElementById("japanLineJa").textContent = station.lineJa || "都営交通";
   document.getElementById("japanLineEn").textContent = station.lineEn ? `Toei ${station.lineEn}` : "Toei · Tokyo";
   const unavailable = data.status === "unavailable";
-  document.getElementById("japanDataStatus").textContent = unavailable ? "情報取得不可 · Unavailable" : "見本 · Sample";
+  document.getElementById("japanDataStatus").textContent = unavailable ? "情報取得不可 · Unavailable" : "時刻表 · Timetable";
   const connection = document.getElementById("japanConnection");
   connection.hidden = !displayReconnecting;
   connection.textContent = "更新できません · Out of date — reconnecting";
@@ -2142,123 +2712,152 @@ function renderJapanBoard(state, data) {
   }).join("") : `<div class="jp-empty"><div lang="ja">${unavailable ? "時刻表を取得できません" : "発車予定はありません"}</div><div>${escapeText(data.emptyMessage || "No scheduled departures")}</div></div>`;
   const notice = [...(data.notices || []), ...(state.messages || []).map(message => message.text).filter(Boolean)].join(" · ");
   document.getElementById("japanNotice").textContent = notice || (unavailable ? data.note : "時刻表の発車時刻を表示しています。運行状況は駅でご確認ください。 / Published departure times; check service information at the station.");
-  document.getElementById("japanPage").textContent = unavailable ? "TOKYO SAMPLE · TOEI" : services.length ? `TOKYO SAMPLE · ${start + 1}–${start + visible.length} / ${services.length} · サンプル / Sample services` : "TOKYO SAMPLE · サンプル / Sample services";
+  document.getElementById("japanPage").textContent = unavailable ? "TOKYO PILOT · TOEI" : services.length ? `TOKYO PILOT · ${start + 1}–${start + visible.length} / ${services.length} · 時刻表のみ / Schedule only` : "TOKYO PILOT · 時刻表のみ / Schedule only";
   document.getElementById("japanNextPage").disabled = pages <= 1;
   tick();
 }
+const railNoticeRuntime = {key:"", index:0, started:0, timer:null, animation:null};
+function clearRailNoticeMotion(reset = false) {
+  clearTimeout(railNoticeRuntime.timer);railNoticeRuntime.timer=null;
+  railNoticeRuntime.animation?.cancel();railNoticeRuntime.animation=null;
+  if(reset){railNoticeRuntime.key="";railNoticeRuntime.index=0;railNoticeRuntime.started=0;}
+}
+function presentRailNotice(messages, item, text, content, next, state) {
+  const key = `${state.boardId || state.title}|${JSON.stringify(messages)}`;
+  if(railNoticeRuntime.key!==key){clearRailNoticeMotion(true);railNoticeRuntime.key=key;railNoticeRuntime.started=performance.now();}
+  const paint = (advance=false) => {
+    clearRailNoticeMotion();
+    if(advance){railNoticeRuntime.index=(railNoticeRuntime.index+1)%messages.length;railNoticeRuntime.started=performance.now();}
+    const index=railNoticeRuntime.index%messages.length, message=messages[index];
+    content.textContent=message;text.scrollTop=0;text.onclick=()=>openRailNotice(message,state,text);
+    if(next){next.textContent=`Next notice · ${index+1}/${messages.length}`;next.onclick=()=>paint(true);}
+    requestAnimationFrame(()=>{
+      if(!item.isConnected)return;
+      const still=motionPreference==="still"||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const distance=Math.max(0,content.scrollHeight-text.clientHeight);
+      // About 200 words/minute, plus a pause; scrolling cannot finish early.
+      const duration=Math.max(12000,message.split(/\s+/).length*300+4000,distance/20*1000+6000);
+      const elapsed=(performance.now()-railNoticeRuntime.started)%duration;
+      if(!still && distance>1){
+        const pause=Math.min(.2,3000/duration);
+        railNoticeRuntime.animation=content.animate([{transform:"translateY(0)",offset:0},{transform:"translateY(0)",offset:pause},{transform:`translateY(-${distance}px)`,offset:1-pause},{transform:`translateY(-${distance}px)`,offset:1}],{duration,iterations:Infinity});
+        railNoticeRuntime.animation.currentTime=elapsed;
+      }
+      if(!still && messages.length>1)railNoticeRuntime.timer=setTimeout(()=>paint(true),Math.max(100,duration-elapsed));
+    });
+  };
+  paint();
+}
+function renderStandardDisplayState(state, data, isFlightBoard = false) {
+  const travelNotices = !isFlightBoard && state.serviceModule?.dataSourceId === "data.uk-rail"
+    ? [...new Set([...(data.travelNotices || []), ...(data.notices || [])])].filter(text => typeof text === "string" && text.trim()) : [];
+  const hasTravelNotice = travelNotices.length > 0;
+  clearRailNoticeMotion(!hasTravelNotice);
 
-let nycDirection = 'N', nycPage = 0, nycKey = '';
-function renderNycBoard(state, data) {
-  const key = state.boardId || state.title;
-  if (key !== nycKey) { nycKey = key; nycPage = 0; nycDirection = 'N'; }
-  document.getElementById('nycClock').textContent = new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
-  document.getElementById('nycStationName').textContent = data.station?.name || state.title || 'New York Subway';
-  document.getElementById('nycStationLine').textContent = data.station?.line || (data.station?.routes || []).join(' / ');
-  document.querySelectorAll('[data-nyc-direction]').forEach(button => {
-    button.textContent = data.station?.directions?.[button.dataset.nycDirection] || (button.dataset.nycDirection === 'N' ? 'Direction N' : 'Direction S');
-    button.setAttribute('aria-pressed', String(button.dataset.nycDirection === nycDirection));
-  });
-  const now = Date.now()/1000;
-  const all = (state.services || []).filter(service => service.source === 'nyc-subway' && service.direction === nycDirection);
-  const services = data.status === 'unavailable' ? [] : all.filter(service => Number(service.arrivalAt) >= now && now-Number(service.feedTimestamp) <= 180);
-  const delayed = all.some(service => now-Number(service.feedTimestamp)>60);
-  const note = document.getElementById('nycDataNote');
-  note.dataset.warning = String(displayReconnecting || delayed || !['live','demo'].includes(data.status));
-  note.textContent = displayReconnecting ? 'Out of date · Connection interrupted. Retrying automatically.' : delayed ? 'Out of date · Predictions may not be real time. Retrying automatically.' : data.note || 'NYC Subway beta · Predicted arrivals may change.';
-  const rows = document.getElementById('nycRows');
-  const count = Math.max(1,Math.min(8,Math.floor(rows.clientHeight/(innerWidth < 480 ? 94 : 76))));
-  const pages = Math.max(1,Math.ceil(services.length/count));
-  nycPage %= pages;
-  const start = nycPage*count;
-  const visible = services.slice(start,start+count);
-  rows.innerHTML = visible.map(service => {
-    const colour = /^#[0-9a-f]{6}$/i.test(service.routeColour || '') ? service.routeColour : '#bfc6bd';
-    const seconds = Math.max(0,Number(service.arrivalAt)-now);
-    const due = seconds <= 30 ? 'Due' : `${Math.ceil(seconds/60)}<small> min</small>`;
-    return `<article class="nycArrival"><span class="nycRoute"><span class="nycLineDot" style="background:${colour}" aria-hidden="true"></span>${escapeText(service.route)}</span><div class="nycDestination">${escapeText(service.destination)}<small>${escapeText(data.station?.directions?.[nycDirection] || nycDirection)}</small></div><span class="nycCountdown">${due}</span></article>`;
-  }).join('') || `<div class="nycEmpty">${escapeText(data.status==='unavailable' ? data.emptyMessage || 'Live NYC Subway predictions are unavailable. Retrying automatically.' : all.length && delayed ? 'Predictions are out of date. Waiting for an update.' : 'No predicted arrivals for this direction in the current feed.')}</div>`;
-  document.getElementById('nycPageLabel').textContent = `Sample services${services.length ? ' · '+(start+1)+'–'+(start+visible.length)+' / '+services.length : ''}`;
-  document.getElementById('nycNextPage').hidden = pages <= 1;
+  const services = state.services || [];
+  placeHeadEl.textContent = state.mode === "arrivals" ? "Origin" : "Destination";
+  document.querySelector(".platformHead").textContent = isFlightBoard ? "Gate" : "Plat";
+  rotatorLabelEl.textContent = isFlightBoard
+    ? (state.mode === "arrivals" ? "Further arrivals" : "Further departures")
+    : ((state.platformFilter || []).length ? "More from this platform" : "More services");
+  // Measure against this viewport, without a rotator left over from the last render.
+  if (!isNativeDisplay) {
+    overflowServices = [];
+    renderRotator();
+  }
+  let mainCount = fittedServiceCount(services);
+  if (!hasTravelNotice && !isNativeDisplay && mainCount < services.length && motionPreference !== "still") {
+    // Reserve the overflow row before deciding how many full rows fit above it.
+    overflowServices = services.slice(mainCount, mainCount + 4);
+    overflowIndex = 0;
+    renderRotator();
+    mainCount = fittedServiceCount(services);
+  }
+  const visibleServices = services.slice(0, mainCount);
+  const emptyMessage = data.emptyMessage || "No services";
+  const notices = (data.notices || []).map(text => `<p>${escapeText(text)}</p>`).join("");
+  servicesEl.innerHTML = visibleServices.map(serviceHtml).join("") || `<div class="empty" role="status">${escapeText(emptyMessage)}${notices}</div>`;
+  if (hasTravelNotice) {
+    const item = document.createElement("article");item.className = "service railTravelMessage";
+    const label = document.createElement("div");label.className = "railTravelLabel";label.textContent = "Travel information";
+    const message = document.createElement("button");message.type="button";message.className = "railTravelText";message.setAttribute("aria-label","Read full travel notice");const content=document.createElement("span");content.className="railTravelContent";content.textContent=travelNotices[0];message.append(content);
+    item.append(label, message);
+    let noticeNext = null;
+    if (travelNotices.length > 1) {
+      const next = document.createElement("button");noticeNext = next;next.type = "button";next.className = "railTravelNext";
+      item.append(next);
+    }
+    if (!visibleServices.length) servicesEl.replaceChildren();
+    servicesEl.append(item);
+    presentRailNotice(travelNotices,item,message,content,noticeNext,state);
+    // Use spare space first. Remove only the bottom train(s) needed to fit.
+    const availableBottom = servicesEl.getBoundingClientRect().bottom;
+    while (item.getBoundingClientRect().bottom > availableBottom + 0.5) {
+      const lastTrain = Array.from(servicesEl.querySelectorAll(".service:not(.railTravelMessage)")).at(-1);
+      if (!lastTrain) break;
+      lastTrain.remove();
+    }
+  }
+  overflowServices = hasTravelNotice ? [] : services.slice(mainCount, mainCount + 4);
+  overflowIndex = 0;
+  renderRotator();
+  rotateFlightNumbers(false);
+  requestAnimationFrame(syncCallingScroll);
+  const firstMessage = (state.messages || [])[0];
+  const customMessage = typeof firstMessage === "string" ? firstMessage : (firstMessage?.text || "");
+  const sourceNotices = hasTravelNotice ? "" : (data.notices || []).join(" · ");
+  const baseMessage = sourceNotices || customMessage || state.subtitle || "";
+  messageEl.textContent = baseMessage;
+  if (typeof scheduleSystemFooterRotation === "function") {
+    scheduleSystemFooterRotation(isFlightBoard ? "flight" : "rail", baseMessage, customMessage, state);
+  }
+  const sourceTime = data.lastSuccessAt || state.updatedAt;
+  const updatedText = data.status === "unavailable" ? "" : sourceTime ? `Updated ${new Date(sourceTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "";
+  updatedEl.textContent = [updatedText, data.note].filter(Boolean).join(" · ");
+  if (displayReconnecting) showDisplayReconnecting();
 }
-document.querySelectorAll('[data-nyc-direction]').forEach(button => button.addEventListener('click',()=>{
-  nycDirection=button.dataset.nycDirection;nycPage=0;
-  if(lastRenderedState)renderNycBoard(lastRenderedState,lastRenderedState.data || {});
-}));
-document.getElementById('nycNextPage').addEventListener('click',()=>{
-  nycPage++;
-  if(lastRenderedState)renderNycBoard(lastRenderedState,lastRenderedState.data || {});
-});
-
-let nordicPage = 0, nordicKey = '';
-const nordicModeInfo = {
- all:['Kollektivtransport','Public transport','#245777'],rail:['Tog','Trains','#ae3d48'],bus:['Buss','Buses','#287e47'],
- metro:['T-bane','Metro','#bd6515'],tram:['Trikk','Trams','#176aa8'],water:['Båt','Ferries','#137d88']
-};
-function nordicIcon(mode) {
- const paths = mode==='airport' ? '<path d="M3 21l12 1 6 14 3-1-2-13 12-2c4-1 4-5 0-5l-12 1-8-12-3 1 5 12-12 2z"/>' : mode==='water' ? '<path d="M7 22l13-5 13 5-4 10H11zM13 19V9h14v10M17 9V5h6v4M5 36q4-5 8 0t8 0t8 0t8 0"/>' : '<rect x="9" y="9" width="22" height="24" rx="5"/><path d="M9 24h22M14 33l-4 5m16-5 4 5M16 14h8M13 29h2m10 0h2"/>'+ (mode==='tram' ? '<path d="M16 9l4-5 5 5"/>' : '');
- return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg>';
-}
-function renderNorwayBoard(state,data) {
- const airport=state.serviceModule?.dataSourceId==='data.norway-airports';
- const arrivals=airport&&state.mode==='arrivals';
- const mode=airport?'airport':state.transportMode||data.transportMode||'all';
- const info=nordicModeInfo[mode]||nordicModeInfo.all;
- const key=[state.boardId,state.mode,mode].join(':');if(key!==nordicKey){nordicKey=key;nordicPage=0;}
- const display=document.getElementById('nordicDisplay');display.classList.toggle('nordicAirport',airport);display.style.setProperty('--mode-colour',airport?'#f2c94c':info[2]);
- document.getElementById('nordicIdentity').textContent=(airport?'FLYPLASS · AIRPORT':'NORGE · NORWAY')+' · BETA';
- document.getElementById('nordicClock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
- document.getElementById('nordicSymbol').innerHTML=nordicIcon(airport?'airport':mode);
- document.getElementById('nordicStationName').textContent=data.station?.name||state.title||'Norway';
- document.getElementById('nordicStationDetail').textContent=airport?'Airport information · Norway local time':info[0]+' · '+info[1]+' · Norway local time';
- document.getElementById('nordicHeading').textContent=arrivals?'Ankomster':'Avganger';
- document.getElementById('nordicHeadingEn').textContent=arrivals?' · Arrivals':' · Departures';
- const now=Date.now()/1000,age=now-Date.parse(data.lastSuccessAt||state.updatedAt||'')/1000;
- const stale=displayReconnecting||age>(airport?360:90);
- document.getElementById('nordicDataBadge').textContent=data.status==='demo'?'Sample / Eksempel':data.status==='unavailable'?'Unavailable':stale?'Out of date':airport?'Flight updates':data.status==='schedule'?'Timetable':data.status==='mixed'?'Live + timetable':'Live predictions';
- document.getElementById('nordicColumns').innerHTML=airport?'<span>TIME</span><span>'+(arrivals?'FROM':'DESTINATION')+'</span><span>FLIGHT</span><span class="nordicStatusHead">STATUS</span><span>'+(arrivals?'BELT':'GATE')+'</span>':'<span>LINE</span><span>DESTINATION</span><span>'+(mode==='water'?'DEPARTURE':'NEXT')+'</span><span>'+(mode==='water'?'QUAY':'STOP')+'</span>';
- const services=data.status==='unavailable'?[]:(state.services||[]).filter(s=>{const event=Number(s.eventAt);return Number.isFinite(event)&&event>=now-(airport&&arrivals?1800:airport?120:15);});
- const rows=document.getElementById('nordicRows');
- const rowHeight=airport?(innerWidth<=600?112:100):(innerWidth<=600?108:94);
- const count=Math.max(1,Math.min(10,Math.floor(rows.clientHeight/rowHeight)));
- const pages=Math.max(1,Math.ceil(services.length/count));nordicPage%=pages;const start=nordicPage*count,visible=services.slice(start,start+count);
- rows.innerHTML=visible.map(s=>{
-  const cancelled=/cancelled/i.test(s.status||'');const tone=cancelled?'bad':/^exp|delayed/i.test(s.status||'')?'warn':'muted';
-  if(airport)return `<article class="nordicRow ${cancelled?'nordicCancelled':''}"><time class="nordicWhen">${escapeText(s.time)}</time><div class="nordicDestination"><strong>${escapeText(s.destination)}</strong></div><div class="nordicFlight">${escapeText(s.flightNumber||'—')}<small>${escapeText(s.operator||'')}</small></div><div class="nordicFlightStatus" data-tone="${tone}">${escapeText(String(s.status||'Scheduled').replace(/^Exp /,'Expected '))}</div><div class="nordicPlace">${escapeText((arrivals?s.baggageBelt:s.gate)||'—')}</div></article>`;
-  const rowInfo=nordicModeInfo[s.transportMode]||nordicModeInfo.all;
-  const live=s.realtime&&!stale;const seconds=Number(s.eventAt)-now;
-  const due=cancelled?'Cancelled':live&&s.transportMode!=='water'?(seconds<=30?'Now':Math.ceil(seconds/60)+' min'):(s.expected||s.time||'—');
-  const status=cancelled?'Cancelled':!s.realtime?'Scheduled':stale?'Out of date':s.status||'Predicted';
-  return `<article class="nordicRow ${cancelled?'nordicCancelled':''}"><span class="nordicRoute" style="--route-colour:${rowInfo[2]}">${escapeText(s.route||'—')}</span><div class="nordicDestination"><strong>${escapeText(s.destination)}</strong><small>${escapeText([rowInfo[1],s.operatorName,status].filter(Boolean).join(' · '))}</small></div><div class="nordicWhen">${escapeText(due)}${live&&s.transportMode!=='water'&&!cancelled?'<small>'+escapeText(s.expected||s.time)+'</small>':''}</div><div class="nordicPlace">${escapeText(s.platform||'—')}</div></article>`;
- }).join('')||'<div class="nordicEmpty">'+escapeText(data.status==='unavailable'?(data.emptyMessage||'Information unavailable. Retrying automatically.'):data.emptyMessage||'No services reported for this period.')+'</div>';
- document.getElementById('nordicPageLabel').textContent='Sample / Eksempel'+(services.length?' · '+(start+1)+'–'+(start+visible.length)+' / '+services.length:'');
- document.getElementById('nordicNext').hidden=pages<=1;
- const note=document.getElementById('nordicNote');note.dataset.warning=String(stale||data.status==='unavailable');
- note.textContent=stale?'Out of date · Connection interrupted or update overdue. Retrying automatically.':data.note||'Service information may change.';
- document.getElementById('nordicCredit').innerHTML=airport?'<a href="https://www.avinor.no/" target="_blank" rel="noreferrer">Flight data from Avinor</a>':'Data from Entur AS · Adapted for Destination Board · <a href="https://data.norge.no/nlod/en/2.0" target="_blank" rel="noreferrer">NLOD licence</a>';
-}
-document.getElementById('nordicNext').addEventListener('click',()=>{nordicPage++;if(lastRenderedState)renderNorwayBoard(lastRenderedState,lastRenderedState.data||{});});
 
 const displayRenderers = {
-  nyc:renderNycBoard, norway:renderNorwayBoard,
+  "nyc-subway": renderNycBoard,
+  "norway-transport": renderNorwayBoard,
   "japan-rail": renderJapanBoard,
   rail: (state, data) => renderStandardDisplayState(state, data, false),
-  flight: (state, data) => renderStandardDisplayState(state, data, true),
+  flight: (state, data) => state.serviceModule?.dataSourceId === "data.norway-airports" ? renderNorwayBoard(state, data) : renderStandardDisplayState(state, data, true),
   tube: state => renderTubeDisplayState(state),
   bus: state => renderBusDisplayState(state)
 };
 
 function render(state, refreshSchedule = true) {
+  clearRailNoticeMotion();
   lastRenderedState = state.error ? null : state;
+  syncRailDetail(state);
   applyBoardDisplaySettings(state.displaySettings || {});
   boardTimezone = state.timezone || "";
+  const sourceCredit = document.getElementById("sourceAttribution");
+  const isJapanPilot = state.serviceModule?.dataSourceId === "data.japan-rail";
+  const sourceId = state.serviceModule?.dataSourceId;
+  sourceCredit.hidden = !isJapanPilot && !["data.norway-airports", "data.norway-transport"].includes(sourceId);
+  sourceCredit.innerHTML = sourceId === "data.norway-airports"
+    ? '<a href="https://www.avinor.no/" target="_blank" rel="noreferrer">Illustrative sample flights — not live</a>'
+    : sourceId === "data.norway-transport"
+      ? '<span>Illustrative sample services — not live · </span><a href="https://data.norge.no/nlod/en/2.0" target="_blank" rel="noreferrer">NLOD licence</a>'
+      : isJapanPilot ? `${escapeText(state.attribution || "Toei / ODPT")} · <a href="https://ckan.odpt.org/dataset/train-toei" target="_blank" rel="noreferrer">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Licence</a>` : "";
   const boardType = state.serviceModule?.boardType || state.boardType || (
     (state.services || []).some(service => service.serviceType === "tube") ? "tube" :
     ((state.services || []).some(service => service.serviceType === "bus") ? "bus" :
     ((state.services || []).some(service => service.serviceType === "flight") ? "flight" : "rail"))
   );
-  const isNyc = !state.error && boardType === "nyc", isNordic = !state.error && boardType === "norway";
-  document.body.classList.toggle("nycBoard",isNyc);document.body.classList.toggle("nordicBoard",isNordic);
-  document.getElementById("nycDisplay").hidden=!isNyc;document.getElementById("nordicDisplay").hidden=!isNordic;
+  applyStationBranding(state);
+  const isSplitFlap = !state.error && ["style.split-flap", "style.split-flap-platform"].includes(state.styleId) && ["data.uk-rail", "data.manual-services", "data.airports", "data.norway-airports"].includes(sourceId);
+  document.body.classList.toggle("splitFlap", isSplitFlap);
+  document.getElementById("splitFlapDisplay").hidden = !isSplitFlap;
+  if (!isSplitFlap) splitFlap.hide();
+  const isNordicBoard = !isSplitFlap && !state.error && ["data.norway-airports", "data.norway-transport"].includes(sourceId);
+  document.body.classList.toggle("nordicBoard", isNordicBoard);
+  document.getElementById("nordicDisplay").hidden = !isNordicBoard;
+  const isNycBoard = !state.error && boardType === "nyc-subway";
+  document.body.classList.toggle("nycBoard", isNycBoard);
+  document.getElementById("nycDisplay").hidden = !isNycBoard;
   const isJapanBoard = !state.error && boardType === "japan-rail";
   document.body.classList.toggle("japanBoard", isJapanBoard);
   document.getElementById("japanDisplay").hidden = !isJapanBoard;
@@ -2270,8 +2869,8 @@ function render(state, refreshSchedule = true) {
   if (typeof busDisplayEl !== "undefined") busDisplayEl.hidden = !isBusBoard;
   if (!isTubeBoard && typeof tubePageTimer !== "undefined") clearTubePageRotation();
   tick();
-  titleEl.textContent = String(state.title || "Destination Board").toUpperCase();
-  displayLabelEl.textContent = String(state.displayLabel || "").toUpperCase();
+  titleEl.textContent = ["data.uk-rail", "data.manual-services", "data.airports", "data.norway-airports"].includes(sourceId) ? String(state.title || "Destination Board") : String(state.title || "Destination Board").toUpperCase();
+  displayLabelEl.textContent = ["data.uk-rail", "data.manual-services", "data.airports", "data.norway-airports"].includes(sourceId) ? String(state.displayLabel || "") : String(state.displayLabel || "").toUpperCase();
   requestAnimationFrame(fitTitle);
   placeHeadEl.textContent = state.mode === "arrivals" ? "Origin" : "Destination";
   if (state.error) {
@@ -2318,8 +2917,19 @@ function render(state, refreshSchedule = true) {
   document.body.classList.toggle("flightDepartures", isFlightBoard && state.mode !== "arrivals");
   document.body.classList.toggle("flightArrivals", isFlightBoard && state.mode === "arrivals");
   document.body.classList.toggle("platformFiltered", (state.platformFilter || []).length > 0);
+  if (isSplitFlap) {
+    clearRailNoticeMotion(true);
+    if (typeof clearSystemFooterRotation === "function") clearSystemFooterRotation();
+    overflowServices = [];
+    rotatorEl.hidden = true;
+    splitFlap.show(state, data);
+    applyStationBranding(state);
+    requestAnimationFrame(() => splitFlap.fit());
+    return;
+  }
   const renderer = displayRenderers[boardType] || displayRenderers.rail;
   renderer(state, data);
+  applyStationBranding(state);
 }
 
 function scheduleRefresh(delayMs = 120000) {
@@ -2329,6 +2939,35 @@ function scheduleRefresh(delayMs = 120000) {
 
 const japanDemoStations = [{"code": "JP-TOEI-110", "name": "Shimbashi / 新橋 · Asakusa Line", "label": "Shimbashi / 新橋", "line": "Asakusa Line · A-10", "metadata": {"nameJa": "新橋", "nameEn": "Shimbashi", "code": "A-10", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-301", "name": "Shinjuku / 新宿 · Shinjuku Line", "label": "Shinjuku / 新宿", "line": "Shinjuku Line · S-01", "metadata": {"nameJa": "新宿", "nameEn": "Shinjuku", "code": "S-01", "lineJa": "新宿線", "lineEn": "Shinjuku Line", "lineColour": "9FB01C"}}, {"code": "JP-TOEI-118", "name": "Asakusa / 浅草 · Asakusa Line", "label": "Asakusa / 浅草", "line": "Asakusa Line · A-18", "metadata": {"nameJa": "浅草", "nameEn": "Asakusa", "code": "A-18", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}, {"code": "JP-TOEI-424", "name": "Roppongi / 六本木 · Oedo Line", "label": "Roppongi / 六本木", "line": "Oedo Line · E-23", "metadata": {"nameJa": "六本木", "nameEn": "Roppongi", "code": "E-23", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-410", "name": "Ueno-okachimachi / 上野御徒町 · Oedo Line", "label": "Ueno-okachimachi / 上野御徒町", "line": "Oedo Line · E-09", "metadata": {"nameJa": "上野御徒町", "nameEn": "Ueno-okachimachi", "code": "E-09", "lineJa": "大江戸線", "lineEn": "Oedo Line", "lineColour": "CF3366"}}, {"code": "JP-TOEI-109", "name": "Daimon / 大門 · Asakusa Line", "label": "Daimon / 大門", "line": "Asakusa Line · A-09", "metadata": {"nameJa": "大門", "nameEn": "Daimon", "code": "A-09", "lineJa": "浅草線", "lineEn": "Asakusa Line", "lineColour": "FF535F"}}];
 const demoParams=new URLSearchParams(location.search);
+const demoStyleIds={classic:'style.uk-departure','split-flap':'style.split-flap','split-flap-platform':'style.split-flap-platform'};
+let demoStyle=Object.hasOwn(demoStyleIds,demoParams.get('style'))?demoParams.get('style'):'classic';
+const demoStyleSelect=document.getElementById('demoStyle');
+document.getElementById('demoNotice').onchange=()=>load();
+demoStyleSelect.onchange=()=>{demoStyle=demoStyleSelect.value;const url=new URL(location.href);url.searchParams.set('style',demoStyle);try{history.replaceState(history.state,'',url)}catch(_){}load();};
+const demoWelshNames={"sources": ["https://tfw.wales/places/stations", "https://trc.cymru/lleoedd/gorsafoedd", "https://trc.cymru/lleoedd/gorsafoedd/llundain-paddington", "https://trc.cymru/sites/default/files/2026-11/11_Holyhead-Cardiff-Central_December-2026_V1.pdf"], "verifiedOn": "2026-12-23", "names": {"Abererch": "Aber-erch", "Aberdare": "Aberdâr", "Milford Haven": "Aberdaugleddau", "Aberdovey": "Aberdyfi", "Abergele & Pensarn": "Abergele a Phen-sarn", "Fishguard & Goodwick": "Abergwaun ac Wdig", "Mountain Ash": "Aberpennar", "Swansea": "Abertawe", "Shrewsbury": "Amwythig", "Narberth": "Arberth", "Cardiff Bay": "Bae Caerdydd", "Colwyn Bay": "Bae Colwyn", "Bargoed": "Bargod", "Buckley": "Bwcle", "Chester": "Caer", "Cardiff Central": "Caerdydd Canolog", "Cardiff Queen Street": "Caerdydd Heol y Frenhines", "Caerphilly": "Caerffili", "Carmarthen": "Caerfyrddin", "Holyhead": "Caergybi", "Caersws": "Caersŵs", "Chepstow": "Cas-gwent", "Newport (South Wales)": "Casnewydd", "Neath": "Castell-nedd", "Caldicot": "Cil-y-coed", "Kilgetty": "Cilgeti", "Knucklas": "Cnwclas", "Criccieth": "Cricieth", "Cwmbach": "Cwm-bach", "Kidwelly": "Cydweli", "Dovey Junction": "Cyffordd Dyfi", "Llandudno Junction": "Cyffordd Llandudno", "Severn Tunnel Junction": "Cyffordd Twnnel Hafren", "Sugar Loaf": "Dinas y Bwlch", "Tenby": "Dinbych-y-pysgod", "Pembroke Dock": "Doc Penfro", "Barry Docks": "Dociau’r Barri", "Runcorn East": "Dwyrain Runcorn", "Energlyn & Churchill Park": "Eneu'r-glyn a Pharc Churchill", "Ffairfach": "Ffair-fach", "Taffs Well": "Ffynnon Taf", "Glan Conwy": "Glanconwy", "Ferryside": "Glanyfferi", "North Llanrwst": "Gogledd Llanrwst", "Whitland": "Hendy-gwyn ar Daf", "Hereford": "Henffordd", "Dingle Road": "Heol Dingle", "Haverfordwest": "Hwlffordd", "Heath Low Level": "Lefel Isel y Mynydd Bychan", "Shotton": "Lefel Uchel Shotton", "Heath High Level": "Lefel Uchel y Mynydd Bychan", "Lamphey": "Llandyfái", "Llanfairpwll": "Llanfair Pwllgwyngyll", "Llangammarch": "Llangamarch", "Llanhilleth": "Llanhiledd", "Llantwit Major": "Llanilltud Fawr", "Llanishen": "Llanisien", "Leominster": "Llanllieni", "Briton Ferry": "Llansawel", "Llandovery": "Llanymddyfri", "Ludlow": "Llwydlo", "Birchgrove": "Llwynbedw", "Lisvane & Thornhill": "Llys-faen a'r Ddraenen", "Manorbier": "Maenorbŷr", "Maesteg (Ewenny Road)": "Maesteg Heol Ewenni", "Merthyr Tydfil": "Merthyr Tudful", "Quakers Yard": "Mynwent y Crynwyr", "Ninian Park": "Parc Ninian", "Waun-Gron Park": "Parc Waun-gron", "Ebbw Vale Parkway": "Parcffordd Glynebwy", "Port Talbot Parkway": "Parcffordd Port Talbot", "Pembrey & Burry Port": "Pen-bre a Phorth Tywyn", "Pensarn (Gwynedd)": "Pen-sarn", "Bridgend": "Pen-y-bont ar Ogwr", "Penyffordd": "Pen-y-ffordd", "Penally": "Penalun", "Hawarden": "Penarlâg", "Pembroke": "Penfro", "Penhelig": "Penhelyg", "Pentre-Bach": "Pentre-bach", "Hawarden Bridge": "Pont Penarlâg", "Roman Bridge": "Pont Rufeinig", "Pontyclun": "Pont-y-clun", "Pontypool & New Inn": "Pont-y-pŵl a’r Dafarn Newydd", "Pontlottyn": "Pontlotyn", "Fishguard Harbour": "Porthladd Abergwaun", "Radyr": "Radur", "Risca & Pontymister": "Rhisga a Phontymister", "Ruabon": "Rhiwabon", "Rhiwbina": "Rhiwbeina", "Ammanford": "Rhydaman", "Rhymney": "Rhymni", "Skewen": "Sgiwen", "Talybont": "Tal-y-bont", "Tondu": "Ton-du", "Newbridge": "Trecelyn", "Ebbw Vale Town": "Tref Glynebwy", "Knighton": "Trefyclo", "Cadoxton": "Tregatwg", "Gowerton": "Tregŵyr", "Treorchy": "Treorci", "Ty Glas": "Tŷ Glas", "Tygwyn": "Tŷ Gwyn", "Ty Croes": "Tŷ-croes", "Rogerstone": "Tŷ-du", "Wrexham Central": "Wrecsam Canolog", "Wrexham General": "Wrecsam Cyffredinol", "Barry": "Y Barri", "Barmouth": "Y Bermo", "Borth": "Y Borth", "Newtown (Powys)": "Y Drenewydd", "Valley": "Y Fali", "Wildmill": "Y Felin-wyllt", "Abergavenny": "Y Fenni", "Flint": "Y Fflint", "Pyle": "Y Pîl", "Rhoose Cardiff International Airport": "Y Rhws Maes Awyr Rhyngwladol Caerdydd", "Welshpool": "Y Trallwng", "Fairwater": "Y Tyllgoed", "Chirk": "Y Waun", "Barry Island": "Ynys y Barri", "Ynyswen": "Ynys-wen", "Merthyr Vale": "Ynysowen", "Whitchurch (Cardiff)": "Yr Eglwys Newydd", "Whitchurch (Shropshire)": "Yr Eglwys Wen", "Nantwich": "Yr Heledd-wen", "Hope Flintshire": "Yr Hôb", "Trefforest Estate": "Ystad Trefforest", "London Paddington": "Llundain Paddington", "London Euston": "Llundain Euston"}, "byCrs": {"ABA": "Aberdâr", "AVY": "Aberdyfi", "ABH": "Aber-erch", "AGV": "Y Fenni", "AGL": "Abergele a Phen-sarn", "AMF": "Rhydaman", "BGD": "Bargod", "BRM": "Y Bermo", "BRY": "Y Barri", "BYD": "Dociau’r Barri", "BYI": "Ynys y Barri", "BCG": "Llwynbedw", "BRH": "Y Borth", "BGN": "Pen-y-bont ar Ogwr", "BNF": "Llansawel", "BCK": "Bwcle", "CAD": "Tregatwg", "CPH": "Caerffili", "CWS": "Caersŵs", "CDT": "Cil-y-coed", "CDB": "Bae Caerdydd", "CDF": "Caerdydd Canolog", "CDQ": "Caerdydd Heol y Frenhines", "CMN": "Caerfyrddin", "CPW": "Cas-gwent", "CTR": "Caer", "CRK": "Y Waun", "CWB": "Bae Colwyn", "CCC": "Cricieth", "CMH": "Cwm-bach", "DGL": "Heol Dingle", "DVY": "Cyffordd Dyfi", "EBV": "Parcffordd Glynebwy", "EBB": "Tref Glynebwy", "ECP": "Eneu'r-glyn a Pharc Churchill", "FRW": "Y Tyllgoed", "FYS": "Glanyfferi", "FFA": "Ffair-fach", "FGW": "Abergwaun ac Wdig", "FGH": "Porthladd Abergwaun", "FLN": "Y Fflint", "GCW": "Glanconwy", "GWN": "Tregŵyr", "HVF": "Hwlffordd", "HWD": "Penarlâg", "HWB": "Pont Penarlâg", "HHL": "Lefel Uchel y Mynydd Bychan", "HLL": "Lefel Isel y Mynydd Bychan", "HFD": "Henffordd", "HHD": "Caergybi", "HPE": "Yr Hôb", "KWL": "Cydweli", "KGT": "Cilgeti", "KNI": "Trefyclo", "KNU": "Cnwclas", "LAM": "Llandyfái", "LEO": "Llanllieni", "LVT": "Llys-faen a'r Ddraenen", "LLV": "Llanymddyfri", "LLJ": "Cyffordd Llandudno", "LPG": "Llanfair Pwllgwyngyll", "LLM": "Llangamarch", "LTH": "Llanhiledd", "LLS": "Llanisien", "LWM": "Llanilltud Fawr", "EUS": "Llundain Euston", "PAD": "Llundain Paddington", "LUD": "Llwydlo", "MEW": "Maesteg Heol Ewenni", "MRB": "Maenorbŷr", "MER": "Merthyr Tudful", "MEV": "Ynysowen", "MFH": "Aberdaugleddau", "MTA": "Aberpennar", "NAN": "Yr Heledd-wen", "NAR": "Arberth", "NTH": "Castell-nedd", "NBE": "Trecelyn", "NWP": "Casnewydd", "NWT": "Y Drenewydd", "NNP": "Parc Ninian", "NLR": "Gogledd Llanrwst", "PBY": "Pen-bre a Phorth Tywyn", "PMB": "Penfro", "PMD": "Doc Penfro", "PNA": "Penalun", "PHG": "Penhelyg", "PES": "Pen-sarn", "PTB": "Pentre-bach", "PNF": "Pen-y-ffordd", "PLT": "Pontlotyn", "PYC": "Pont-y-clun", "PPL": "Pont-y-pŵl a’r Dafarn Newydd", "PTA": "Parcffordd Port Talbot", "PYL": "Y Pîl", "QYD": "Mynwent y Crynwyr", "RDR": "Radur", "RHI": "Rhiwbeina", "RIA": "Y Rhws Maes Awyr Rhyngwladol Caerdydd", "RHY": "Rhymni", "RCA": "Rhisga a Phontymister", "ROR": "Tŷ-du", "RMB": "Pont Rufeinig", "RUA": "Rhiwabon", "RUE": "Dwyrain Runcorn", "STJ": "Cyffordd Twnnel Hafren", "SHT": "Lefel Uchel Shotton", "SHR": "Amwythig", "SKE": "Sgiwen", "SUG": "Dinas y Bwlch", "SWA": "Abertawe", "TAF": "Ffynnon Taf", "TLB": "Tal-y-bont", "TEN": "Dinbych-y-pysgod", "TDU": "Ton-du", "TRE": "Ystad Trefforest", "TRY": "Treorci", "TYC": "Tŷ-croes", "TGS": "Tŷ Glas", "TYG": "Tŷ Gwyn", "VAL": "Y Fali", "WNG": "Parc Waun-gron", "WLP": "Y Trallwng", "WHT": "Yr Eglwys Newydd", "WTC": "Yr Eglwys Wen", "WTL": "Hendy-gwyn ar Daf", "WMI": "Y Felin-wyllt", "WXC": "Wrecsam Canolog", "WRX": "Wrecsam Cyffredinol", "YNW": "Ynys-wen"}};
+function prepareDemoState(base){
+ const rail=demoMode==='rail',airport=demoMode==='airports';
+ document.getElementById('demoNoticePicker').hidden=!rail||demoStyle!=='classic';
+ const type=demoMode==='nyc'?'nyc-subway':demoMode.startsWith('norway')||demoMode==='ferry'?'norway-transport':airport?'flight':base.boardType;
+ const source=rail?'data.uk-rail':airport?'data.norway-airports':type==='norway-transport'?'data.norway-transport':type==='nyc-subway'?'data.nyc-subway':demoMode==='japan'?'data.japan-rail':demoMode==='tube'?'data.tfl-underground':'data.tfl-bus';
+ base.boardId=base.boardId||'website-demo-'+demoMode;base.boardType=type;base.serviceModule={...(base.serviceModule||{}),boardType:type,dataSourceId:source};
+ base.styleId=(rail||airport)?demoStyleIds[airport&&demoStyle==='split-flap-platform'?'classic':demoStyle]:({japan:'style.japan-station',tube:'style.tube-dot-matrix',bus:'style.bus-dot-matrix',nyc:'style.nyc-subway'}[demoMode]||'style.norway-transport');
+ base.displaySettings={motion:demoParams.get('embed')==='1'?'still':'animated'};
+ document.getElementById('demoStylePicker').hidden=!rail&&!airport;
+ demoStyleSelect.querySelector('option[value="split-flap-platform"]').hidden=!rail;
+ demoStyleSelect.value=airport&&demoStyle==='split-flap-platform'?'classic':demoStyle;
+ base.services=base.services.map((service,i)=>({...service,id:service.id||'sample-'+demoMode+'-'+i,source:rail?'uk-rail':service.source}));
+ if(rail){
+  base.displayLabel='Departures';base.displayLanguages=['en','cy'];base.stationWelshName='Caerdydd Canolog';base.stationBrand={manager:'Transport for Wales',accent:'#bb1537'};
+  const translate=name=>demoWelshNames.names[name]||(name==='Newport'?demoWelshNames.byCrs.NWP:'')||'';
+  base.services.forEach(s=>{s.destinationWelsh=translate(s.destination);s.callingPointDetails=(s.callingPoints||[]).map(p=>typeof p==='string'?{name:p,welshName:translate(p)}:p)});
+  const text='Sample notice · Engineering works: replacement buses between Cardiff Central and Newport. Check your journey before travelling.';
+  base.data.travelNotices=document.getElementById('demoNotice').checked?[text]:[];base.data.travelNoticeDetails=[{text,summary:'Sample engineering works notice',description:'Illustrative notice only — not live travel information.\n\nThis shows how full service information opens from a board. Your own board displays notices supplied for its station.'}];
+ }
+ if(airport){base.stationBrand={manager:'Avinor'};base.services.forEach(s=>s.serviceType='flight');}
+ return base;
+}
+
 const modeCountries={rail:"GB",bus:"GB",tube:"GB",japan:"JP",nyc:"US",norway:"NO","norway-rail":"NO","norway-bus":"NO","norway-metro":"NO","norway-tram":"NO",ferry:"NO",airports:"NO"};
 const allowedModes=Object.keys(modeCountries);
 let demoMode=allowedModes.includes(demoParams.get("board"))?demoParams.get("board"):"rail";
@@ -2394,7 +3033,8 @@ function load() {
  document.getElementById("demoJapanPicker").hidden = demoMode !== "japan";
  document.getElementById("demoHint").textContent = demoMode === "japan" ? "Japanese display example · Sample services, not live · Japan time (JST) · Toei lines only" : "Interactive demo · Sample services, not live · No sign-in needed";
  document.querySelectorAll("[data-demo]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.demo===demoMode)));
- render(base,false);
+ render(prepareDemoState(base),false);
+ measureDemoNav();
  if(demoMode==="airports")document.getElementById("nordicCredit").textContent="Illustrative flight services · Demo only";
 }
 function selectDemoMode(mode) {
@@ -2410,13 +3050,16 @@ function selectDemoMode(mode) {
 }
 document.querySelectorAll("[data-demo]").forEach(button=>button.addEventListener("click",()=>selectDemoMode(button.dataset.demo)));
 function tick() {
-  const options = { hour: "2-digit", minute: "2-digit" };
+  splitFlap.clock();
+  if (!["style.split-flap", "style.split-flap-platform"].includes(lastRenderedState?.styleId) && ["data.norway-airports", "data.norway-transport"].includes(lastRenderedState?.serviceModule?.dataSourceId)) renderNorwayBoard(lastRenderedState, lastRenderedState.data || {});
+  if (lastRenderedState?.boardType === "nyc-subway" || lastRenderedState?.serviceModule?.boardType === "nyc-subway") renderNycBoard(lastRenderedState, lastRenderedState.data || {});
+  const options = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
   if (boardTimezone) options.timeZone = boardTimezone;
   try {
     const now = new Date();
     const timeText = now.toLocaleTimeString([], options);
-    document.getElementById("japanClock").textContent = now.toLocaleTimeString("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-    document.getElementById("japanDate").textContent = now.toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"long",day:"numeric",weekday:"short"});
+    document.getElementById("japanClock").textContent = now.toLocaleTimeString("en-GB", {timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    document.getElementById("japanDate").textContent = now.toLocaleDateString("ja-JP", {timeZone:"Asia/Tokyo",year:"numeric",month:"long",day:"numeric",weekday:"short"});
     clockEl.textContent = timeText;
     tubeDisplayClockEl.textContent = timeText;
     tubeDisplayDateEl.textContent = now.toLocaleDateString("en-GB", {
@@ -2434,19 +3077,31 @@ function tick() {
   }
 }
 
-document.getElementById("japanNextPage").addEventListener("click",()=>{ if(lastRenderedState){ japanPageIndex++;renderJapanBoard(lastRenderedState,lastRenderedState.data||{}); } });
+document.getElementById("japanNextPage").addEventListener("click", () => {
+  if (!lastRenderedState) return;
+  japanPageIndex++;
+  renderJapanBoard(lastRenderedState, lastRenderedState.data || {});
+});
+
+
+
+let demoNavHeight=-1,demoLayoutKey='';
+function measureDemoNav(){const h=document.body.classList.contains('embeddedDemo')?0:Math.ceil(document.querySelector('.demoNav').getBoundingClientRect().height);const main=document.querySelector('main').getBoundingClientRect();const key=[h,Math.round(main.width),Math.round(main.height)].join(':');if(key!==demoLayoutKey){demoLayoutKey=key;demoNavHeight=h;document.documentElement.style.setProperty('--demo-nav-height',h+'px');requestAnimationFrame(()=>{if(lastRenderedState)render(lastRenderedState,false)})}}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(measureDemoNav);observer.observe(document.querySelector('.demoNav'));observer.observe(document.querySelector('main'));}
+window.addEventListener('resize',measureDemoNav);
 
 tick();
 applyDisplayOptions();
 load();
 setInterval(tick, 1000);
+setInterval(load, 60000);
 setInterval(renderRotator, 4000);
 setInterval(() => rotateFlightNumbers(true), 3000);
 tubeDisplayEl.addEventListener("click", () => {
   if (lastRenderedState?.boardType === "tube") renderTubePage(lastRenderedState, true);
 });
 function resizeDisplay() {
-  if (isNativeDisplay) {
+  if (isNativeDisplay && lastRenderedState?.boardType !== "japan-rail") {
     load();
     return;
   }
@@ -2465,4 +3120,3 @@ document.addEventListener("visibilitychange", () => {
 </script>
 <script src="/destination-board/seasonal-logo.js"></script></body>
 </html>
-
